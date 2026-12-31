@@ -4,7 +4,7 @@ export const PROFILE = {
   name: "Shashank Surwase",
   title: "Data Engineer | Analytics Engineer | Data Analyst",
   company: "Delphi Analytics",
-  companyLocation: "Pune / Mumbai, India",
+  companyLocation: "Nagpur, India",
   yearsLine: "5+ years building production data engineering & analytics platforms at Delphi Analytics.",
   email: "shashanksurwase0@gmail.com",
   emailHref: "mailto:shashanksurwase0@gmail.com",
