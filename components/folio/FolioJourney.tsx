@@ -25,7 +25,7 @@ const ROLES = [
     period: "Mid 2024 – Late 2024",
     focus: "Leadership & Cost Optimization",
     points: [
-      "Led multi-client analytics delivery across Ecommerce (DaMENSCH, Limese, Triseas), EdTech, and Renewable Energy.",
+      "Led multi-client analytics delivery across Ecommerce (D2C Apparel Brand, Korean Beauty Brand, FMCG Wholesale Distributor), EdTech, and Renewable Energy.",
       "Engineered ASIN revenue reconciliation ($1.05M recovered) and ClickHouse DWH design (30+ tables).",
       "Accelerated project timelines by 30% using Jira and Bitrix24 Agile project tracking.",
       "Optimised databases and Airflow DAGs, reducing cloud costs by 20–30%.",
@@ -73,17 +73,31 @@ export default function FolioJourney() {
 
   return (
     <section id="experience" className="py-16 sm:py-20">
-      <div className="max-w-3xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="text-center">
+          <div className="fo-kicker mb-2">Career Progression &amp; Journey</div>
           <h2 className="text-[32px] sm:text-[40px] font-bold">Work Experience</h2>
           <div className="fo-underline fo-underline-center" />
           <p className="mt-4 text-[16px] fo-muted max-w-2xl mx-auto">
-            Five years of growth in one place — tap any role to see what it involved.
+            From foundational engineering to production-scale data platforms — tap any role below to inspect the details.
           </p>
         </div>
 
+        {/* Career Pipeline Motion Graphic (GIF) */}
+        <div className="mt-10 max-w-5xl mx-auto fo-card overflow-hidden p-2 sm:p-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/Portfolio/career-pipeline.gif"
+            alt="Data Engineer Career Pipeline Timeline from 2011–2013 School Foundations to 2022–2026 Production Scale and 2026+ Next Deployment"
+            width={1280}
+            height={608}
+            className="w-full h-auto block rounded-xl"
+            style={{ aspectRatio: "1280 / 608", objectFit: "cover" }}
+          />
+        </div>
+
         {/* One unified card: company header + role accordion inside it */}
-        <div className="mt-10 fo-card overflow-hidden">
+        <div className="mt-8 max-w-3xl mx-auto fo-card overflow-hidden">
           {/* Company header */}
           <div className="flex items-center gap-4 p-5 sm:p-6" style={{ background: "var(--fo-bg-soft)", borderBottom: "1px solid var(--fo-border)" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
