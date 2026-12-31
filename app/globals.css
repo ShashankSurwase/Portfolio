@@ -2,38 +2,8 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ─── BASE THEME TOKENS ─────────────────────────────────────── */
+/* ─── DARK-ONLY FUTURISTIC MIDNIGHT-NAVY THEME TOKENS ──────── */
 :root {
-  --bg-base: #f4f7fb;
-  --bg-elev: #ffffff;
-  --bg-panel: #ffffff;
-  --bg-panel-2: #f8fafc;
-  --bg-card: rgba(15, 23, 42, 0.03);
-  --bg-card-strong: rgba(15, 23, 42, 0.05);
-  --border-soft: rgba(15, 23, 42, 0.10);
-  --border-strong: rgba(15, 23, 42, 0.18);
-  --border-accent: rgba(14, 165, 233, 0.45);
-  --fg-primary: #0f172a;
-  --fg-secondary: #334155;
-  --fg-muted: #64748b;
-  --fg-faint: #94a3b8;
-
-  --accent: #0ea5e9;
-  --accent-bright: #38bdf8;
-  --accent-soft: rgba(14, 165, 233, 0.12);
-  --info: #2563eb;
-  --info-soft: rgba(37, 99, 235, 0.10);
-  --success: #16a34a;
-  --warning: #ca8a04;
-  --danger: #dc2626;
-
-  --row-hover: rgba(15, 23, 42, 0.04);
-  --scrollbar-track: #f1f5f9;
-  --scrollbar-thumb: #0ea5e9;
-  color-scheme: light;
-}
-
-.dark {
   --bg-base: #020617;
   --bg-elev: #030816;
   --bg-panel: rgba(8, 19, 44, 0.72);
@@ -80,7 +50,6 @@ body {
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-feature-settings: "ss01", "cv11", "tnum";
   overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 * { box-sizing: border-box; }
@@ -95,35 +64,8 @@ body {
 @utility mono { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; }
 @utility tnum { font-variant-numeric: tabular-nums; }
 
-/* ─── FOLIO DESIGN SYSTEM (Light + Futuristic Electric-Blue Midnight Navy Dark) ── */
+/* ─── FOLIO DESIGN SYSTEM (Midnight-Navy Electric Blue) ──────── */
 .folio {
-  --fo-bg: #f4f7fb;
-  --fo-bg-soft: rgba(255, 255, 255, 0.72);
-  --fo-card: rgba(255, 255, 255, 0.92);
-  --fo-border: rgba(14, 165, 233, 0.20);
-  --fo-border-strong: rgba(14, 165, 233, 0.42);
-  --fo-ink: #0f172a;
-  --fo-body: #334155;
-  --fo-muted: #52627a;
-  --fo-accent: #0284c7;
-  --fo-accent-deep: #2563eb;
-  --fo-accent-soft: rgba(14, 165, 233, 0.10);
-  --fo-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-  --fo-shadow-lg: 0 12px 30px rgba(14, 165, 233, 0.16);
-  --fo-nav-scrolled: rgba(248, 250, 252, 0.86);
-  background:
-    radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.08), transparent 42%),
-    radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.08), transparent 40%),
-    var(--fo-bg);
-  color: var(--fo-body);
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-feature-settings: "tnum";
-  font-size: 16px;
-  line-height: 1.65;
-  position: relative;
-}
-
-.dark .folio {
   --fo-bg: #020617;
   --fo-bg-soft: rgba(6, 15, 36, 0.56);
   --fo-card: rgba(8, 19, 44, 0.68);
@@ -137,13 +79,18 @@ body {
   --fo-accent-soft: rgba(56, 189, 248, 0.14);
   --fo-shadow: 0 8px 28px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --fo-shadow-lg: 0 0 28px rgba(56, 189, 248, 0.28), 0 16px 36px rgba(2, 6, 23, 0.78);
-  --fo-nav-scrolled: rgba(2, 6, 23, 0.78);
+  --fo-nav-scrolled: rgba(2, 6, 23, 0.82);
   background:
     radial-gradient(ellipse 80% 50% at 15% 6%, rgba(14, 165, 233, 0.16), transparent 60%),
     radial-gradient(ellipse 70% 45% at 85% 14%, rgba(37, 99, 235, 0.20), transparent 58%),
     radial-gradient(ellipse 65% 45% at 50% 85%, rgba(14, 165, 233, 0.10), transparent 60%),
     #020617;
   color: var(--fo-body);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "tnum";
+  font-size: 16px;
+  line-height: 1.65;
+  position: relative;
 }
 
 .folio h1, .folio h2, .folio h3, .folio h4 {
@@ -153,12 +100,6 @@ body {
 }
 
 .folio .fo-gradient-text {
-  background: linear-gradient(135deg, #0f172a 0%, #0284c7 52%, #2563eb 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.dark .folio .fo-gradient-text {
   background: linear-gradient(135deg, #f8fafc 0%, #38bdf8 55%, #3b82f6 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -201,15 +142,15 @@ body {
 /* Domain-specific neon glows (Electric Blue, Violet, Solar Gold) */
 .folio .fo-glow-ecom:hover {
   border-color: rgba(56, 189, 248, 0.65) !important;
-  box-shadow: 0 0 30px rgba(14, 165, 233, 0.34), 0 14px 32px rgba(2, 6, 23, 0.45) !important;
+  box-shadow: 0 0 30px rgba(14, 165, 233, 0.34), 0 14px 32px rgba(2, 6, 23, 0.55) !important;
 }
 .folio .fo-glow-edtech:hover {
   border-color: rgba(168, 85, 247, 0.65) !important;
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.34), 0 14px 32px rgba(2, 6, 23, 0.45) !important;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.34), 0 14px 32px rgba(2, 6, 23, 0.55) !important;
 }
 .folio .fo-glow-energy:hover {
   border-color: rgba(251, 191, 36, 0.65) !important;
-  box-shadow: 0 0 30px rgba(245, 158, 11, 0.32), 0 14px 32px rgba(2, 6, 23, 0.45) !important;
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.32), 0 14px 32px rgba(2, 6, 23, 0.55) !important;
 }
 
 /* Project card: signal that the card body opens a case study */
@@ -321,23 +262,6 @@ body {
   object-fit: cover;
 }
 
-/* ── Infinite rolling marquee (right to left) ────────────────── */
-@keyframes foMarqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-.folio .fo-marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 1.25rem;
-  animation: foMarqueeScroll 42s linear infinite;
-  will-change: transform;
-}
-.folio .fo-marquee-track:hover {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .folio .fo-marquee-track { animation: none !important; }
   .folio .fo-fade-up { animation: none !important; }
 }

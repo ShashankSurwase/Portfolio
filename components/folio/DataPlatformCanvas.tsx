@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { useTheme } from "@/components/ThemeProvider";
 
 const TOKENS = [
   "SELECT *",
@@ -36,22 +35,17 @@ interface FloatingToken {
   alpha: number;
 }
 
-interface DagEdge {
-  from: number;
-  to: number;
-}
-
 const DAG_NODES = [
-  { rx: 0.14, ry: 0.24, label: "extract" },
-  { rx: 0.36, ry: 0.18, label: "transform" },
-  { rx: 0.58, ry: 0.26, label: "load" },
-  { rx: 0.80, ry: 0.19, label: "bi_sync" },
-  { rx: 0.24, ry: 0.72, label: "s3_parquet" },
-  { rx: 0.48, ry: 0.79, label: "clickhouse" },
-  { rx: 0.74, ry: 0.74, label: "dq_gate" },
+  { rx: 0.14, ry: 0.24 },
+  { rx: 0.36, ry: 0.18 },
+  { rx: 0.58, ry: 0.26 },
+  { rx: 0.80, ry: 0.19 },
+  { rx: 0.24, ry: 0.72 },
+  { rx: 0.48, ry: 0.79 },
+  { rx: 0.74, ry: 0.74 },
 ];
 
-const DAG_EDGES: DagEdge[] = [
+const DAG_EDGES = [
   { from: 0, to: 1 },
   { from: 1, to: 2 },
   { from: 2, to: 3 },
@@ -62,9 +56,6 @@ const DAG_EDGES: DagEdge[] = [
 
 export default function DataPlatformCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { theme } = useTheme();
-  const themeRef = useRef(theme);
-  themeRef.current = theme;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -118,12 +109,11 @@ export default function DataPlatformCanvas() {
     let tick = 0;
 
     const drawFrame = () => {
-      const isDark = themeRef.current === "dark";
       ctx.clearRect(0, 0, width, height);
 
       // 1. Faint Architectural Data Grid
       const gridSize = 64;
-      ctx.strokeStyle = isDark ? "rgba(56, 189, 248, 0.045)" : "rgba(14, 165, 233, 0.055)";
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.045)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = 0; x < width; x += gridSize) {
@@ -139,14 +129,9 @@ export default function DataPlatformCanvas() {
       // 2. Interactive Cursor Glow
       if (mouse.active) {
         const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 320);
-        if (isDark) {
-          grad.addColorStop(0, "rgba(14, 165, 233, 0.13)");
-          grad.addColorStop(0.5, "rgba(37, 99, 235, 0.05)");
-          grad.addColorStop(1, "rgba(2, 6, 23, 0)");
-        } else {
-          grad.addColorStop(0, "rgba(14, 165, 233, 0.07)");
-          grad.addColorStop(1, "rgba(244, 247, 251, 0)");
-        }
+        grad.addColorStop(0, "rgba(14, 165, 233, 0.13)");
+        grad.addColorStop(0.5, "rgba(37, 99, 235, 0.05)");
+        grad.addColorStop(1, "rgba(2, 6, 23, 0)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
       }
@@ -155,23 +140,21 @@ export default function DataPlatformCanvas() {
       const nodeCoords = DAG_NODES.map((n) => ({
         x: n.rx * width,
         y: n.ry * height,
-        label: n.label,
       }));
       ctx.lineWidth = 1;
       DAG_EDGES.forEach((edge, i) => {
         const a = nodeCoords[edge.from];
         const b = nodeCoords[edge.to];
-        ctx.strokeStyle = isDark ? "rgba(56, 189, 248, 0.10)" : "rgba(14, 165, 233, 0.10)";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.10)";
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
         ctx.stroke();
 
-        // Traveling pulse along edge
-        const pulseT = ((tick * 0.004 + i * 0.22) % 1);
+        const pulseT = (tick * 0.004 + i * 0.22) % 1;
         const px = a.x + (b.x - a.x) * pulseT;
         const py = a.y + (b.y - a.y) * pulseT;
-        ctx.fillStyle = isDark ? "rgba(56, 189, 248, 0.45)" : "rgba(2, 132, 199, 0.35)";
+        ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
         ctx.beginPath();
         ctx.arc(px, py, 2.2, 0, Math.PI * 2);
         ctx.fill();
@@ -179,12 +162,12 @@ export default function DataPlatformCanvas() {
 
       nodeCoords.forEach((n, idx) => {
         const pulse = 0.5 + 0.5 * Math.sin(tick * 0.03 + idx);
-        ctx.fillStyle = isDark ? `rgba(56, 189, 248, ${0.14 + pulse * 0.12})` : "rgba(14, 165, 233, 0.15)";
+        ctx.fillStyle = `rgba(56, 189, 248, ${0.14 + pulse * 0.12})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, 4, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = isDark ? "rgba(56, 189, 248, 0.16)" : "rgba(14, 165, 233, 0.18)";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
         ctx.beginPath();
         ctx.arc(n.x, n.y, 8 + pulse * 4, 0, Math.PI * 2);
         ctx.stroke();
@@ -193,7 +176,7 @@ export default function DataPlatformCanvas() {
       // 4. ETL Pipeline Conduits & Traveling Data Packets
       conduits.forEach((c) => {
         const baseY = c.yRatio * height;
-        ctx.strokeStyle = isDark ? "rgba(56, 189, 248, 0.09)" : "rgba(14, 165, 233, 0.09)";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.09)";
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         for (let x = 0; x <= width; x += 28) {
@@ -203,7 +186,6 @@ export default function DataPlatformCanvas() {
         }
         ctx.stroke();
 
-        // Glowing packet along conduit
         const px = c.packetT * width;
         const py = baseY + Math.sin(px * c.freq + c.phase + tick * 0.008) * c.amp;
         const pGrad = ctx.createRadialGradient(px, py, 0, px, py, 16);
@@ -225,9 +207,7 @@ export default function DataPlatformCanvas() {
       // 5. Floating SQL / Data Engineering Tokens
       ctx.font = '500 11px "JetBrains Mono", ui-monospace, monospace';
       tokens.forEach((t) => {
-        ctx.fillStyle = isDark
-          ? `rgba(148, 163, 184, ${t.alpha})`
-          : `rgba(15, 23, 42, ${t.alpha * 0.65})`;
+        ctx.fillStyle = `rgba(148, 163, 184, ${t.alpha})`;
         ctx.fillText(t.text, t.x, t.y);
         t.x += t.vx;
         t.y += t.vy;
@@ -255,11 +235,5 @@ export default function DataPlatformCanvas() {
     };
   }, []);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0"
-    />
-  );
+  return <canvas ref={canvasRef} aria-hidden="true" className="fixed inset-0 pointer-events-none z-0" />;
 }

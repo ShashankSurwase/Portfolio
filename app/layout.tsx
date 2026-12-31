@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -56,32 +55,13 @@ export const metadata: Metadata = {
   },
 };
 
-const NO_FOUC = `
-(function () {
-  try {
-    var stored = localStorage.getItem('theme');
-    var theme = stored || 'dark';
-    if (theme === 'dark') document.documentElement.classList.add('dark');
-    else document.documentElement.classList.remove('dark');
-  } catch (e) {
-    document.documentElement.classList.add('dark');
-  }
-})();
-`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
-      suppressHydrationWarning
+      className={`dark ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: NO_FOUC }} />
-      </head>
-      <body className="min-h-screen">
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body className="min-h-screen">{children}</body>
     </html>
   );
 }
