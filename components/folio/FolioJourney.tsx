@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MapPin, ArrowRight, X, Award, Briefcase, Sparkles, CheckCircle2 } from "lucide-react";
+import { MapPin, ArrowRight, X, Briefcase, Sparkles, CheckCircle2 } from "lucide-react";
 
 const BASE = "/Portfolio";
 
@@ -22,9 +22,9 @@ interface TimelineMilestone {
   logoBg?: string;
   accent: "cyan" | "blue" | "violet" | "emerald";
   featured?: boolean;
-  // Popup modal content (marks, leadership, year-by-year details)
+  eraLabel?: string;
+  cardSummary?: string;
   badge: string;
-  marksSummary?: string;
   highlights: string[];
   roles?: RoleBreakdown[];
 }
@@ -39,11 +39,9 @@ const MILESTONES: TimelineMilestone[] = [
     logo: `${BASE}/logos/edu/school-ssc.svg`,
     accent: "cyan",
     badge: "School Foundations & NCC Discipline",
-    marksSummary: "95.09% (523 / 550) · 150 / 150 Mathematics",
     highlights: [
-      "95.09% aggregate (523/550) under Maharashtra State Board (Latur Divisional Board).",
-      "150/150 in Mathematics, 96/100 in Science & Technology, and 97/100 in Social Sciences.",
-      "Grade A in Personality Development, Scouting/Guiding & Health/Physical Education.",
+      "Completed SSC (10th) under Maharashtra State Board (Latur Divisional Board).",
+      "Strong grounding in Mathematics, Science & Technology, and Social Sciences.",
       "NCC (9th & 10th): Served as Company Havildar Major (CHM), building early discipline, command, and team coordination.",
     ],
   },
@@ -56,11 +54,9 @@ const MILESTONES: TimelineMilestone[] = [
     logo: `${BASE}/logos/edu/hsc-science.svg`,
     accent: "blue",
     badge: "Higher Secondary · Science Stream",
-    marksSummary: "56.67% (340 / 600) · Grade A Environment Education",
     highlights: [
-      "HSC (12th Science) under Maharashtra State Board (Latur Divisional Board) — 56.67% (340/600).",
-      "Grade A in Environment Education.",
-      "Built core grounding in Physics, Mathematics, and Statistics before stepping into engineering.",
+      "Completed HSC (12th Science) under Maharashtra State Board (Latur Divisional Board).",
+      "Built core foundation in Physics, Mathematics, and Statistics before stepping into engineering.",
     ],
   },
   {
@@ -72,10 +68,9 @@ const MILESTONES: TimelineMilestone[] = [
     logo: `${BASE}/logos/edu/mit-aoe.svg`,
     accent: "cyan",
     badge: "Engineering & Campus Leadership",
-    marksSummary: "First Class (938 / 1500) · 135 / 150 Project Stage II",
     highlights: [
-      "Bachelor of Engineering in Electronics Engineering from MIT Academy of Engineering (Alandi), Savitribai Phule Pune University — First Class (938/1500).",
-      "Scored 135/150 in Project Stage II with electives in AI & Machine Learning and Renewable Energy Systems.",
+      "Bachelor of Engineering in Electronics Engineering from MIT Academy of Engineering (Alandi), Savitribai Phule Pune University.",
+      "Completed major final-year engineering project alongside electives in AI & Machine Learning and Renewable Energy Systems.",
       "Department Vice President (3rd Year) and Department Treasurer (4th Year).",
       "Active NSS (National Service Scheme) member in 3rd & 4th year.",
       "Planned and led college-level event management — handling student gatherings, team building, coordination, and end-to-end execution.",
@@ -90,12 +85,10 @@ const MILESTONES: TimelineMilestone[] = [
     logo: `${BASE}/logos/edu/cdac-pune.svg`,
     accent: "violet",
     badge: "Big Data Analytics Specialization",
-    marksSummary: "73.63% (589 / 800) · Grade A",
     highlights: [
-      "Post Graduate Diploma in Big Data Analytics (Feb 2020 – Jan 2021) — 73.63% (589/800), Grade A.",
-      "82/100 in Data Collection & DBMS · 80/100 in Practical Machine Learning.",
-      "77/100 in Linux & Cloud Computing · 75/100 in Python & Advanced Analytics.",
-      "Grade A in Project Work & Grade A+ in Aptitude & General English.",
+      "Post Graduate Diploma in Big Data Analytics (Feb 2020 – Jan 2021) — pivoted from Electronics into Data Engineering.",
+      "Core specialization in Data Collection & DBMS, Practical Machine Learning, Linux & Cloud Computing, and Python & Advanced Analytics.",
+      "Completed full-stack big data capstone project work.",
     ],
   },
   {
@@ -108,8 +101,9 @@ const MILESTONES: TimelineMilestone[] = [
     logoBg: "#ffffff",
     accent: "violet",
     featured: true,
+    eraLabel: "CAREER START · 5 YEARS",
+    cardSummary: "5-role progression across Solar EMS (245 plants), E-Commerce (131 DAGs, $1.05M) & EdTech",
     badge: "5 Years · Production Scale Across 3 Domains",
-    marksSummary: "$1.05M Recovered · 131 Airflow DAGs · 245 Solar Plants · −99% Lambda",
     highlights: [
       "Grew across 5 roles over 5 years in Nagpur — from foundational Selenium scraping and SQL automation to owning multi-client production data platforms.",
     ],
@@ -182,50 +176,72 @@ const MILESTONES: TimelineMilestone[] = [
     location: "Nagpur, India",
     logo: `${BASE}/logos/edu/edtech-consult.svg`,
     accent: "emerald",
+    featured: true,
+    eraLabel: "CURRENT · CONSULTING",
+    cardSummary: "Process automation, in-house analytics setup, team building, reporting & AI workflows",
     badge: "Current Consulting · In-House Setup & AI Workflows",
-    marksSummary: "Process Automation · In-House Analytics & Team Building · AI Workflows",
     highlights: [
       "Consulting independently for an EdTech organization in Nagpur to modernize academic and operational data workflows.",
       "Setting up their in-house analytics infrastructure from scratch — eliminating manual spreadsheet dependencies and standardizing source-to-warehouse pipelines.",
       "Building and guiding the in-house data & analytics team: structuring workflows, mentoring engineers/analysts, and establishing documentation and QA practices.",
       "Automating end-to-end process pipelines, daily/weekly reporting suites, and executive BI dashboards.",
-      "Integrating modern AI tools and automated workflows to accelerate data processing, reporting creation, and daily decision-making.",
+      "Integrating modern AI tools and automated workflows to accelerate data processing, report creation, and daily decision-making.",
     ],
   },
 ];
 
-// Desktop node positions on a 1200x430 SVG canvas
+// Full-width layout positions on a 1400x470 SVG canvas (stretched left-to-right; career eras highlighted & wider)
 const DESKTOP_POSITIONS = [
-  { cardX: "1%", cardY: "6%", nodeX: 98, nodeY: 222, stemH: 48, dir: "up" as const },
-  { cardX: "17.5%", cardY: "61%", nodeX: 292, nodeY: 238, stemH: 42, dir: "down" as const },
-  { cardX: "34%", cardY: "5%", nodeX: 492, nodeY: 210, stemH: 44, dir: "up" as const },
-  { cardX: "50.5%", cardY: "61%", nodeX: 690, nodeY: 242, stemH: 40, dir: "down" as const },
-  { cardX: "67%", cardY: "4%", nodeX: 892, nodeY: 205, stemH: 42, dir: "up" as const },
-  { cardX: "83%", cardY: "57%", nodeX: 1085, nodeY: 232, stemH: 36, dir: "down" as const },
+  { cardX: "0.5%", cardY: "6%", width: "13.5%", nodeX: 102, nodeY: 232, stemH: 52, dir: "up" as const },
+  { cardX: "14.5%", cardY: "61%", width: "13.5%", nodeX: 298, nodeY: 248, stemH: 38, dir: "down" as const },
+  { cardX: "28.5%", cardY: "5%", width: "14.5%", nodeX: 500, nodeY: 220, stemH: 44, dir: "up" as const },
+  { cardX: "43.5%", cardY: "61%", width: "14%", nodeX: 707, nodeY: 252, stemH: 34, dir: "down" as const },
+  { cardX: "58.5%", cardY: "3%", width: "21%", nodeX: 966, nodeY: 228, stemH: 26, dir: "up" as const },
+  { cardX: "80.5%", cardY: "54%", width: "19%", nodeX: 1260, nodeY: 234, stemH: 24, dir: "down" as const },
 ];
 
-const ACCENT_STYLES: Record<TimelineMilestone["accent"], { border: string; glow: string; dot: string; year: string }> = {
+const CAREER_PROGRESSION_STEPS = [
+  { label: "Data Analyst", period: "2021–22", milestoneId: "delphi", roleIndex: 4 },
+  { label: "Data Analyst I", period: "2022–23", milestoneId: "delphi", roleIndex: 3 },
+  { label: "Data Analyst II", period: "2023–24", milestoneId: "delphi", roleIndex: 2 },
+  { label: "Senior Data Analyst", period: "2024", milestoneId: "delphi", roleIndex: 1 },
+  { label: "Senior Data Analyst & Engineer", period: "2024–26", milestoneId: "delphi", roleIndex: 0 },
+  { label: "Freelance Consultant (EdTech)", period: "Aug 2026+", milestoneId: "freelance", roleIndex: 0 },
+];
+
+const ACCENT_STYLES: Record<
+  TimelineMilestone["accent"],
+  { border: string; hoverBorder: string; glow: string; hoverBg: string; dot: string; year: string }
+> = {
   cyan: {
-    border: "rgba(56, 189, 248, 0.35)",
-    glow: "0 0 24px rgba(56, 189, 248, 0.22)",
+    border: "rgba(56, 189, 248, 0.32)",
+    hoverBorder: "rgba(56, 189, 248, 0.85)",
+    glow: "0 0 26px rgba(56, 189, 248, 0.28)",
+    hoverBg: "linear-gradient(155deg, rgba(14, 165, 233, 0.24), rgba(8, 19, 44, 0.92))",
     dot: "#38bdf8",
     year: "#38bdf8",
   },
   blue: {
-    border: "rgba(59, 130, 246, 0.38)",
-    glow: "0 0 24px rgba(59, 130, 246, 0.22)",
+    border: "rgba(59, 130, 246, 0.35)",
+    hoverBorder: "rgba(96, 165, 250, 0.88)",
+    glow: "0 0 26px rgba(59, 130, 246, 0.28)",
+    hoverBg: "linear-gradient(155deg, rgba(37, 99, 235, 0.25), rgba(8, 19, 44, 0.92))",
     dot: "#60a5fa",
     year: "#60a5fa",
   },
   violet: {
-    border: "rgba(139, 92, 246, 0.55)",
-    glow: "0 0 28px rgba(139, 92, 246, 0.28)",
+    border: "rgba(139, 92, 246, 0.60)",
+    hoverBorder: "rgba(167, 139, 250, 0.95)",
+    glow: "0 0 34px rgba(139, 92, 246, 0.36)",
+    hoverBg: "linear-gradient(155deg, rgba(139, 92, 246, 0.32), rgba(17, 24, 62, 0.95))",
     dot: "#a78bfa",
     year: "#c4b5fd",
   },
   emerald: {
-    border: "rgba(52, 211, 153, 0.45)",
-    glow: "0 0 26px rgba(16, 185, 129, 0.24)",
+    border: "rgba(52, 211, 153, 0.55)",
+    hoverBorder: "rgba(52, 211, 153, 0.95)",
+    glow: "0 0 32px rgba(16, 185, 129, 0.32)",
+    hoverBg: "linear-gradient(155deg, rgba(16, 185, 129, 0.26), rgba(8, 28, 44, 0.94))",
     dot: "#34d399",
     year: "#34d399",
   },
@@ -233,60 +249,98 @@ const ACCENT_STYLES: Record<TimelineMilestone["accent"], { border: string; glow:
 
 function MilestoneCard({
   m,
+  isHovered,
+  onHover,
   onSelect,
 }: {
   m: TimelineMilestone;
+  isHovered: boolean;
+  onHover: (id: string | null) => void;
   onSelect: (m: TimelineMilestone) => void;
 }) {
   const st = ACCENT_STYLES[m.accent];
+  const baseBg = m.featured
+    ? m.accent === "violet"
+      ? "linear-gradient(160deg, rgba(30, 27, 75, 0.88), rgba(10, 22, 52, 0.90))"
+      : "linear-gradient(160deg, rgba(6, 48, 52, 0.82), rgba(10, 22, 52, 0.90))"
+    : "var(--fo-card)";
+
   return (
     <button
       type="button"
       onClick={() => onSelect(m)}
-      className="w-full text-left fo-card p-3.5 rounded-2xl cursor-pointer group transition-all duration-300 hover:-translate-y-1"
+      onMouseEnter={() => onHover(m.id)}
+      onMouseLeave={() => onHover(null)}
+      className={`w-full text-left fo-card rounded-2xl cursor-pointer group transition-all duration-300 ${
+        m.featured ? "p-4 sm:p-4.5" : "p-3.5"
+      } ${isHovered ? "-translate-y-1.5" : ""}`}
       style={{
-        borderColor: st.border,
-        boxShadow: m.featured ? st.glow : undefined,
-        background: m.featured
-          ? "linear-gradient(160deg, rgba(24, 24, 70, 0.85), rgba(8, 19, 44, 0.85))"
-          : "var(--fo-card)",
+        borderWidth: m.featured ? "1.5px" : "1px",
+        borderColor: isHovered ? st.hoverBorder : st.border,
+        boxShadow: isHovered ? st.glow : m.featured ? "0 0 22px rgba(56, 189, 248, 0.16)" : undefined,
+        background: isHovered ? st.hoverBg : baseBg,
       }}
     >
+      {m.eraLabel && (
+        <div
+          className="inline-flex items-center gap-1.5 mono text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-2"
+          style={{
+            background: m.accent === "violet" ? "rgba(139, 92, 246, 0.22)" : "rgba(16, 185, 129, 0.18)",
+            color: st.year,
+            border: `1px solid ${st.border}`,
+          }}
+        >
+          <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: st.dot }} />
+          {m.eraLabel}
+        </div>
+      )}
+
       <div className="flex items-start gap-2.5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={m.logo}
           alt={m.organization}
-          width={38}
-          height={38}
+          width={m.featured ? 42 : 36}
+          height={m.featured ? 42 : 36}
           className="rounded-lg flex-shrink-0"
           style={{
-            width: 38,
-            height: 38,
+            width: m.featured ? 42 : 36,
+            height: m.featured ? 42 : 36,
             objectFit: "contain",
             background: m.logoBg || "transparent",
             padding: m.logoBg ? 3 : 0,
-            border: "1px solid rgba(56, 189, 248, 0.25)",
+            border: `1px solid ${st.border}`,
           }}
         />
         <div className="min-w-0 flex-1">
           <div className="mono text-[10.5px] font-bold tracking-wide" style={{ color: st.year }}>
             {m.year}
           </div>
-          <h3 className="text-[13.5px] font-bold fo-ink leading-snug mt-0.5 line-clamp-2 group-hover:text-[var(--fo-accent)] transition-colors">
+          <h3
+            className={`font-bold fo-ink leading-snug mt-0.5 transition-colors ${
+              m.featured ? "text-[14.5px] sm:text-[15px]" : "text-[13px]"
+            }`}
+          >
             {m.title}
           </h3>
         </div>
       </div>
 
-      <div className="mt-2.5 pt-2 space-y-1" style={{ borderTop: "1px solid rgba(148, 163, 184, 0.14)" }}>
-        <p className="text-[12px] font-medium fo-body truncate">{m.organization}</p>
+      {m.cardSummary && (
+        <p className="mt-2 text-[11.5px] leading-snug fo-body line-clamp-2">{m.cardSummary}</p>
+      )}
+
+      <div className="mt-2.5 pt-2 space-y-1" style={{ borderTop: "1px solid rgba(148, 163, 184, 0.16)" }}>
+        <p className="text-[11.5px] font-medium fo-body truncate">{m.organization}</p>
         <div className="flex items-center justify-between gap-2 text-[11px] fo-muted">
           <span className="inline-flex items-center gap-1 truncate">
             <MapPin size={11} style={{ color: st.year }} className="flex-shrink-0" />
             <span className="truncate">{m.location}</span>
           </span>
-          <span className="mono text-[10.5px] font-semibold flex-shrink-0 group-hover:translate-x-0.5 transition-transform" style={{ color: st.year }}>
+          <span
+            className="mono text-[10.5px] font-semibold flex-shrink-0 group-hover:translate-x-0.5 transition-transform"
+            style={{ color: st.year }}
+          >
             Details →
           </span>
         </div>
@@ -297,6 +351,7 @@ function MilestoneCard({
 
 export default function FolioJourney() {
   const [selected, setSelected] = useState<TimelineMilestone | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [openRole, setOpenRole] = useState(0);
 
   useEffect(() => {
@@ -314,30 +369,26 @@ export default function FolioJourney() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const handleOpen = (m: TimelineMilestone) => {
-    setOpenRole(0);
+  const handleOpen = (m: TimelineMilestone, roleIdx = 0) => {
+    setOpenRole(roleIdx);
     setSelected(m);
   };
 
   return (
     <section id="experience" className="py-16 sm:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <div className="fo-kicker mb-2">Life &amp; Career Pipeline · 2009 – Present</div>
+          <div className="fo-kicker mb-2">Career Progression &amp; Journey · 2009 – Present</div>
           <h2 className="text-[32px] sm:text-[40px] font-bold">Work Experience &amp; Journey</h2>
           <div className="fo-underline fo-underline-center" />
-          <p className="mt-3.5 text-[15.5px] fo-muted max-w-2xl mx-auto">
-            Click any milestone along the live pipeline to view detailed marks, leadership roles, and year-by-year project impact.
+          <p className="mt-3.5 text-[15.5px] fo-muted max-w-3xl mx-auto">
+            Academic &amp; leadership foundations into 5+ years of production data engineering at Delphi Analytics and independent EdTech consulting.
           </p>
         </div>
 
-        {/* DESKTOP (lg+): Running Curved Horizontal Pipeline Timeline */}
-        <div className="hidden lg:block mt-10 fo-card p-6 rounded-2xl relative overflow-hidden">
-          <div className="flex items-center justify-between mb-2">
-            <span className="inline-flex items-center gap-2 text-[11.5px] font-bold mono uppercase tracking-wider px-3 py-1 rounded-full" style={{ background: "var(--fo-accent-soft)", color: "var(--fo-accent)", border: "1px solid var(--fo-border)" }}>
-              <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
-              Interactive Career Pipeline · Click any node
-            </span>
+        {/* DESKTOP (lg+): Full-Width Stretched Curved Pipeline */}
+        <div className="hidden lg:block mt-10 fo-card p-5 xl:p-6 rounded-2xl relative overflow-hidden">
+          <div className="flex items-center justify-end mb-1">
             <a
               href="#contact"
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[12px] font-bold text-white transition-all hover:scale-[1.03]"
@@ -351,10 +402,10 @@ export default function FolioJourney() {
             </a>
           </div>
 
-          <div className="relative w-full" style={{ height: 430 }}>
+          <div className="relative w-full" style={{ height: 470 }}>
             {/* Animated Curved SVG Track + Traveling Glowing Data Packets */}
             <svg
-              viewBox="0 0 1200 430"
+              viewBox="0 0 1400 470"
               preserveAspectRatio="none"
               className="absolute inset-0 w-full h-full pointer-events-none"
               aria-hidden="true"
@@ -362,9 +413,9 @@ export default function FolioJourney() {
               <defs>
                 <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.65" />
-                  <stop offset="55%" stopColor="#3b82f6" stopOpacity="0.85" />
-                  <stop offset="80%" stopColor="#a855f7" stopOpacity="0.9" />
-                  <stop offset="100%" stopColor="#34d399" stopOpacity="0.9" />
+                  <stop offset="48%" stopColor="#3b82f6" stopOpacity="0.85" />
+                  <stop offset="72%" stopColor="#a855f7" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#34d399" stopOpacity="0.95" />
                 </linearGradient>
                 <filter id="glowPacket" x="-50%" y="-50%" width="200%" height="200%">
                   <feGaussianBlur stdDeviation="4" result="blur" />
@@ -375,36 +426,32 @@ export default function FolioJourney() {
                 </filter>
               </defs>
 
-              {/* Soft outer track */}
               <path
                 id="careerTrack"
-                d="M 20 226 C 140 218, 210 245, 292 238 C 375 232, 415 205, 492 210 C 575 215, 610 248, 690 242 C 775 236, 815 200, 892 205 C 970 210, 1015 236, 1085 232 L 1185 224"
+                d="M 16 236 C 140 226, 210 256, 298 248 C 390 240, 420 214, 500 220 C 590 226, 625 258, 707 252 C 805 245, 865 222, 966 228 C 1075 234, 1165 238, 1260 234 L 1384 228"
                 fill="none"
                 stroke="rgba(56, 189, 248, 0.14)"
                 strokeWidth="10"
                 strokeLinecap="round"
               />
-              {/* Crisp core track */}
               <path
-                d="M 20 226 C 140 218, 210 245, 292 238 C 375 232, 415 205, 492 210 C 575 215, 610 248, 690 242 C 775 236, 815 200, 892 205 C 970 210, 1015 236, 1085 232 L 1185 224"
+                d="M 16 236 C 140 226, 210 256, 298 248 C 390 240, 420 214, 500 220 C 590 226, 625 258, 707 252 C 805 245, 865 222, 966 228 C 1075 234, 1165 238, 1260 234 L 1384 228"
                 fill="none"
                 stroke="url(#pipeGrad)"
-                strokeWidth="2.5"
+                strokeWidth="2.6"
                 strokeLinecap="round"
               />
-              {/* Dashed moving energy wave */}
               <path
-                d="M 20 226 C 140 218, 210 245, 292 238 C 375 232, 415 205, 492 210 C 575 215, 610 248, 690 242 C 775 236, 815 200, 892 205 C 970 210, 1015 236, 1085 232 L 1185 224"
+                d="M 16 236 C 140 226, 210 256, 298 248 C 390 240, 420 214, 500 220 C 590 226, 625 258, 707 252 C 805 245, 865 222, 966 228 C 1075 234, 1165 238, 1260 234 L 1384 228"
                 fill="none"
                 stroke="#7dd3fc"
-                strokeWidth="2.5"
+                strokeWidth="2.6"
                 strokeDasharray="14 26"
                 strokeLinecap="round"
               >
                 <animate attributeName="stroke-dashoffset" from="160" to="0" dur="3.2s" repeatCount="indefinite" />
               </path>
 
-              {/* Glowing traveling packets along the curve */}
               {[0, 1.5, 3.0].map((delay, pIdx) => (
                 <g key={pIdx} filter="url(#glowPacket)">
                   <circle r={pIdx === 0 ? "6.5" : "4.5"} fill={pIdx === 2 ? "#34d399" : "#38bdf8"} opacity="0.9">
@@ -420,11 +467,11 @@ export default function FolioJourney() {
                 </g>
               ))}
 
-              {/* Stems & Milestone Nodes */}
               {MILESTONES.map((m, idx) => {
                 const pos = DESKTOP_POSITIONS[idx];
                 const st = ACCENT_STYLES[m.accent];
                 const y2 = pos.dir === "up" ? pos.nodeY - pos.stemH : pos.nodeY + pos.stemH;
+                const isActive = hoveredId === m.id;
                 return (
                   <g key={m.id}>
                     <line
@@ -433,24 +480,37 @@ export default function FolioJourney() {
                       x2={pos.nodeX}
                       y2={y2}
                       stroke={st.dot}
-                      strokeOpacity="0.6"
-                      strokeWidth="1.8"
+                      strokeOpacity={isActive ? "1" : "0.6"}
+                      strokeWidth={isActive ? "2.6" : "1.8"}
                     />
-                    <circle cx={pos.nodeX} cy={pos.nodeY} r="13" fill="none" stroke={st.dot} strokeOpacity="0.35">
-                      <animate attributeName="r" values="8;17;8" dur={`${2.4 + idx * 0.2}s`} repeatCount="indefinite" />
-                      <animate attributeName="opacity" values="0.7;0.1;0.7" dur={`${2.4 + idx * 0.2}s`} repeatCount="indefinite" />
+                    <circle
+                      cx={pos.nodeX}
+                      cy={pos.nodeY}
+                      r={isActive ? "18" : "13"}
+                      fill="none"
+                      stroke={st.dot}
+                      strokeOpacity={isActive ? "0.85" : "0.35"}
+                    >
+                      <animate attributeName="r" values="8;18;8" dur={`${2.2 + idx * 0.2}s`} repeatCount="indefinite" />
+                      <animate attributeName="opacity" values="0.75;0.12;0.75" dur={`${2.2 + idx * 0.2}s`} repeatCount="indefinite" />
                     </circle>
-                    <circle cx={pos.nodeX} cy={pos.nodeY} r="6.5" fill="#020617" stroke={st.dot} strokeWidth="2.5" />
+                    <circle
+                      cx={pos.nodeX}
+                      cy={pos.nodeY}
+                      r={isActive ? "8.5" : m.featured ? "7.5" : "6.5"}
+                      fill={isActive ? st.dot : "#020617"}
+                      stroke={st.dot}
+                      strokeWidth="2.5"
+                    />
                   </g>
                 );
               })}
 
-              {/* End pulse at Next Deployment */}
-              <circle cx="1185" cy="224" r="10" fill="none" stroke="#34d399" strokeWidth="2">
+              <circle cx="1384" cy="228" r="10" fill="none" stroke="#34d399" strokeWidth="2">
                 <animate attributeName="r" values="6;22" dur="2s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0.9;0" dur="2s" repeatCount="indefinite" />
               </circle>
-              <circle cx="1185" cy="224" r="4.5" fill="#34d399" />
+              <circle cx="1384" cy="228" r="4.5" fill="#34d399" />
             </svg>
 
             {/* Positioned Milestone Cards */}
@@ -463,41 +523,122 @@ export default function FolioJourney() {
                   style={{
                     left: pos.cardX,
                     top: pos.cardY,
-                    width: "16.2%",
-                    zIndex: m.featured ? 12 : 10,
+                    width: pos.width,
+                    zIndex: hoveredId === m.id ? 20 : m.featured ? 14 : 10,
                   }}
                 >
-                  <MilestoneCard m={m} onSelect={handleOpen} />
+                  <MilestoneCard
+                    m={m}
+                    isHovered={hoveredId === m.id}
+                    onHover={setHoveredId}
+                    onSelect={(item) => handleOpen(item, 0)}
+                  />
                 </div>
               );
             })}
           </div>
+
+          {/* Bottom Career Ladder Heading & Step Strip: Data Analyst -> Senior Data Engineer -> Freelance */}
+          <div className="mt-2 pt-4" style={{ borderTop: "1px solid var(--fo-border)" }}>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2 text-[12.5px] font-bold fo-ink">
+                <Briefcase size={14} style={{ color: "var(--fo-accent)" }} />
+                <span>Career Progression: Data Analyst (2021) → Senior Data Analyst &amp; Engineer (2026) → Freelance EdTech Consultant</span>
+              </div>
+              <span className="mono text-[11px] fo-muted">Click any role step for full details</span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">
+              {CAREER_PROGRESSION_STEPS.map((step, sIdx) => {
+                const targetMilestone = MILESTONES.find((m) => m.id === step.milestoneId)!;
+                const isConsult = step.milestoneId === "freelance";
+                return (
+                  <button
+                    key={step.label}
+                    type="button"
+                    onClick={() => handleOpen(targetMilestone, step.roleIndex)}
+                    className="text-left px-3 py-2.5 rounded-xl transition-all cursor-pointer hover:-translate-y-0.5"
+                    style={{
+                      background: isConsult ? "rgba(16, 185, 129, 0.12)" : "rgba(56, 189, 248, 0.08)",
+                      border: `1px solid ${isConsult ? "rgba(52, 211, 153, 0.35)" : "rgba(56, 189, 248, 0.25)"}`,
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span
+                        className="mono text-[10px] font-bold"
+                        style={{ color: isConsult ? "#34d399" : "var(--fo-accent)" }}
+                      >
+                        0{sIdx + 1} · {step.period}
+                      </span>
+                    </div>
+                    <div className="text-[12px] font-semibold fo-ink mt-0.5 truncate">{step.label}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* MOBILE / TABLET (<lg): Vertical Running Pipeline */}
-        <div className="lg:hidden mt-8 relative pl-6 space-y-4">
-          <div
-            aria-hidden="true"
-            className="absolute left-2.5 top-2 bottom-2 w-0.5"
-            style={{ background: "linear-gradient(to bottom, #38bdf8, #8b5cf6, #34d399)" }}
-          />
-          {MILESTONES.map((m) => {
-            const st = ACCENT_STYLES[m.accent];
-            return (
-              <div key={m.id} className="relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[21px] top-6 w-3.5 h-3.5 rounded-full"
-                  style={{
-                    background: "#020617",
-                    border: `2.5px solid ${st.dot}`,
-                    boxShadow: `0 0 10px ${st.dot}`,
-                  }}
-                />
-                <MilestoneCard m={m} onSelect={handleOpen} />
-              </div>
-            );
-          })}
+        <div className="lg:hidden mt-8 space-y-6">
+          <div className="relative pl-6 space-y-4">
+            <div
+              aria-hidden="true"
+              className="absolute left-2.5 top-2 bottom-2 w-0.5"
+              style={{ background: "linear-gradient(to bottom, #38bdf8, #8b5cf6, #34d399)" }}
+            />
+            {MILESTONES.map((m) => {
+              const st = ACCENT_STYLES[m.accent];
+              return (
+                <div key={m.id} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[21px] top-6 w-3.5 h-3.5 rounded-full"
+                    style={{
+                      background: "#020617",
+                      border: `2.5px solid ${st.dot}`,
+                      boxShadow: `0 0 10px ${st.dot}`,
+                    }}
+                  />
+                  <MilestoneCard
+                    m={m}
+                    isHovered={hoveredId === m.id}
+                    onHover={setHoveredId}
+                    onSelect={(item) => handleOpen(item, 0)}
+                  />
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Mobile Career Progression Strip */}
+          <div className="fo-card p-4 rounded-2xl">
+            <div className="text-[12.5px] font-bold fo-ink mb-2.5">
+              Data Analyst (2021) → Senior Data Analyst &amp; Engineer (2026) → Freelance Consultant
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {CAREER_PROGRESSION_STEPS.map((step, sIdx) => {
+                const targetMilestone = MILESTONES.find((m) => m.id === step.milestoneId)!;
+                const isConsult = step.milestoneId === "freelance";
+                return (
+                  <button
+                    key={step.label}
+                    type="button"
+                    onClick={() => handleOpen(targetMilestone, step.roleIndex)}
+                    className="text-left px-3 py-2 rounded-xl cursor-pointer"
+                    style={{
+                      background: isConsult ? "rgba(16, 185, 129, 0.12)" : "rgba(56, 189, 248, 0.08)",
+                      border: `1px solid ${isConsult ? "rgba(52, 211, 153, 0.35)" : "rgba(56, 189, 248, 0.25)"}`,
+                    }}
+                  >
+                    <div className="mono text-[10px] font-bold" style={{ color: isConsult ? "#34d399" : "var(--fo-accent)" }}>
+                      0{sIdx + 1} · {step.period}
+                    </div>
+                    <div className="text-[12px] font-semibold fo-ink mt-0.5 truncate">{step.label}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -579,19 +720,9 @@ export default function FolioJourney() {
 
               {/* Modal Body */}
               <div className="px-6 py-6 space-y-6">
-                {selected.marksSummary && (
-                  <div
-                    className="p-4 rounded-xl flex items-start gap-2.5"
-                    style={{ background: "rgba(16, 185, 129, 0.10)", borderLeft: "3px solid #34d399" }}
-                  >
-                    <Award size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
-                    <div className="text-[14px] font-semibold fo-ink mono">{selected.marksSummary}</div>
-                  </div>
-                )}
-
                 <div>
                   <div className="fo-kicker mb-2.5 flex items-center gap-1.5">
-                    <Sparkles size={13} /> Key Details &amp; Achievements
+                    <Sparkles size={13} /> Key Details &amp; Highlights
                   </div>
                   <ul className="space-y-2.5">
                     {selected.highlights.map((item) => (
