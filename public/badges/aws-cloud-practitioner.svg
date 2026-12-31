@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" width="120" height="132" fill="none">
+  <defs>
+    <linearGradient id="awsBg" x1="0" y1="0" x2="120" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232f3e"/>
+      <stop offset="100%" stop-color="#131921"/>
+    </linearGradient>
+    <linearGradient id="awsBorder" x1="0" y1="0" x2="120" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#ff9900"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 4 L112 34 V98 L60 128 L8 98 V34 Z" fill="url(#awsBg)" stroke="url(#awsBorder)" stroke-width="4"/>
+  <path d="M60 11 L105 37 V95 L60 121 L15 95 V37 Z" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.2"/>
+  <!-- AWS Wordmark & Smile -->
+  <text x="60" y="49" text-anchor="middle" fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="1.5">aws</text>
+  <path d="M36 55 C48 64, 72 64, 84 55" stroke="#ff9900" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M79 53 L86 55 L82 61" stroke="#ff9900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="79" text-anchor="middle" fill="#e2e8f0" font-family="Poppins, Arial, sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.7">CLOUD PRACTITIONER</text>
+  <text x="60" y="91" text-anchor="middle" fill="#93c5fd" font-family="Poppins, Arial, sans-serif" font-size="7.8" font-weight="600" letter-spacing="0.8">ESSENTIALS</text>
+  <rect x="24" y="99" width="72" height="13" rx="6.5" fill="#ff9900" fill-opacity="0.18" stroke="#ff9900" stroke-width="1"/>
+  <text x="60" y="108" text-anchor="middle" fill="#fcd34d" font-family="Poppins, Arial, sans-serif" font-size="6.5" font-weight="700" letter-spacing="0.9">FOUNDATIONAL</text>
+</svg>

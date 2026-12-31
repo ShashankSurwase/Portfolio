@@ -1,6 +1,19 @@
 "use client";
 import React from "react";
-import { Sparkles } from "lucide-react";
+import { Award, CheckCircle2, ExternalLink, Sparkles } from "lucide-react";
+
+const BASE = "/Portfolio";
+
+interface EarnedCert {
+  name: string;
+  issuer: string;
+  category: string;
+  completedDate: string;
+  badgeSrc: string;
+  certificateHref: string;
+  summary: string;
+  skills: string[];
+}
 
 interface CourseItem {
   name: string;
@@ -11,15 +24,35 @@ interface CourseItem {
   iconSvg: React.ReactNode;
 }
 
+const EARNED_CERTS: EarnedCert[] = [
+  {
+    name: "Databricks Fundamentals Accreditation",
+    issuer: "Databricks Academy",
+    category: "Lakehouse & Big Data",
+    completedDate: "Completed Dec 30, 2026",
+    badgeSrc: `${BASE}/badges/databricks-fundamentals.svg`,
+    certificateHref: `${BASE}/certificate1.pdf`,
+    summary:
+      "Verified foundational accreditation covering Databricks Lakehouse architecture, Delta Lake ACID transactions, Apache Spark processing, and Unity Catalog governance.",
+    skills: ["Lakehouse Architecture", "Delta Lake", "Apache Spark", "Unity Catalog", "Databricks SQL"],
+  },
+  {
+    name: "AWS Cloud Practitioner Essentials",
+    issuer: "AWS Training & Certification",
+    category: "Cloud Foundations",
+    completedDate: "Completed Dec 31, 2026",
+    badgeSrc: `${BASE}/badges/aws-cloud-practitioner.svg`,
+    certificateHref: `${BASE}/certificate2.pdf`,
+    summary:
+      "Completed core AWS Cloud training covering compute, S3 storage, networking, IAM security, serverless patterns, cloud pricing models, and Well-Architected principles.",
+    skills: ["AWS Cloud Core", "IAM & Security", "S3 & Compute", "Serverless & Redshift", "Cloud Pricing"],
+  },
+];
+
 function AwsIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
-      <path
-        d="M6.5 15.5c3.2 2.2 7.8 2.2 11 0"
-        stroke="#FF9900"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+      <path d="M6.5 15.5c3.2 2.2 7.8 2.2 11 0" stroke="#FF9900" strokeWidth="2" strokeLinecap="round" />
       <path
         d="M17.5 15.5l-1.2-1.8M17.5 15.5l-2.1.4"
         stroke="#FF9900"
@@ -83,12 +116,7 @@ function LlmIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
       <circle cx="12" cy="12" r="9" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" strokeWidth="1.6" />
-      <path
-        d="M8 12h8M12 8v8M9 9l6 6M15 9l-6 6"
-        stroke="#10b981"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
+      <path d="M8 12h8M12 8v8M9 9l6 6M15 9l-6 6" stroke="#10b981" strokeWidth="1.6" strokeLinecap="round" />
       <circle cx="12" cy="12" r="2.5" fill="#10b981" />
     </svg>
   );
@@ -106,7 +134,33 @@ function AgentIcon() {
   );
 }
 
+function AiEssentialsBadgeIcon() {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`${BASE}/badges/ai-essentials.svg`}
+      alt="AI Essentials Badge"
+      width={30}
+      height={33}
+      style={{ width: 30, height: 33, objectFit: "contain" }}
+    />
+  );
+}
+
 const COURSES: CourseItem[] = [
+  {
+    name: "AI Essentials Certification",
+    issuer: "AI Practitioner & Applied GenAI",
+    category: "Generative AI Foundations",
+    iconSvg: <AiEssentialsBadgeIcon />,
+    keyPoints: [
+      "Core LLM concepts, prompt design patterns & structured task automation.",
+      "Applying generative AI safely to data engineering, SQL & BI workflows.",
+      "Evaluating model outputs, hallucination guardrails & responsible AI use.",
+      "Practical AI-assisted productivity across analytics, docs & reporting.",
+    ],
+    skills: ["AI Essentials", "Prompt Engineering", "GenAI Workflows", "Responsible AI", "AI Automation"],
+  },
   {
     name: "AWS Data Engineering Training (Digital)",
     issuer: "Amazon Web Services",
@@ -197,7 +251,6 @@ function CourseCard({ c }: { c: CourseItem }) {
       }}
     >
       <div>
-        {/* Top Header Row: Brand Logo + Issuer on Left, Blue Coming Soon Tag on Right */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
@@ -217,7 +270,6 @@ function CourseCard({ c }: { c: CourseItem }) {
             </div>
           </div>
 
-          {/* BLUE COMING SOON TAG — LOCATED ABOVE THE NAME */}
           <span
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide flex-shrink-0"
             style={{
@@ -227,16 +279,14 @@ function CourseCard({ c }: { c: CourseItem }) {
             }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-            Coming Soon 🔓
+            Coming Soon
           </span>
         </div>
 
-        {/* Course / Certification Name */}
         <h3 className="mt-4 text-[16px] sm:text-[17px] font-bold fo-ink leading-snug min-h-[46px]">
           {c.name}
         </h3>
 
-        {/* Impactful Key Curriculum Points */}
         <div className="mt-3 space-y-1.5 text-[12.5px] sm:text-[13px] leading-relaxed">
           {c.keyPoints.map((pt, idx) => (
             <div key={idx} className="flex items-start gap-2">
@@ -247,7 +297,6 @@ function CourseCard({ c }: { c: CourseItem }) {
         </div>
       </div>
 
-      {/* Bottom Tech Pills */}
       <div
         className="mt-4 pt-3 flex flex-wrap gap-1.5"
         style={{ borderTop: "1px solid var(--fo-border)" }}
@@ -273,29 +322,107 @@ function CourseCard({ c }: { c: CourseItem }) {
 export default function FolioCertifications() {
   return (
     <section id="certifications" className="py-16 sm:py-20 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 text-center mb-8">
-        <div
-          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-3"
-          style={{ background: "var(--fo-accent-soft)", color: "var(--fo-accent)" }}
-        >
-          <Sparkles size={13} /> Continuous Upskilling &amp; Active Learning
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="text-center mb-10">
+          <div
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-3"
+            style={{ background: "var(--fo-accent-soft)", color: "var(--fo-accent)" }}
+          >
+            <Award size={14} /> Verified Credentials &amp; Active Learning
+          </div>
+          <h2 className="text-[32px] sm:text-[40px] font-bold">
+            Certifications &amp; Continuous Learning
+          </h2>
+          <div className="fo-underline fo-underline-center" />
+          <p className="mt-3.5 text-[15px] sm:text-[16px] fo-muted max-w-2xl mx-auto">
+            Completed industry certifications with verifiable badges and PDFs, alongside active cloud, data engineering, and AI programs in progress.
+          </p>
         </div>
-        <h2 className="text-[32px] sm:text-[40px] font-bold">
-          Learning New Things &amp; Certifications Coming Soon
-        </h2>
-        <div className="fo-underline fo-underline-center" />
-        <p className="mt-3.5 text-[15px] sm:text-[16px] fo-muted max-w-2xl mx-auto">
-          Technical programs, official curriculums, and certifications I am actively taking and unlocking soon to engineer production data systems.
-        </p>
+
+        {/* Earned / Completed Certifications with Badges & PDF Links */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          {EARNED_CERTS.map((cert) => (
+            <div
+              key={cert.name}
+              className="fo-card fo-card-hover p-5 sm:p-6 rounded-2xl flex flex-col justify-between gap-4"
+              style={{
+                background: "var(--fo-card)",
+                border: "1px solid var(--fo-border)",
+              }}
+            >
+              <div className="flex items-start gap-4 sm:gap-5">
+                <div className="flex-shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={cert.badgeSrc}
+                    alt={`${cert.name} badge`}
+                    width={84}
+                    height={92}
+                    style={{ width: 84, height: 92, objectFit: "contain" }}
+                  />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11.5px] font-bold uppercase tracking-wider" style={{ color: "var(--fo-accent)" }}>
+                      {cert.issuer}
+                    </span>
+                    <span
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                      style={{
+                        background: "rgba(16, 185, 129, 0.12)",
+                        border: "1px solid rgba(16, 185, 129, 0.35)",
+                        color: "#10b981",
+                      }}
+                    >
+                      <CheckCircle2 size={12} />
+                      <span>Completed</span>
+                    </span>
+                  </div>
+
+                  <h3 className="mt-1.5 text-[17px] sm:text-[18.5px] font-bold fo-ink leading-snug">
+                    {cert.name}
+                  </h3>
+                  <p className="text-[12px] fo-muted font-medium mt-0.5">{cert.completedDate}</p>
+                  <p className="mt-2 text-[13px] fo-muted leading-relaxed">{cert.summary}</p>
+                </div>
+              </div>
+
+              <div className="pt-3.5 flex flex-wrap items-center justify-between gap-3" style={{ borderTop: "1px solid var(--fo-border)" }}>
+                <div className="flex flex-wrap gap-1.5">
+                  {cert.skills.map((s) => (
+                    <span key={s} className="fo-tag !text-[11px]">{s}</span>
+                  ))}
+                </div>
+                <a
+                  href={cert.certificateHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="fo-btn !py-2 !px-3.5 !text-[12px] flex-shrink-0"
+                >
+                  View Certificate <ExternalLink size={13} />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Upcoming Marquee Heading */}
+        <div className="text-center mb-4">
+          <div
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11.5px] font-semibold uppercase tracking-wider"
+            style={{ background: "var(--fo-bg-soft)", border: "1px solid var(--fo-border)", color: "var(--fo-muted)" }}
+          >
+            <Sparkles size={13} style={{ color: "var(--fo-accent)" }} /> In Progress &amp; Upcoming
+          </div>
+        </div>
       </div>
 
       {/* Rolling Right-to-Left Infinite Marquee Track */}
       <div className="relative w-full overflow-hidden py-3">
-        {/* Left & Right gradient fade masks */}
         <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-28 z-10 bg-gradient-to-r from-[var(--fo-bg)] to-transparent" />
         <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-28 z-10 bg-gradient-to-l from-[var(--fo-bg)] to-transparent" />
 
-        {/* Double-loop track ensures seamless infinite right-to-left scroll */}
         <div className="fo-marquee-track">
           {COURSES.map((c, i) => (
             <CourseCard key={`course-a-${i}`} c={c} />

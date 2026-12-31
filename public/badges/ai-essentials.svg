@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" width="120" height="132" fill="none">
+  <defs>
+    <linearGradient id="aiBg" x1="0" y1="0" x2="120" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="aiBorder" x1="0" y1="0" x2="120" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 4 L112 34 V98 L60 128 L8 98 V34 Z" fill="url(#aiBg)" stroke="url(#aiBorder)" stroke-width="4"/>
+  <path d="M60 11 L105 37 V95 L60 121 L15 95 V37 Z" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.2"/>
+  <!-- AI Sparkle & Neural Node Icon -->
+  <circle cx="60" cy="45" r="18" fill="#8b5cf6" fill-opacity="0.18" stroke="#a78bfa" stroke-width="1.5"/>
+  <path d="M60 31 L63.2 41.8 L74 45 L63.2 48.2 L60 59 L56.8 48.2 L46 45 L56.8 41.8 Z" fill="#38bdf8"/>
+  <circle cx="72" cy="34" r="2.2" fill="#34d399"/>
+  <circle cx="48" cy="56" r="2.2" fill="#c4b5fd"/>
+  <text x="60" y="79" text-anchor="middle" fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.2">AI</text>
+  <text x="60" y="92" text-anchor="middle" fill="#c4b5fd" font-family="Poppins, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1">ESSENTIALS</text>
+  <rect x="24" y="99" width="72" height="13" rx="6.5" fill="#3b82f6" fill-opacity="0.2" stroke="#60a5fa" stroke-width="1"/>
+  <text x="60" y="108" text-anchor="middle" fill="#93c5fd" font-family="Poppins, Arial, sans-serif" font-size="6.4" font-weight="700" letter-spacing="0.9">IN PROGRESS</text>
+</svg>
