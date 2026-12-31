@@ -1,11 +1,11 @@
 "use client";
-import { ArrowRight, Mail, Download, GraduationCap } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Mail, Download, GraduationCap, Sparkles, Database, Activity } from "lucide-react";
 import { PROFILE } from "@/lib/profile";
 
 // Site is served under /Portfolio (see next.config.ts basePath); static assets need the prefix.
 const BASE = "/Portfolio";
 
-// Brand logos (lucide has no brand icons in this version) — inline SVG marks.
 function LinkedInIcon({ size = 19 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -13,6 +13,7 @@ function LinkedInIcon({ size = 19 }: { size?: number }) {
     </svg>
   );
 }
+
 function GithubIcon({ size = 19 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -28,21 +29,42 @@ const SOCIALS = [
 ];
 
 export default function FolioHero() {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+    setTilt({ x: nx, y: ny });
+  };
+
   return (
-    <section id="top" className="pt-32 pb-14 sm:pt-36 sm:pb-16">
+    <section id="top" className="pt-28 pb-12 sm:pt-36 sm:pb-16">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-10 lg:gap-14 items-center">
         <div className="min-w-0">
-          <p className="text-[17px] font-medium" style={{ color: "var(--fo-accent)", fontFamily: "var(--font-poppins), Poppins, sans-serif" }}>
-            Hello, I&apos;m
-          </p>
-          <h1 className="mt-1 text-[34px] sm:text-[54px] leading-[1.1] font-bold break-words">
-            {PROFILE.name}
+          {/* Glowing pill badge */}
+          <div
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12px] font-semibold tracking-wide mb-4"
+            style={{
+              background: "var(--fo-accent-soft)",
+              border: "1px solid var(--fo-border-strong)",
+              color: "var(--fo-accent)",
+              boxShadow: "0 0 20px rgba(56, 189, 248, 0.18)",
+            }}
+          >
+            <Sparkles size={13} />
+            <span className="mono">{PROFILE.title}</span>
+          </div>
+
+          <p className="text-[15.5px] font-medium fo-muted">Hello, I&apos;m</p>
+          <h1 className="mt-1 text-[38px] sm:text-[56px] leading-[1.08] font-bold break-words">
+            <span className="fo-ink">{PROFILE.name}</span>
           </h1>
-          <p className="mt-2.5 text-[21px] sm:text-[25px] font-semibold" style={{ color: "var(--fo-accent)" }}>
-            {PROFILE.title}
+          <p className="mt-2.5 text-[20px] sm:text-[26px] font-bold fo-gradient-text leading-snug">
+            Engineering Data Into Business Intelligence.
           </p>
 
-          <div className="mt-6 text-[16px] sm:text-[17px] leading-[1.7] max-w-2xl space-y-4">
+          <div className="mt-5 text-[15.5px] sm:text-[16.5px] leading-[1.7] max-w-2xl space-y-4 fo-body">
             <p>
               I engineer complete data systems — pipelines, warehouses, dashboards, and automation — that businesses run on every day.
             </p>
@@ -51,21 +73,21 @@ export default function FolioHero() {
               <p>
                 Over 5+ years as the lead data engineer inside a consultancy, I&apos;ve architected the full stack for <strong className="fo-ink">6 client companies across 3 industries</strong>:
               </p>
-              <ul className="mt-2.5 space-y-1.5 pl-1 text-[15px] sm:text-[15.5px]">
-                <li className="flex items-start gap-2">
-                  <span className="text-[var(--fo-accent)] font-bold select-none">•</span>
+              <ul className="mt-2.5 space-y-2 pl-1 text-[14.5px] sm:text-[15.5px]">
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "var(--fo-accent)", boxShadow: "0 0 8px var(--fo-accent)" }} />
                   <span>
                     <strong className="fo-ink">Multi-client ecommerce platform</strong> → 250+ daily tables, <strong className="fo-ink">$1.05M revenue recovered</strong>
                   </span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[var(--fo-accent)] font-bold select-none">•</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#a855f7", boxShadow: "0 0 8px #a855f7" }} />
                   <span>
                     <strong className="fo-ink">EdTech analytics suite</strong> → 5,000+ students, <strong className="fo-ink">grading cut from 7 days to 1 hour</strong>
                   </span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[var(--fo-accent)] font-bold select-none">•</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#fbbf24", boxShadow: "0 0 8px #fbbf24" }} />
                   <span>
                     <strong className="fo-ink">Solar IoT platform</strong> → 85 plants on Redshift Serverless, <strong className="fo-ink">99% cost reduction, ≤10-min freshness</strong>
                   </span>
@@ -73,22 +95,25 @@ export default function FolioHero() {
               </ul>
             </div>
 
-            <p className="text-[14.5px] sm:text-[15px] pt-0.5 leading-[1.6]">
+            <p className="text-[14px] sm:text-[14.5px] pt-0.5 leading-[1.6] fo-muted">
               I own the lifecycle end-to-end: <span className="fo-ink font-medium">on-site client discovery → architecture → Airflow/ClickHouse/Redshift engineering → BI deployment → SLA monitoring → team onboarding</span>.
             </p>
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a href="#projects" className="fo-btn">
-              See my work <ArrowRight size={15} />
+            <a href="#projects" className="fo-btn !rounded-full">
+              Explore Projects <ArrowRight size={15} />
             </a>
-            <a href="#contact" className="fo-btn-light">
-              <Mail size={15} /> Contact me
+            <a href={PROFILE.resumeHref} target="_blank" rel="noopener noreferrer" className="fo-btn-light !rounded-full">
+              <Download size={15} /> Resume
+            </a>
+            <a href="#contact" className="fo-navlink inline-flex items-center gap-1.5 text-[14.5px] font-semibold">
+              Let&apos;s Connect <ArrowRight size={14} />
             </a>
           </div>
 
           {/* Social icons */}
-          <div className="mt-8 flex items-center gap-3">
+          <div className="mt-7 flex items-center gap-3">
             {SOCIALS.map((s) => (
               <a
                 key={s.label}
@@ -97,37 +122,84 @@ export default function FolioHero() {
                 rel="noopener noreferrer"
                 aria-label={s.label}
                 title={s.label}
-                className="inline-flex items-center justify-center w-11 h-11 rounded-full transition-all"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full transition-all hover:border-[var(--fo-accent)] hover:text-[var(--fo-accent)] hover:shadow-[0_0_20px_rgba(56,189,248,0.28)]"
                 style={{ background: "var(--fo-card)", border: "1px solid var(--fo-border)", color: "var(--fo-ink)" }}
               >
-                <s.icon size={19} />
+                <s.icon size={18} />
               </a>
             ))}
           </div>
 
-          {/* Education — side by side */}
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14.5px] fo-muted">
+          {/* Education */}
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] fo-muted mono">
             <span className="inline-flex items-center gap-2">
-              <GraduationCap size={15} /> PG-DBDA, C-DAC Pune
+              <GraduationCap size={15} style={{ color: "var(--fo-accent)" }} /> PG-DBDA, C-DAC Pune
             </span>
             <span className="inline-flex items-center gap-2">
-              <GraduationCap size={15} /> B.E. Electronics, MIT Pune
+              <GraduationCap size={15} style={{ color: "var(--fo-accent)" }} /> B.E. Electronics, MIT Pune
             </span>
           </div>
         </div>
 
-        {/* Photo */}
-        <div className="w-full max-w-[380px] mx-auto lg:mx-0 lg:ml-auto flex flex-col items-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${BASE}/profile.png`}
-            alt={`Portrait of ${PROFILE.name}`}
-            width={420}
-            height={520}
-            className="fo-photo w-full"
-            style={{ aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "top center" }}
+        {/* Right Column: Glowing Halo Frame around Portrait + Telemetry Badges + Quote */}
+        <div
+          onMouseMove={handleMouseMove}
+          onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+          className="w-full max-w-[390px] mx-auto lg:mx-0 lg:ml-auto flex flex-col items-center relative"
+        >
+          {/* Ambient neon halo behind photo */}
+          <div
+            aria-hidden="true"
+            className="absolute -inset-4 rounded-3xl blur-2xl opacity-55 pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.35), rgba(37, 99, 235, 0.18), transparent 70%)",
+            }}
           />
-          <p className="mt-3.5 text-center text-[13.5px] sm:text-[14px] italic fo-muted leading-relaxed px-2 font-normal">
+
+          <div
+            className="relative w-full transition-transform duration-300 ease-out"
+            style={{
+              transform: `perspective(900px) rotateY(${tilt.x * 0.4}deg) rotateX(${-tilt.y * 0.4}deg)`,
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${BASE}/profile.png`}
+              alt={`Portrait of ${PROFILE.name}`}
+              width={420}
+              height={520}
+              className="fo-photo w-full"
+              style={{ aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "top center" }}
+            />
+
+            {/* Floating Telemetry Chips */}
+            <div
+              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11.5px] font-semibold mono absolute -top-3 -left-3 shadow-lg backdrop-blur-md"
+              style={{
+                background: "var(--fo-card)",
+                border: "1px solid var(--fo-border-strong)",
+                color: "var(--fo-ink)",
+              }}
+            >
+              <Database size={13} style={{ color: "var(--fo-accent)" }} />
+              <span>ClickHouse · Redshift</span>
+            </div>
+
+            <div
+              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11.5px] font-semibold mono absolute bottom-3 -right-3 shadow-lg backdrop-blur-md"
+              style={{
+                background: "var(--fo-card)",
+                border: "1px solid rgba(16, 185, 129, 0.45)",
+                color: "var(--fo-ink)",
+              }}
+            >
+              <Activity size={13} className="text-emerald-400" />
+              <span>131 DAGs · 99%+ SLA</span>
+            </div>
+          </div>
+
+          <p className="relative mt-4 text-center text-[13.5px] sm:text-[14px] italic fo-muted leading-relaxed px-2 font-normal">
             &ldquo;Debug your history, open-source what you learn, and keep deploying a better version of yourself.&rdquo;
           </p>
         </div>

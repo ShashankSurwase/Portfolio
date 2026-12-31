@@ -107,6 +107,19 @@ const DETAILS: Record<string, { blurb: string; results: string[] }> = {
 };
 
 const DOMAIN_FILTER: Record<string, string> = { ecommerce: "E-commerce", edtech: "EdTech", energy: "Energy" };
+const DOMAIN_GLOW: Record<string, string> = {
+  ecommerce: "fo-glow-ecom",
+  "E-commerce": "fo-glow-ecom",
+  edtech: "fo-glow-edtech",
+  EdTech: "fo-glow-edtech",
+  energy: "fo-glow-energy",
+  Energy: "fo-glow-energy",
+};
+const DOMAIN_COLOR: Record<string, { bg: string; color: string }> = {
+  ecommerce: { bg: "rgba(14, 165, 233, 0.14)", color: "#38bdf8" },
+  edtech: { bg: "rgba(139, 92, 246, 0.15)", color: "#a78bfa" },
+  energy: { bg: "rgba(245, 158, 11, 0.15)", color: "#fbbf24" },
+};
 const ICONS: Record<string, typeof ShoppingCart> = { ecommerce: ShoppingCart, edtech: BookOpen, energy: Sun };
 const FILTERS = ["All", "E-commerce", "EdTech", "Energy"] as const;
 const EDTECH_SUBFILTERS = ["All", "Production", "AI R&D"] as const;
@@ -162,9 +175,9 @@ export default function FolioProjects() {
               const label = DOMAIN_FILTER[d.id];
               const count = PROJECTS.filter((p) => p.domain === label).length;
               return (
-                <div key={d.id} className="fo-card fo-card-hover fo-fade-up p-6 flex flex-col">
+                <div key={d.id} className={`fo-card fo-card-hover fo-fade-up p-6 flex flex-col ${DOMAIN_GLOW[d.id] || ""}`}>
                   <div className="flex items-center justify-between">
-                    <span className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: "var(--fo-accent-soft)", color: "var(--fo-accent)" }}>
+                    <span className="w-12 h-12 rounded-xl flex items-center justify-center" style={DOMAIN_COLOR[d.id] || { background: "var(--fo-accent-soft)", color: "var(--fo-accent)" }}>
                       <Icon size={22} />
                     </span>
                     <span className="fo-chip !text-[11px] !py-1 !px-2.5"><Users size={11} /> {d.clients}</span>
@@ -246,7 +259,7 @@ export default function FolioProjects() {
                     return (
                       <div
                         key={p.id}
-                        className="fo-card fo-card-hover fo-fade-up flex flex-col overflow-hidden"
+                        className={`fo-card fo-card-hover fo-fade-up flex flex-col overflow-hidden ${DOMAIN_GLOW[p.domain] || ""}`}
                         style={{ animationDelay: `${i * 40}ms` }}
                       >
                         <button onClick={() => setProjDetail(p)} className="fo-proj-btn group flex flex-col text-left cursor-pointer flex-1">

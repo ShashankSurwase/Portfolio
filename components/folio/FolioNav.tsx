@@ -11,7 +11,7 @@ function FolioThemeToggle() {
       onClick={toggle}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className="inline-flex items-center justify-center w-9 h-9 rounded-lg transition-colors"
+      className="inline-flex items-center justify-center w-9 h-9 rounded-lg transition-all cursor-pointer hover:border-[var(--fo-accent)]"
       style={{
         background: "var(--fo-card)",
         border: "1px solid var(--fo-border)",
@@ -48,30 +48,42 @@ export default function FolioNav() {
       className="fixed top-0 left-0 right-0 z-40 transition-all duration-300"
       style={{
         background: scrolled ? "var(--fo-nav-scrolled)" : "transparent",
-        backdropFilter: scrolled ? "blur(10px)" : "none",
-        WebkitBackdropFilter: scrolled ? "blur(10px)" : "none",
+        backdropFilter: scrolled ? "blur(16px)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
         borderBottom: scrolled ? "1px solid var(--fo-border)" : "1px solid transparent",
+        boxShadow: scrolled ? "0 8px 32px rgba(2, 6, 23, 0.25)" : "none",
       }}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-2.5 min-w-0">
+        <a href="#top" className="flex items-center gap-2.5 min-w-0 group">
           <span
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[12px] font-bold flex-shrink-0"
-            style={{ background: "var(--fo-accent-deep)", color: "#fff" }}
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-[12px] font-bold flex-shrink-0 mono transition-shadow group-hover:shadow-[0_0_18px_rgba(56,189,248,0.5)]"
+            style={{
+              background: "linear-gradient(135deg, #0ea5e9, #2563eb)",
+              color: "#fff",
+              border: "1px solid rgba(56, 189, 248, 0.45)",
+            }}
           >
             SS
           </span>
-          <span className="fo-ink text-[16px] font-bold tracking-tight truncate">{PROFILE.name}</span>
+          <span className="fo-ink text-[15.5px] font-bold tracking-tight truncate">{PROFILE.name}</span>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-1">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="fo-navlink">{l.label}</a>
+            <a key={l.href} href={l.href} className="fo-navlink">
+              {l.label}
+            </a>
           ))}
         </nav>
 
         <div className="hidden md:flex items-center gap-2.5">
-          <a href={PROFILE.resumeHref} target="_blank" rel="noopener noreferrer" className="fo-btn !py-2 !px-3.5 !text-[12.5px]">
+          <a
+            href={PROFILE.resumeHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="fo-btn !py-2 !px-3.5 !text-[12.5px] !rounded-full"
+          >
             <Download size={14} /> Resume
           </a>
           <FolioThemeToggle />
@@ -90,14 +102,17 @@ export default function FolioNav() {
       </div>
 
       {open && (
-        <div className="md:hidden px-5 pb-5 pt-2 space-y-3" style={{ background: "var(--fo-card)", borderBottom: "1px solid var(--fo-border)" }}>
+        <div
+          className="md:hidden px-5 pb-5 pt-2 space-y-2 backdrop-blur-xl"
+          style={{ background: "var(--fo-nav-scrolled)", borderBottom: "1px solid var(--fo-border)" }}
+        >
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block fo-navlink text-[15px] py-1">
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block fo-navlink text-[15px] py-1.5">
               {l.label}
             </a>
           ))}
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
-            <a href={PROFILE.resumeHref} target="_blank" rel="noopener noreferrer" className="fo-btn !py-2 !px-3.5 !text-[12px]">
+            <a href={PROFILE.resumeHref} target="_blank" rel="noopener noreferrer" className="fo-btn !py-2 !px-4 !text-[12.5px] !rounded-full">
               <Download size={13} /> Resume
             </a>
           </div>

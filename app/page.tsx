@@ -1,3 +1,4 @@
+import DataPlatformCanvas from "@/components/folio/DataPlatformCanvas";
 import FolioNav from "@/components/folio/FolioNav";
 import FolioHero from "@/components/folio/FolioHero";
 import FolioAbout from "@/components/folio/FolioAbout";
@@ -12,18 +13,21 @@ import FolioFooter from "@/components/folio/FolioFooter";
 export default function Home() {
   return (
     <div className="folio min-h-screen">
-      <FolioNav />
-      <main>
-        <FolioHero />
-        <FolioAbout />
-        <FolioStats />
-        <FolioJourney />
-        <FolioProjects />
-        <FolioSkills />
-        <FolioCertifications />
-        <FolioContact />
-      </main>
-      <FolioFooter />
+      <DataPlatformCanvas />
+      <div className="relative z-10">
+        <FolioNav />
+        <main>
+          <FolioHero />
+          <FolioStats />
+          <FolioAbout />
+          <FolioJourney />
+          <FolioProjects />
+          <FolioSkills />
+          <FolioCertifications />
+          <FolioContact />
+        </main>
+        <FolioFooter />
+      </div>
     </div>
   );
 }
