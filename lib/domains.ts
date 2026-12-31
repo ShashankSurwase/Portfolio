@@ -19,53 +19,42 @@ export const DOMAINS: DomainDetail[] = [
     name: "E-commerce & Retail",
     clients: "3 client brands",
     tagline:
-      "Complete data platforms for three consumer brands selling one SKU across up to 31 channels — marketplaces, D2C sites, quick-commerce and offline retail.",
+      "Unified 7-module omnichannel data, BI, MIS & observability platform across 3 consumer brands (31+ sources) — from <10 AM automated portal/OTP ingestion to $1.05M UAE ASIN recovery and 30 enterprise dashboards.",
     overview:
-      "Three separate engagements: a D2C apparel brand (India), a personal-care brand (India + UAE), and a K-beauty cosmetics brand (India). In each case the business could not get one reliable cross-channel number. I built the full stack — raw platform exports to unified warehouse to dashboards, ML and automated reporting — with strict revenue traceability.",
+      "Three separate engagements: a D2C apparel brand (India), a personal-care brand (India + UAE), and a K-beauty cosmetics brand (India). In each case teams lost hours to manual portal logins and could not get one reliable cross-channel number. I engineered the complete 7-module stack: unattended S3→ClickHouse ingestion, 129-col unified sales & 92-col inventory facts, marketplace ads + GA4 BigQuery attribution, automated 16-channel MIS, 300+ table observability, and a 30-dashboard BI suite.",
     engagements: [
       {
-        title: "D2C Apparel Brand (India)",
+        title: "Omnichannel Ingestion, Modeling & Supply Chain (Modules 01–03)",
         points: [
-          "131 production Airflow DAGs integrating 31 source systems — Amazon SP-API, Vendor Central & Ads, Flipkart, Myntra, Ajio, quick-commerce (Blinkit, Swiggy, Zepto), WMS/OMS, logistics, attribution and GA4/BigQuery.",
-          "Schema-fingerprint validation (CSV header hash) catches upstream changes before bad data enters the warehouse; Excel-driven column mapping means a new marketplace needs a spreadsheet row, not code — onboarding cut from 2–5 days to 2–4 hours.",
-          "1,400+ SQL transformations; Kafka consumers for same-day event data; 80+ hours/month of manual MIS eliminated.",
-          "RFM segmentation (scikit-learn + R) proved the top 20% of customers drive 70–80% of revenue; product adjacency analysis deployed to live product pages; demand forecasting drives real purchase orders.",
-          "Real-time cross-channel inventory visibility in Grafana across 5+ fulfilment locations.",
+          "130+ Airflow DAGs, Playwright/Selenium + Gmail IMAP 2FA OTP bots, and 7 systemd FastAPI webhooks unifying 31+ sources (Amazon, Flipkart, Myntra, Ajio, Q-Comm, D2C, WMS, ClickPost, 100+ EBO POS, GT) into AWS S3 Parquet → ClickHouse before 10:00 AM daily (<1 hr D2C freshness).",
+          "Hourly (10 * * * *) 129-col unified_sales_fact + order-level & 180-day views with combo child-SKU revenue splits; recovered $1.05M in unattributed UAE marketplace revenue (ASIN match rate 0% → 99.8%) at ~15,000 records/sec.",
+          "92-col SKU × Facility inventory fact computing True In-Stock ADS (36 channel-ADS cols), M/L/XL size-set fill rate, 70-day factory pre-PO triggers, and 5-org email/store RBAC BI.",
         ],
       },
       {
-        title: "Personal-Care Brand (India + UAE)",
+        title: "Ads Attribution, MIS, Observability & 30-Dashboard BI (Modules 04–07)",
         points: [
-          "Unified 6 platforms into one revenue view — 94,497 records, $3.78M tracked, 96.5% mapped.",
-          "Recovered $1.05M in unattributed UAE marketplace revenue by root-causing an ASIN encoding bug: match rate 0% → 99.8%.",
-          "5-step processing framework cut pipeline runtime 53s → 6s (8.8×) at ~15,000 records/second.",
-          "Per-platform match-rate monitoring with >0.5% deviation alerts; 22+ executive KPIs on C-suite dashboards; master catalog of 1,425 products and 9,975 platform-SKU mappings.",
-        ],
-      },
-      {
-        title: "K-Beauty Brand (India)",
-        points: [
-          "ClickHouse warehouse built from scratch: 30+ tables over 5 source systems (ERP, OMS, Shopify, marketplace and retail sub-channels).",
-          "Three standardised write patterns matched to data semantics — snapshot refresh, incremental append, delta upsert.",
-          "27 production reports + version-controlled Power BI inventory dashboard covering ₹5.79 Cr revenue, 87,514 transactions, 28,419 orders.",
+          "Marketplace Ads (ASIN/FSN → SKU + <10d stock guard) unified with raw GA4 BigQuery event funnels and 30-day First-Touch vs. Last-Click attribution + TACoS/MER tracking.",
+          "Dependency-gated Daily/Weekly/Monthly A4 email MIS suite across 16 channels (7 AM / 8 AM D2C + 11 AM Marketplaces) with MTD pacing & CM1/CM2 margin—saving 80+ analyst hrs/month.",
+          "Control Tower governing 300+ tables (1h/3h/20h lag SLAs, Delete+Insert duplicacy <0.15%, 2-track Account Manager vs. Engineer alert routing) + 30-Dashboard Power BI / Superset suite cutting ad-hoc asks by 70%.",
         ],
       },
     ],
     metrics: [
-      "131 Airflow DAGs",
-      "31 source systems",
-      "$1.05M recovered",
-      "$3.78M reconciled",
-      "1,400+ SQL files",
-      "~15,000 records/sec",
-      "27 automated reports",
+      "31+ source systems",
+      "130+ Airflow DAGs",
+      "$1.05M UAE recovered",
+      "<10 AM & <1 hr SLAs",
+      "129-col sales · 92-col inv",
+      "300+ tables monitored",
+      "30 BI dashboards",
       "80+ hrs/month saved",
     ],
     dataFlow:
-      "Marketplace / D2C / logistics / ads sources → REST · SFTP · Selenium · webhooks → Airflow (131 DAGs) → Python + SQL transforms → S3 + PostgreSQL → ClickHouse warehouse → Superset · Grafana · Power BI → business teams",
+      "31+ Marketplaces / D2C / Webhooks / WMS / POS / GT / GA4 BigQuery → Playwright OTP + Airflow (130+ DAGs) + FastAPI hooks → AWS S3 Parquet → ClickHouse (Sales & Inventory Facts, Ads/GA4 Marts) → 300+ Table Observability Gate → 30 Superset/Power BI Dashboards + 16-Channel Daily MIS",
     stack: [
-      "Python", "SQL", "Apache Airflow", "ClickHouse", "PostgreSQL", "Kafka",
-      "AWS S3", "BigQuery", "Superset", "Grafana", "Power BI", "Selenium / Playwright",
+      "Python", "SQL", "Apache Airflow", "ClickHouse", "AWS S3 Parquet", "Playwright / Selenium",
+      "FastAPI Webhooks", "Google BigQuery / GA4", "Power BI", "Apache Superset", "Grafana", "PostgreSQL",
     ],
   },
   {

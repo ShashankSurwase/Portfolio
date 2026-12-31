@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingCart, BookOpen, Sun, X, Users, Workflow, ArrowRight, ArrowLeft, CheckCircle2, Target, Wrench } from "lucide-react";
 import { DOMAINS, DomainDetail } from "@/lib/domains";
 import { EDTECH_PROJECTS, EdTechProject } from "@/lib/edtech-projects";
+import { ECOM_PROJECTS } from "@/lib/ecom-projects";
 
 const COVER = "/Portfolio/covers";
 
@@ -26,8 +27,8 @@ const repoUrl = (domain: "E-commerce" | "EdTech" | "Energy", n: number) =>
   `${REPO_ROOT[domain]}/tree/main/Project-${String(n).padStart(2, "0")}`;
 
 // Unified project card model across domains:
-// - EdTech uses 11 structured 5-minute overview cards + portfolio_overview.gif (from lib/edtech-projects.ts).
-// - E-commerce & Energy retain their existing card & modal summaries until updated.
+// - E-commerce (7 modules) & EdTech (11 modules) use structured 5-min overview cards + portfolio_overview.gif.
+// - Energy retains its existing card & modal summaries until updated.
 type Project = {
   id: string;
   title: string;
@@ -35,9 +36,9 @@ type Project = {
   image: string;
   tags: string[];
   repo: string;
-  // Legacy summary fields (E-commerce & Energy)
+  // Legacy summary fields (Energy)
   impact?: string;
-  // Structured 5-min overview fields (EdTech)
+  // Structured 5-min overview fields (E-commerce & EdTech)
   step?: string;
   stage?: string;
   kind?: "Production" | "AI R&D";
@@ -48,10 +49,10 @@ type Project = {
   metrics?: string[];
 };
 
-const mappedEdTechProjects: Project[] = EDTECH_PROJECTS.map((p: EdTechProject) => ({
+const toProject = (domain: "E-commerce" | "EdTech") => (p: EdTechProject): Project => ({
   id: p.id,
   title: p.title,
-  domain: "EdTech",
+  domain,
   image: p.image,
   tags: p.tags,
   repo: p.repo,
@@ -63,31 +64,14 @@ const mappedEdTechProjects: Project[] = EDTECH_PROJECTS.map((p: EdTechProject) =
   benefit: p.benefit,
   details: p.details,
   metrics: p.metrics,
-}));
+});
 
 const PROJECTS: Project[] = [
-  // E-COMMERCE & RETAIL
-  {
-    id: "ecom_multi_marketplace_airflow_etl",
-    title: "Multi-Client Data Engineering Platform",
-    domain: "E-commerce",
-    image: `${COVER}/ecom_multi_marketplace_airflow_etl.svg`,
-    impact: "Python 3.11 & Apache Airflow 131-DAG production platform automating multi-marketplace browser scraping (Selenium/Playwright with IMAP 2FA interception) and API ingestion across 31 source systems into a dual PostgreSQL & ClickHouse data warehouse.",
-    tags: ["Python Automation", "Apache Airflow (131 DAGs)", "Selenium / Playwright", "PostgreSQL", "ClickHouse", "AWS S3"],
-    repo: repoUrl("E-commerce", 1),
-  },
-  {
-    id: "ecom_unified_sales_inventory_facts",
-    title: "Unified Sales, INVMS Inventory & ClickHouse Analytics Platform",
-    domain: "E-commerce",
-    image: `${COVER}/ecom_unified_sales_inventory_facts.svg`,
-    impact: "ClickHouse Single Source of Truth (SSOT) data platform harmonizing 12 revenue platforms into all_platform_sales (129-col) via date-level UNIONs, partner-to-child SKU mapping (ASIN/FSN/Style ID), and INVMS inventory (92-col) across 9 facility types and 4 Reliance sub-channels (Ajio, Azorte, Tira Off/On). Engineered 3 explicit ClickHouse write patterns (TRUNCATE+INSERT, append+OPTIMIZE, deleteInsert) with an hourly Airflow DAG (15-day rolling DELETE+INSERT mutation window), powering predictive ML feature datasets and 28 team KPI dashboards with $1.05M recovered in unattributed UAE revenue.",
-    tags: ["ClickHouse SSOT (129-col)", "all_platform_sales Fact", "INVMS Inventory (92-col)", "3 Write Patterns", "15-Day DELETE+INSERT Window", "Predictive ML Layer", "$1.05M ASIN Recovery", "28 Team Dashboards"],
-    repo: repoUrl("E-commerce", 2),
-  },
+  // E-COMMERCE & RETAIL (7 projects from ECOM GitHub repo)
+  ...ECOM_PROJECTS.map(toProject("E-commerce")),
 
   // EDTECH & ACADEMIC ANALYTICS (11 projects from EdTech GitHub repo)
-  ...mappedEdTechProjects,
+  ...EDTECH_PROJECTS.map(toProject("EdTech")),
 
   // RENEWABLE ENERGY (SOLAR)
   {
@@ -110,16 +94,8 @@ const PROJECTS: Project[] = [
   },
 ];
 
-// Per-project detail fallback for E-commerce & Energy when a project card is clicked.
+// Per-project detail fallback for Energy when a project card is clicked.
 const DETAILS: Record<string, { blurb: string; results: string[] }> = {
-  ecom_multi_marketplace_airflow_etl: {
-    blurb: "A production Python 3.11 & Apache Airflow platform of 131 pipelines that ingests, validates, and transforms data from 31 disconnected sales, logistics, and marketing systems into a PostgreSQL & ClickHouse dual warehouse. Engineered headless Selenium and Playwright browser automation scripts with an automated Gmail/IMAP 2FA OTP interception engine to extract non-API seller portal reports without human intervention.",
-    results: ["Python 3.11 Automation", "31 sources → 1 warehouse", "131 Airflow DAGs", "Selenium/Playwright 2FA", "80+ hrs/month saved"],
-  },
-  ecom_unified_sales_inventory_facts: {
-    blurb: "Designed and engineered a ClickHouse OLAP data warehouse from scratch acting as the Single Source of Truth (SSOT) for all team analytics, predictive ML forecasting, and executive dashboarding across 12+ sales channels and 9 inventory facility types. The all_platform_sales pipeline harmonizes raw tables across 12 platforms via date-level UNIONs and maps partner SKUs (ASINs, FNSKUs, Style IDs) to internal master Child SKUs with revenue disaggregation down to individual child items. The INVMS inventory fact consolidates 9 facility types with True-ADS calculation and 36 platform-ADS columns powering PO replenishment. Engineered 3 explicit write patterns suited for ClickHouse OLAP semantics—TRUNCATE+INSERT for snapshots (INVMS), putDataframe()+OPTIMIZE TABLE for appends, and deleteInsert() for date-keyed operational tables. An hourly Airflow DAG ingests live 1-hour sales while executing a 15-day rolling DELETE+INSERT mutation window, backed by parameterised on-demand historical backfill DAGs. Consolidated 4 Reliance sub-channels (Ajio, Azorte, Tira Off/On) for the first time into a single view and recovered $1.05M in unattributed UAE marketplace revenue by fixing an ASIN character-encoding bug (match rate 0% → 99.8%). Powers 28 production BI dashboards across sales, inventory, marketing ROAS, and return diagnostics.",
-    results: ["ClickHouse SSOT (129/92 cols)", "3 ClickHouse Write Patterns", "all_platform_sales & INVMS", "15-Day DELETE+INSERT Window", "$1.05M Revenue Recovered", "28 Production BI Dashboards"],
-  },
   energy_iot_ingestion_pipeline: {
     blurb: "Event-driven serverless ingestion of 5-minute solar telemetry from two datalogger families across 245 solar plants (~70,560 files/day). Re-architected a connection-heavy Lambda design into a scheduled Redshift Data API pipeline — cutting compute invocations 864,000 → 8,600/month (−99%). Added a real-time Kinesis streaming lane cutting latency from minutes to seconds.",
     results: ["245 solar plants live", "Latency minutes → seconds", "Lambda invocations −99%", "740M+ rows ingested"],
@@ -224,7 +200,9 @@ export default function FolioProjects() {
                     <p className="text-[13px] fo-muted mt-0.5">
                       {active === "EdTech"
                         ? `${selectedDomain.clients} · 9 Production Systems + 2 AI R&D Case Studies`
-                        : `${selectedDomain.clients} · ${domainItems.length} projects`}
+                        : active === "E-commerce"
+                          ? `${selectedDomain.clients} · 7 Production Systems (31+ Sources → 30 BI Dashboards)`
+                          : `${selectedDomain.clients} · ${domainItems.length} projects`}
                     </p>
                   </div>
 
