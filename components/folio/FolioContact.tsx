@@ -14,6 +14,7 @@ import { PROFILE } from "@/lib/profile";
 
 const BASE = "/Portfolio";
 const LOGO = `${BASE}/logos`;
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
 
 interface ContactFormData {
   fullName: string;
@@ -93,28 +94,49 @@ export default function FolioContact() {
     const refId = `SS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `Portfolio Contact from ${formData.fullName.trim()} (Ref: ${refId})`,
-          _template: "table",
-          _captcha: "false",
-          "Reference ID": refId,
-          "Full Name": formData.fullName.trim(),
-          "Email Address": formData.email.trim(),
-          "Phone Number": formData.phone.trim() || "Not provided",
-          Message: formData.message.trim(),
-          "Submitted At (IST)": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-        }),
-      });
+      if (WEB3FORMS_KEY) {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `Portfolio Contact from ${formData.fullName.trim()} (Ref: ${refId})`,
+            from_name: formData.fullName.trim(),
+            replyto: formData.email.trim(),
+            name: formData.fullName.trim(),
+            email: formData.email.trim(),
+            phone: formData.phone.trim() || "Not provided",
+            message: formData.message.trim(),
+          }),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          throw new Error(data?.message || "Web3Forms relay unavailable.");
+        }
+      } else {
+        const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `Portfolio Contact from ${formData.fullName.trim()} (Ref: ${refId})`,
+            _template: "table",
+            _captcha: "false",
+            "Reference ID": refId,
+            "Full Name": formData.fullName.trim(),
+            "Email Address": formData.email.trim(),
+            "Phone Number": formData.phone.trim() || "Not provided",
+            Message: formData.message.trim(),
+            "Submitted At (IST)": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+          }),
+        });
 
-      const payload = await res.json().catch(() => null);
-      if (!res.ok || payload?.success === "false" || payload?.success === false) {
-        throw new Error(payload?.message || "Unable to deliver right now.");
+        const payload = await res.json().catch(() => null);
+        if (!res.ok || payload?.success === "false" || payload?.success === false) {
+          throw new Error(payload?.message || "Unable to deliver right now.");
+        }
       }
 
       setSubmittedData({
@@ -126,7 +148,7 @@ export default function FolioContact() {
       });
     } catch {
       setSubmitError(
-        `Could not reach the mail relay right now. Please email directly at ${PROFILE.email}.`
+        `Mail relay unreachable from this network. Use 1-click Gmail Web or your email app below to deliver pre-filled directly to ${PROFILE.email}.`
       );
     } finally {
       setIsSubmitting(false);
@@ -140,11 +162,16 @@ export default function FolioContact() {
     setSubmittedData(null);
   };
 
+  const fallbackSubject = `Portfolio Connect: ${formData.fullName || "Inquiry"}`;
+  const fallbackBody = `Name: ${formData.fullName}\nEmail: ${formData.email}\nPhone: ${formData.phone || "-"}\n\n${formData.message}`;
+
+  const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    PROFILE.email
+  )}&su=${encodeURIComponent(fallbackSubject)}&body=${encodeURIComponent(fallbackBody)}`;
+
   const mailtoFallbackHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    `Portfolio Connect: ${formData.fullName || "Inquiry"}`
-  )}&body=${encodeURIComponent(
-    `Name: ${formData.fullName}\nEmail: ${formData.email}\nPhone: ${formData.phone || "-"}\n\n${formData.message}`
-  )}`;
+    fallbackSubject
+  )}&body=${encodeURIComponent(fallbackBody)}`;
 
   return (
     <section
@@ -475,7 +502,7 @@ export default function FolioContact() {
 
                   {submitError && (
                     <div
-                      className="p-2.5 rounded-xl flex items-start justify-between gap-2 text-[11.5px]"
+                      className="p-3 rounded-xl space-y-2 text-[11.5px]"
                       style={{
                         background: "rgba(239, 68, 68, 0.1)",
                         border: "1px solid rgba(239, 68, 68, 0.35)",
@@ -486,9 +513,22 @@ export default function FolioContact() {
                         <AlertCircle size={14} className="flex-shrink-0 mt-0.5" />
                         <span>{submitError}</span>
                       </div>
-                      <a href={mailtoFallbackHref} className="underline font-semibold flex-shrink-0">
-                        Open Email App
-                      </a>
+                      <div className="flex flex-wrap gap-2 pl-5">
+                        <a
+                          href={gmailComposeHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/50 text-sky-200 font-semibold hover:bg-sky-500/30 transition-colors"
+                        >
+                          Send via Gmail Web →
+                        </a>
+                        <a
+                          href={mailtoFallbackHref}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-600/60 text-slate-200 font-semibold hover:border-sky-400 transition-colors"
+                        >
+                          Open Email App
+                        </a>
+                      </div>
                     </div>
                   )}
 
