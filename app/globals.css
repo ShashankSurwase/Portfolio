@@ -257,12 +257,19 @@ body {
   box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
 }
 
-/* ── Hero photo ──────────────────────────────────────────────── */
+/* ── Hero photo & About circular orbital ring ───────────────── */
 .folio .fo-photo {
   width: 100%; border-radius: 18px;
   border: 1px solid rgba(56, 189, 248, 0.38);
   box-shadow: 0 0 38px rgba(14, 165, 233, 0.24), var(--fo-shadow-lg);
   object-fit: cover;
+}
+@keyframes foOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.folio .fo-orbit-ring {
+  animation: foOrbitSpin 28s linear infinite;
 }
 
 /* ── Skills Horizontal Telemetry Marquee Lanes ───────────────── */
@@ -296,7 +303,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .folio .fo-fade-up { animation: none !important; }
+  .folio .fo-fade-up,
+  .folio .fo-orbit-ring { animation: none !important; }
   .folio .fo-marquee-viewport {
     overflow-x: auto;
     -webkit-mask-image: none;

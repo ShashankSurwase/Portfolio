@@ -1,478 +1,331 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Quote,
-  ShieldCheck,
-  Layers,
-  Repeat,
-  Sparkles,
-  KeyRound,
-  Clock,
-  CheckCircle2,
-  SlidersHorizontal,
-  Search,
-  FileText,
-  Users,
-  Activity,
-  Coffee,
-  Wrench,
-  DollarSign,
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { Database, BarChart3, Workflow, Compass, Sparkles, MapPin, Briefcase } from "lucide-react";
+import { PROFILE } from "@/lib/profile";
 
-type TabKey = "models" | "patterns" | "rigor";
+const BASE = "/Portfolio";
 
-interface MentalModel {
+interface CapabilityPillar {
   title: string;
-  tagline: string;
   description: string;
+  accent: string;
+  softBg: string;
+  border: string;
+  glow: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
 }
 
-const MENTAL_MODELS: MentalModel[] = [
+const PILLARS: CapabilityPillar[] = [
   {
-    title: "Standards-First",
-    tagline: "Benchmark before building",
+    title: "Data Engineering & Platform Development",
     description:
-      "Before writing SQL or pipeline logic, I establish the governing business standard (GAAP revenue rules, marketplace API specs, academic grading formulas). If none exists, I formalize one with stakeholders so every metric has a verifiable source of truth.",
-    icon: ShieldCheck,
+      "Designing scalable data pipelines, integrating multiple data sources, developing ETL/ELT workflows, and building reliable data infrastructure using Python, SQL, Apache Airflow, PostgreSQL, ClickHouse, and cloud technologies.",
+    accent: "#38bdf8",
+    softBg: "rgba(56, 189, 248, 0.14)",
+    border: "rgba(56, 189, 248, 0.34)",
+    glow: "0 0 28px rgba(56, 189, 248, 0.18)",
+    icon: Database,
   },
   {
-    title: "Enablement > Handoff",
-    tagline: "Build tools business users can drive",
+    title: "Analytics Engineering & Business Intelligence",
     description:
-      "The best data platform is one business teams can operate without engineering intervention. I build Excel-driven ingestion configs, persona-specific dashboards, and self-serve metric layers so teams move fast without filing Jira tickets.",
-    icon: Users,
+      "Transforming raw data into structured analytical datasets, developing KPI frameworks, engineering reporting systems, and building interactive dashboards that provide meaningful business insights.",
+    accent: "#a78bfa",
+    softBg: "rgba(139, 92, 246, 0.15)",
+    border: "rgba(167, 139, 250, 0.34)",
+    glow: "0 0 28px rgba(139, 92, 246, 0.18)",
+    icon: BarChart3,
   },
   {
-    title: "Domain Before Stack",
-    tagline: "Master the business physics first",
+    title: "Intelligent Automation & Integration",
     description:
-      "Ecommerce, EdTech, or Enterprise SaaS — I learn the domain's operational physics first (ASIN settlement logic, exam scoring schemes, inventory turnover) before choosing tools. Technology stacks are interchangeable; domain truth is not.",
-    icon: Layers,
-  },
-  {
-    title: "Reliability > Speed",
-    tagline: "Speed comes from not fixing broken data",
-    description:
-      "Watermark + lookback windows, idempotent reprocessing, schema-fingerprint validation, and automated quality gates in CI/CD. True engineering velocity is built on never having to debug or re-run historical bad data twice.",
-    icon: Repeat,
-  },
-  {
-    title: "Systems That Outlive Me",
-    tagline: "Documentation is part of the deliverable",
-    description:
-      "Standardized design patterns (modular ingestion, incremental upserts), exhaustive data dictionaries, and structured team onboarding. A data system that requires its original author to maintain is technical debt.",
-    icon: Sparkles,
-  },
-];
-
-interface TransferPattern {
-  name: string;
-  insight: string;
-  examples: { domain: string; detail: string }[];
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-}
-
-const TRANSFER_PATTERNS: TransferPattern[] = [
-  {
-    name: "Identity Resolution",
-    insight: "Every domain has a 'master key' problem. Solve entity identity once, reuse everywhere.",
-    examples: [
-      { domain: "Ecommerce", detail: "ASIN / FSN / SKU reconciliation across 12+ channel backends and inventory feeds." },
-      { domain: "EdTech", detail: "Student sis_id mapping across separate LMS, batch enrollment, and exam portals." },
-      { domain: "Enterprise", detail: "Account and entity mapping across CRM, ERP, and payment gateway webhooks." },
-    ],
-    icon: KeyRound,
-  },
-  {
-    name: "Late-Arriving & Corrected Data",
-    insight: "Watermark + lookback window + idempotent reprocessing = permanent pipeline stability.",
-    examples: [
-      { domain: "Ecommerce", detail: "Marketplace settlement and fee deduction files landing 7–14 days post-transaction." },
-      { domain: "EdTech", detail: "Physical exam OMR sheets scanned and uploaded in batches days after test day." },
-      { domain: "Enterprise", detail: "Bank reconciliation files and retroactively adjusted commission schedules." },
-    ],
-    icon: Clock,
-  },
-  {
-    name: "Source of Truth Audit",
-    insight: "Every business has a governing source of truth. Audit against it or drift silently.",
-    examples: [
-      { domain: "Ecommerce", detail: "Reconciliation against marketplace fee schedules, tax codes, and remittance records." },
-      { domain: "EdTech", detail: "Algorithmic enforcement of multi-tier board exam marking and negative scoring rules." },
-      { domain: "Enterprise", detail: "Financial ledger reconciliation matching transactional events against bank payouts." },
-    ],
-    icon: CheckCircle2,
-  },
-  {
-    name: "Stakeholder Translation",
-    insight: "Same underlying data, vastly different operational questions. Build parameterized layers, not fixed reports.",
-    examples: [
-      { domain: "Finance", detail: "Needs payout settlement reconciliation, tax breakdown, and gross-to-net margins." },
-      { domain: "Growth & Ops", detail: "Needs real-time ad spend vs. GMV, dispatch throughput, and inventory runway." },
-      { domain: "Leadership", detail: "Needs high-level unit economics, retention cohorts, and executive health KPIs." },
-    ],
-    icon: SlidersHorizontal,
-  },
-];
-
-interface OperatingPrinciple {
-  title: string;
-  tagline: string;
-  description: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-}
-
-const OPERATING_PRINCIPLES: OperatingPrinciple[] = [
-  {
-    title: "I Go On-Site",
-    tagline: "Real friction lives on the ground, not in Jira",
-    description:
-      "Retail headquarters, distribution centers, and campus control rooms. I sit beside inventory managers, audit physical scanning rooms, and watch team workflows firsthand. Operational bottlenecks reveal themselves in person.",
-    icon: Search,
-  },
-  {
-    title: "I Write to Think",
-    tagline: "Architecture docs and data dictionaries before code",
-    description:
-      "Every pipeline starts with a written design doc. Every data warehouse table gets a documented data dictionary. Every unexpected edge case gets a blameless post-mortem. Writing exposes structural gaps before code is written.",
-    icon: FileText,
-  },
-  {
-    title: "Data Quality as a Product",
-    tagline: "Automated schema-fingerprints and SLA alerts",
-    description:
-      "Schema-fingerprint hashing at ingestion. Automated match-rate monitoring (>0.5% deviation triggers instant alerts). Quality gates and integration tests baked into CI/CD prevent downstream dashboard errors.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "I Teach What I Build",
-    tagline: "Systems scale through people and documentation",
-    description:
-      "Designed a 1-month intern curriculum (Python, SQL, Airflow, ClickHouse, Grafana) that took newcomers to production readiness in 30 days. Created shadow projects and guided training so platforms run independently.",
-    icon: Users,
-  },
-  {
-    title: "Cost & Correctness Co-Optimized",
-    tagline: "The cheapest pipeline is the one that never needs rework",
-    description:
-      "Cloud efficiency is an architectural discipline. Cut serverless compute invocations by -99% through smart batching and event scheduling. High engineering standards minimize expensive compute and eliminate rework.",
-    icon: DollarSign,
-  },
-];
-
-const BEYOND_WORK = [
-  {
-    icon: Activity,
-    title: "Marathon Discipline",
-    desc: "Long-distance running mirrors pipeline engineering: consistent pacing, early warning signals, and deliberate recovery.",
-  },
-  {
-    icon: Coffee,
-    title: "The 2-Minute Rule",
-    desc: "If I cannot explain a metric or data model to a non-technical stakeholder in 2 minutes, I don't understand it well enough.",
-  },
-  {
-    icon: Wrench,
-    title: "Hardware & Home Lab",
-    desc: "Building custom mechanical keyboards and home servers. Respecting physical hardware constraints sharpens software intuition.",
+      "Developing Python-based automation, API integrations, automated reporting workflows, and intelligent solutions that eliminate repetitive processes, improve operational efficiency, and streamline business workflows.",
+    accent: "#34d399",
+    softBg: "rgba(16, 185, 129, 0.14)",
+    border: "rgba(52, 211, 153, 0.34)",
+    glow: "0 0 28px rgba(16, 185, 129, 0.18)",
+    icon: Workflow,
   },
 ];
 
 export default function FolioAbout() {
-  const [activeTab, setActiveTab] = useState<TabKey>("models");
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
+    setTilt({ x: nx, y: ny });
+  };
 
   return (
-    <section id="about" className="py-16 sm:py-24">
+    <section id="about" className="py-16 sm:py-24 relative">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
-        <div className="text-center">
-          <div className="fo-kicker">Engineering Philosophy &amp; Approach</div>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.45 }}
+          className="text-center"
+        >
+          <div className="fo-kicker">Who I Am &amp; How I Build</div>
           <h2 className="text-[32px] sm:text-[42px] font-bold mt-1">About Me</h2>
           <div className="fo-underline fo-underline-center" />
+        </motion.div>
+
+        {/* Top Row: Circular Glowing Portrait Frame + Narrative Intro */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-10 lg:gap-14 items-center">
+          {/* Left: Shifted Portrait in Animated Circular Cyber-Halo Frame */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5 }}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+            className="flex flex-col items-center relative mx-auto w-full max-w-[360px]"
+          >
+            {/* Ambient Radial Aura */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-2 rounded-full blur-3xl opacity-55 pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.36), rgba(37, 99, 235, 0.22), transparent 72%)",
+              }}
+            />
+
+            {/* Interactive 3D Tilt Circular Frame */}
+            <div
+              className="relative flex items-center justify-center transition-transform duration-300 ease-out"
+              style={{
+                transform: `perspective(900px) rotateY(${tilt.x * 0.45}deg) rotateX(${-tilt.y * 0.45}deg)`,
+              }}
+            >
+              {/* Outer Rotating Orbital Ring */}
+              <div
+                aria-hidden="true"
+                className="fo-orbit-ring absolute -inset-3.5 rounded-full pointer-events-none"
+                style={{
+                  border: "1.5px dashed rgba(56, 189, 248, 0.45)",
+                }}
+              />
+
+              {/* Secondary Subtle Glow Ring */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-1.5 rounded-full pointer-events-none"
+                style={{
+                  background: "linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(37, 99, 235, 0.25), rgba(139, 92, 246, 0.45))",
+                  padding: "2px",
+                  WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                  WebkitMaskComposite: "xor",
+                  maskComposite: "exclude",
+                }}
+              />
+
+              {/* Circular Portrait */}
+              <div
+                className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full overflow-hidden"
+                style={{
+                  border: "2px solid rgba(56, 189, 248, 0.5)",
+                  boxShadow: "0 0 42px rgba(14, 165, 233, 0.28), 0 18px 36px rgba(2, 6, 23, 0.78)",
+                  background: "rgba(8, 19, 44, 0.85)",
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`${BASE}/profile.png`}
+                  alt={`Portrait of ${PROFILE.name}`}
+                  width={360}
+                  height={360}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+
+              {/* Floating Identity Pills Anchored Around Circle */}
+              <motion.div
+                animate={{ y: [0, -4, 0] }}
+                transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold mono absolute top-2 -left-4 shadow-lg backdrop-blur-md"
+                style={{
+                  background: "rgba(8, 19, 44, 0.88)",
+                  border: "1px solid var(--fo-border-strong)",
+                  color: "var(--fo-ink)",
+                }}
+              >
+                <Briefcase size={12} style={{ color: "var(--fo-accent)" }} />
+                <span>5+ Years Exp</span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, 4, 0] }}
+                transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold mono absolute bottom-3 -right-4 shadow-lg backdrop-blur-md"
+                style={{
+                  background: "rgba(8, 19, 44, 0.88)",
+                  border: "1px solid rgba(52, 211, 153, 0.45)",
+                  color: "var(--fo-ink)",
+                }}
+              >
+                <MapPin size={12} className="text-emerald-400" />
+                <span>Pune · Remote / Hybrid</span>
+              </motion.div>
+            </div>
+
+            {/* Personal Motto Quote Below Circle */}
+            <p className="relative mt-6 text-center text-[13.5px] italic fo-muted leading-relaxed px-3">
+              &ldquo;Debug your history, open-source what you learn, and keep deploying a better version of yourself.&rdquo;
+            </p>
+          </motion.div>
+
+          {/* Right: Editorial Bio Narrative */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.75] fo-body"
+          >
+            <h3 className="text-[24px] sm:text-[32px] font-bold leading-snug fo-ink">
+              Engineering Data into <span className="fo-gradient-text">Intelligence.</span>
+            </h3>
+
+            <p>
+              I&apos;m a{" "}
+              <strong className="fo-ink font-semibold">
+                Data Engineer, Analytics Engineer, and Automation Engineer
+              </strong>{" "}
+              with 5+ years of experience designing and developing data-driven systems, scalable analytical platforms,
+              and intelligent automation solutions.
+            </p>
+
+            <p>
+              My work revolves around transforming complex, fragmented data into reliable, structured, and actionable
+              information. I work across the complete data lifecycle — from data extraction, integration, and pipeline
+              engineering to data modelling, analytics, visualization, and business process automation.
+            </p>
+
+            <p>
+              Over the years, I&apos;ve contributed to engineering and analytics initiatives across{" "}
+              <strong className="fo-ink font-semibold">
+                E-Commerce, Education Technology, and Renewable Energy
+              </strong>
+              , working with diverse data sources, business applications, and operational systems. My experience includes
+              building automated ETL/ELT pipelines, integrating APIs and databases, developing analytical data
+              warehouses, engineering reporting ecosystems, and delivering solutions that simplify complex business
+              operations.
+            </p>
+          </motion.div>
         </div>
 
-        {/* Executive Manifesto Hook */}
-        <div
-          className="mt-10 p-6 sm:p-9 rounded-2xl relative overflow-hidden transition-all shadow-sm"
+        {/* Middle Row: What I Bring to the Table (3 Pillars) */}
+        <div className="mt-16">
+          <div className="flex items-center gap-4 mb-7">
+            <div className="h-px flex-1" style={{ background: "linear-gradient(90deg, transparent, var(--fo-border))" }} />
+            <h3 className="text-[20px] sm:text-[24px] font-bold fo-ink text-center">
+              What I Bring to the Table
+            </h3>
+            <div className="h-px flex-1" style={{ background: "linear-gradient(90deg, var(--fo-border), transparent)" }} />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {PILLARS.map((pillar, idx) => {
+              const Icon = pillar.icon;
+              return (
+                <motion.div
+                  key={pillar.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  className="fo-card fo-card-hover p-6 sm:p-7 rounded-2xl flex flex-col gap-4"
+                  style={{
+                    borderColor: pillar.border,
+                    boxShadow: `${pillar.glow}, var(--fo-shadow)`,
+                  }}
+                >
+                  <div className="flex items-center gap-3.5">
+                    <span
+                      className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                      style={{
+                        background: pillar.softBg,
+                        color: pillar.accent,
+                        border: `1px solid ${pillar.border}`,
+                      }}
+                    >
+                      <Icon size={20} />
+                    </span>
+                    <h4 className="text-[17px] sm:text-[18px] font-bold fo-ink leading-snug">
+                      {pillar.title}
+                    </h4>
+                  </div>
+
+                  <p className="text-[14.5px] fo-muted leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Bottom Row: My Engineering Philosophy & Goal */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="mt-10 fo-card p-6 sm:p-8 lg:p-9 rounded-2xl relative overflow-hidden"
           style={{
-            background: "var(--fo-card)",
-            border: "1px solid var(--fo-border)",
+            borderColor: "var(--fo-border-strong)",
+            background: "linear-gradient(145deg, rgba(8, 22, 52, 0.85), rgba(6, 15, 36, 0.78))",
           }}
         >
-          <div className="flex flex-col md:flex-row items-start md:items-center gap-5 sm:gap-6">
+          <div className="flex flex-col md:flex-row items-start gap-5">
             <span
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
+              className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
               style={{
                 background: "var(--fo-accent-soft)",
                 color: "var(--fo-accent)",
+                border: "1px solid var(--fo-border-strong)",
               }}
             >
-              <Quote size={26} className="rotate-180" />
+              <Compass size={22} />
             </span>
-            <div className="space-y-2">
-              <h3 className="text-[19px] sm:text-[23px] font-bold fo-ink leading-snug">
-                &ldquo;My measure of success isn&apos;t &lsquo;does the pipeline run?&rsquo; —
-                it&apos;s &lsquo;can the CFO defend this number in a board meeting?&rsquo;&rdquo;
+
+            <div className="space-y-3 flex-1">
+              <h3 className="text-[20px] sm:text-[23px] font-bold fo-ink">
+                My Engineering Philosophy
               </h3>
-              <p className="text-[15px] sm:text-[16px] fo-muted leading-relaxed">
-                <strong className="fo-ink font-semibold">Core belief:</strong> Trustworthy data requires
-                audit-grade pipelines, domain-deep business logic, and self-serve interfaces non-technical
-                stakeholders can operate themselves.
+              <p className="text-[15px] sm:text-[15.5px] fo-body leading-relaxed">
+                I believe good engineering is not just about writing code or building systems — it&apos;s about
+                understanding problems, designing practical solutions, and creating technology that delivers measurable
+                value.
               </p>
+              <p className="text-[15px] sm:text-[15.5px] fo-muted leading-relaxed">
+                I focus on building solutions that are scalable, maintainable, data-driven, and aligned with real
+                business requirements.
+              </p>
+
+              <div
+                className="pt-4 mt-4 flex items-start sm:items-center gap-2.5"
+                style={{ borderTop: "1px solid rgba(56, 189, 248, 0.2)" }}
+              >
+                <Sparkles size={17} className="flex-shrink-0 mt-0.5 sm:mt-0" style={{ color: "var(--fo-accent)" }} />
+                <p className="text-[15.5px] sm:text-[17px] font-bold fo-ink leading-snug">
+                  My goal is simple:{" "}
+                  <span className="fo-gradient-text">
+                    Build intelligent data systems that turn information into impact.
+                  </span>
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Tab Controls */}
-        <div className="mt-10 flex flex-wrap justify-center gap-2 sm:gap-3">
-          <button
-            onClick={() => setActiveTab("models")}
-            className="px-5 py-2.5 rounded-xl text-[14px] sm:text-[14.5px] font-semibold transition-all cursor-pointer flex items-center gap-2"
-            style={{
-              background: activeTab === "models" ? "var(--fo-accent)" : "var(--fo-card)",
-              color: activeTab === "models" ? "#ffffff" : "var(--fo-muted)",
-              border: `1px solid ${activeTab === "models" ? "var(--fo-accent)" : "var(--fo-border)"}`,
-              boxShadow: activeTab === "models" ? "0 4px 12px rgba(67, 97, 238, 0.25)" : "none",
-            }}
-          >
-            <ShieldCheck size={16} />
-            <span>How I Think (Mental Models)</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("patterns")}
-            className="px-5 py-2.5 rounded-xl text-[14px] sm:text-[14.5px] font-semibold transition-all cursor-pointer flex items-center gap-2"
-            style={{
-              background: activeTab === "patterns" ? "var(--fo-accent)" : "var(--fo-card)",
-              color: activeTab === "patterns" ? "#ffffff" : "var(--fo-muted)",
-              border: `1px solid ${activeTab === "patterns" ? "var(--fo-accent)" : "var(--fo-border)"}`,
-              boxShadow: activeTab === "patterns" ? "0 4px 12px rgba(67, 97, 238, 0.25)" : "none",
-            }}
-          >
-            <Repeat size={16} />
-            <span>Patterns That Transfer</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("rigor")}
-            className="px-5 py-2.5 rounded-xl text-[14px] sm:text-[14.5px] font-semibold transition-all cursor-pointer flex items-center gap-2"
-            style={{
-              background: activeTab === "rigor" ? "var(--fo-accent)" : "var(--fo-card)",
-              color: activeTab === "rigor" ? "#ffffff" : "var(--fo-muted)",
-              border: `1px solid ${activeTab === "rigor" ? "var(--fo-accent)" : "var(--fo-border)"}`,
-              boxShadow: activeTab === "rigor" ? "0 4px 12px rgba(67, 97, 238, 0.25)" : "none",
-            }}
-          >
-            <SlidersHorizontal size={16} />
-            <span>How I Operate (Rigor)</span>
-          </button>
-        </div>
-
-        {/* Tab Content Display */}
-        <div className="mt-8">
-          <AnimatePresence mode="wait">
-            {/* Tab 1: Mental Models */}
-            {activeTab === "models" && (
-              <motion.div
-                key="models"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-              >
-                {MENTAL_MODELS.map((m) => (
-                  <div
-                    key={m.title}
-                    className="fo-card fo-card-hover p-6 rounded-2xl flex flex-col justify-between transition-all"
-                    style={{
-                      background: "var(--fo-card)",
-                      border: "1px solid var(--fo-border)",
-                    }}
-                  >
-                    <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <span
-                          className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                          style={{
-                            background: "var(--fo-accent-soft)",
-                            color: "var(--fo-accent)",
-                          }}
-                        >
-                          <m.icon size={19} />
-                        </span>
-                        <div>
-                          <h4 className="text-[16px] font-bold fo-ink leading-tight">{m.title}</h4>
-                          <span className="text-[12px] font-medium" style={{ color: "var(--fo-accent)" }}>
-                            {m.tagline}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="text-[13.5px] fo-muted leading-relaxed mt-2">{m.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            )}
-
-            {/* Tab 2: Patterns That Transfer */}
-            {activeTab === "patterns" && (
-              <motion.div
-                key="patterns"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-5"
-              >
-                {TRANSFER_PATTERNS.map((p) => (
-                  <div
-                    key={p.name}
-                    className="fo-card fo-card-hover p-6 rounded-2xl flex flex-col justify-between transition-all"
-                    style={{
-                      background: "var(--fo-card)",
-                      border: "1px solid var(--fo-border)",
-                    }}
-                  >
-                    <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <span
-                          className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                          style={{
-                            background: "var(--fo-accent-soft)",
-                            color: "var(--fo-accent)",
-                          }}
-                        >
-                          <p.icon size={19} />
-                        </span>
-                        <div>
-                          <h4 className="text-[17px] font-bold fo-ink leading-tight">{p.name}</h4>
-                          <span className="text-[11.5px] uppercase tracking-wider fo-muted font-semibold">
-                            Universal Architecture Pattern
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Insight Callout */}
-                      <div
-                        className="p-3 rounded-xl text-[13px] font-medium my-3"
-                        style={{
-                          background: "var(--fo-bg-soft)",
-                          borderLeft: "3px solid var(--fo-accent)",
-                          color: "var(--fo-ink)",
-                        }}
-                      >
-                        {p.insight}
-                      </div>
-
-                      {/* Domain Examples */}
-                      <div className="space-y-2 mt-4 text-[13px]">
-                        {p.examples.map((ex) => (
-                          <div key={ex.domain} className="flex items-start gap-2">
-                            <span
-                              className="px-2 py-0.5 rounded text-[11px] font-bold flex-shrink-0"
-                              style={{
-                                background: "var(--fo-accent-soft)",
-                                color: "var(--fo-accent)",
-                              }}
-                            >
-                              {ex.domain}
-                            </span>
-                            <span className="fo-muted leading-snug">{ex.detail}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            )}
-
-            {/* Tab 3: Engineering Rigor */}
-            {activeTab === "rigor" && (
-              <motion.div
-                key="rigor"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-              >
-                {OPERATING_PRINCIPLES.map((r) => (
-                  <div
-                    key={r.title}
-                    className="fo-card fo-card-hover p-6 rounded-2xl flex flex-col justify-between transition-all"
-                    style={{
-                      background: "var(--fo-card)",
-                      border: "1px solid var(--fo-border)",
-                    }}
-                  >
-                    <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <span
-                          className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                          style={{
-                            background: "var(--fo-accent-soft)",
-                            color: "var(--fo-accent)",
-                          }}
-                        >
-                          <r.icon size={19} />
-                        </span>
-                        <div>
-                          <h4 className="text-[16px] font-bold fo-ink leading-tight">{r.title}</h4>
-                          <span className="text-[12px] font-medium" style={{ color: "var(--fo-accent)" }}>
-                            {r.tagline}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="text-[13.5px] fo-muted leading-relaxed mt-2">{r.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {/* Beyond the Terminal - Lightweight Human Row */}
-        <div className="mt-12 pt-8" style={{ borderTop: "1px solid var(--fo-border)" }}>
-          <div className="text-center mb-6">
-            <span className="text-[12px] font-bold uppercase tracking-widest fo-muted">
-              Beyond the Terminal · Personal Discipline
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {BEYOND_WORK.map((b) => (
-              <div
-                key={b.title}
-                className="p-4 rounded-xl flex items-start gap-3.5 transition-all"
-                style={{
-                  background: "var(--fo-card)",
-                  border: "1px solid var(--fo-border)",
-                }}
-              >
-                <span
-                  className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={{
-                    background: "var(--fo-bg-soft)",
-                    border: "1px solid var(--fo-border)",
-                    color: "var(--fo-accent)",
-                  }}
-                >
-                  <b.icon size={17} />
-                </span>
-                <div className="min-w-0">
-                  <h5 className="text-[14px] font-bold fo-ink">{b.title}</h5>
-                  <p className="text-[12.5px] fo-muted leading-snug mt-1">{b.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

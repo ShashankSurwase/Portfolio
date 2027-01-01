@@ -1,6 +1,6 @@
 # Portfolio Component Architecture & Change History
 
-> **Last Updated:** 2026-10-01  
+> **Last Updated:** 2027-01-01  
 > **Repository:** https://github.com/ShashankSurwase/Portfolio.git (`main` branch)  
 > **Live Site:** https://shashanksurwase.github.io/Portfolio/
 
@@ -10,10 +10,10 @@
 
 | Order | Component | Purpose | Key Content / State |
 | :--- | :--- | :--- | :--- |
-| 1 | [`FolioNav.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioNav.tsx) | Sticky header navigation | Brand logo, nav links (`#about`, `#experience`, `#projects`, `#skills`, `#contact`), ThemeToggle |
-| 2 | [`FolioHero.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioHero.tsx) | Hero introduction | Headline, 3 core impact bullet points, CTA buttons, photo + motto quote |
-| 3 | [`FolioAbout.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioAbout.tsx) | Executive philosophy & approach | CFO quote banner, 3-tab switcher (Mental Models, Patterns That Transfer, How I Operate), Beyond the Terminal |
-| 4 | [`FolioStats.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioStats.tsx) | Top-line impact numbers | $1.05M recovered, 131 pipelines, 245 plants, 120+ hours saved |
+| 1 | [`FolioNav.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioNav.tsx) | Sticky header navigation | Brand logo, nav links (`#about`, `#experience`, `#projects`, `#skills`, `#certifications`, `#contact`) |
+| 2 | [`FolioHero.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioHero.tsx) | Hero introduction | Executive headline, concise summary, CTAs, 3 highlight chips, 3D isometric `hero-datacore.webp` + floating E-Commerce / EdTech / Solar panels |
+| 3 | [`FolioStats.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioStats.tsx) | Top-line impact numbers | 300+ tables, 131 pipelines, 50+ solar plants, 120+ hours saved |
+| 4 | [`FolioAbout.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioAbout.tsx) | About Me & philosophy | Circular glowing portrait frame (`profile.png`) + motto, Engineering Data into Intelligence bio, 3 capability pillar cards, Engineering Philosophy + goal |
 | 5 | [`FolioJourney.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioJourney.tsx) | Career progression accordion | Delphi Analytics (5 roles, 2021–Present). *Note: Unstaged edits exist—preserve them.* |
 | 6 | [`FolioProjects.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioProjects.tsx) | Deep-dive case studies | Multi-Client Ecommerce Platform, EdTech Analytics Suite, Solar EMS Platform |
 | 7 | [`FolioSkills.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioSkills.tsx) | Categorized tech stack & portals | Clean tool tags + dedicated Marketplaces & Ingestion Portals UI/backend card |
