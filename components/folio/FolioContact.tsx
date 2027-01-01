@@ -171,12 +171,12 @@ export default function FolioContact() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.56) 42%, rgba(2, 6, 23, 0.22) 72%, rgba(2, 6, 23, 0.14) 100%)",
+              "linear-gradient(90deg, rgba(2, 6, 23, 0.90) 0%, rgba(2, 6, 23, 0.68) 40%, rgba(2, 6, 23, 0.20) 70%, rgba(2, 6, 23, 0.12) 100%)",
           }}
         />
         <div
-          className="absolute inset-x-0 top-0 h-24"
-          style={{ background: "linear-gradient(to bottom, #020617 0%, transparent 100%)" }}
+          className="absolute inset-x-0 top-0 h-28"
+          style={{ background: "linear-gradient(to bottom, #020617 0%, rgba(2, 6, 23, 0.45) 55%, transparent 100%)" }}
         />
         <div
           className="absolute inset-x-0 bottom-0 h-20"
@@ -207,47 +207,12 @@ export default function FolioContact() {
           <div className="fo-underline fo-underline-center" />
         </div>
 
-        {/* Swapped Columns: Left = Collaborate Headline & Quote | Right = Compact Contact Details + Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* LEFT COLUMN (6 cols): Collaboration Headline & Quote */}
-          <div className="lg:col-span-6 xl:col-span-7">
+        {/* Left = Compact Contact Details + Form | Right = High-Contrast Collaboration Card Above Earth */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* LEFT COLUMN (5 cols): Contact Details & Message Box */}
+          <div className="lg:col-span-5">
             <div
-              className="rounded-2xl p-6 sm:p-8 max-w-2xl transition-all duration-300 hover:border-sky-400/70"
-              style={{
-                background: "rgba(5, 13, 34, 0.52)",
-                border: "1px solid rgba(56, 189, 248, 0.24)",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
-                boxShadow: "0 12px 36px rgba(2, 6, 23, 0.45)",
-              }}
-            >
-              <div
-                className="inline-flex items-center gap-2 mono text-[11px] font-bold tracking-[0.14em] uppercase px-3.5 py-1.5 rounded-full"
-                style={{
-                  background: "rgba(6, 182, 212, 0.14)",
-                  border: "1px solid rgba(56, 189, 248, 0.36)",
-                  color: "#38bdf8",
-                }}
-              >
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                CONTACT &amp; COLLABORATION
-              </div>
-
-              <h3 className="mt-4 text-[30px] sm:text-[38px] xl:text-[44px] font-extrabold leading-[1.1] tracking-tight fo-ink">
-                Let&apos;s Build Something{" "}
-                <span className="fo-gradient-text block sm:inline">Amazing Together.</span>
-              </h3>
-
-              <p className="mt-4 text-[15.5px] sm:text-[17px] leading-relaxed font-medium text-slate-200">
-                Knowledge grows when shared, ideas flourish when discussed, and opportunities multiply when people collaborate.
-              </p>
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN (6/5 cols): Compact Contact Box & Direct Message Form with Cursor Hover Glow */}
-          <div className="lg:col-span-6 xl:col-span-5">
-            <div
-              className="fo-card p-5 sm:p-6 rounded-2xl space-y-4 transition-all duration-300 hover:border-sky-400/75"
+              className="fo-card p-5 sm:p-6 rounded-2xl space-y-4 transition-all duration-300 hover:border-sky-400/80"
               style={{
                 background: "rgba(5, 13, 34, 0.78)",
                 border: "1px solid rgba(56, 189, 248, 0.34)",
@@ -255,20 +220,20 @@ export default function FolioContact() {
                   "0 0 28px rgba(14, 165, 233, 0.14), 0 18px 44px rgba(2, 6, 23, 0.80), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
               }}
             >
-              {/* Compact Contact Rows (No Location, No GitHub, Single Call/WhatsApp Number) */}
+              {/* Compact Contact Rows (No Location, No GitHub, Single Call/WhatsApp Number with Logo) */}
               <div className="space-y-2">
                 {/* 1. Email */}
                 <div
-                  className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2.5 transition-all duration-200 hover:border-sky-400/75 hover:bg-sky-950/35"
+                  className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2.5 transition-all duration-200 hover:border-sky-400/80 hover:bg-sky-950/35"
                   style={{
-                    background: "rgba(2, 6, 23, 0.58)",
+                    background: "rgba(2, 6, 23, 0.60)",
                     border: "1px solid rgba(56, 189, 248, 0.22)",
                   }}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
                       className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ background: "rgba(8, 19, 44, 0.88)", border: "1px solid var(--fo-border)" }}
+                      style={{ background: "rgba(8, 19, 44, 0.90)", border: "1px solid var(--fo-border)" }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={`${LOGO}/gmail.svg`} alt="Email" width={16} height={16} style={{ width: 16, height: 16, objectFit: "contain" }} />
@@ -285,7 +250,7 @@ export default function FolioContact() {
                     onClick={() => handleCopy(PROFILE.email, "email")}
                     className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium flex-shrink-0 cursor-pointer transition-colors hover:border-sky-400"
                     style={{
-                      background: "rgba(8, 19, 44, 0.88)",
+                      background: "rgba(8, 19, 44, 0.90)",
                       border: "1px solid var(--fo-border)",
                       color: copiedField === "email" ? "#34d399" : "var(--fo-ink)",
                     }}
@@ -295,27 +260,29 @@ export default function FolioContact() {
                   </button>
                 </div>
 
-                {/* 2. Call / WhatsApp + LinkedIn Split */}
+                {/* 2. Call / WhatsApp (with WhatsApp & Phone Logos) + LinkedIn Split */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div
-                    className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 transition-all duration-200 hover:border-emerald-400/75 hover:bg-emerald-950/25"
+                    className="px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 transition-all duration-200 hover:border-emerald-400/80 hover:bg-emerald-950/25"
                     style={{
-                      background: "rgba(2, 6, 23, 0.58)",
+                      background: "rgba(2, 6, 23, 0.60)",
                       border: "1px solid rgba(56, 189, 248, 0.22)",
                     }}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex items-center gap-2 min-w-0">
                       <span
                         className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                        style={{ background: "rgba(8, 19, 44, 0.88)", border: "1px solid var(--fo-border)" }}
+                        style={{ background: "rgba(8, 19, 44, 0.90)", border: "1px solid rgba(16, 185, 129, 0.35)" }}
                       >
-                        <Phone size={14} className="text-emerald-400" />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`${LOGO}/whatsapp.svg`} alt="WhatsApp" width={16} height={16} style={{ width: 16, height: 16, objectFit: "contain" }} />
                       </span>
                       <div className="min-w-0">
-                        <span className="block text-[10px] font-bold tracking-wider uppercase fo-muted">
-                          Call / WhatsApp
+                        <span className="flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase fo-muted">
+                          <Phone size={9} className="text-emerald-400 flex-shrink-0" />
+                          <span>Call / WhatsApp</span>
                         </span>
-                        <span className="block mono text-[12px] font-semibold fo-ink truncate select-all">
+                        <span className="block mono text-[11.5px] font-semibold fo-ink truncate select-all">
                           {PROFILE.phone}
                         </span>
                       </div>
@@ -324,9 +291,9 @@ export default function FolioContact() {
                       type="button"
                       onClick={() => handleCopy(PROFILE.phone, "phone")}
                       title="Copy number"
-                      className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium flex-shrink-0 cursor-pointer transition-colors hover:border-emerald-400"
+                      className="flex items-center justify-center px-2 py-1 rounded-lg text-[11px] font-medium flex-shrink-0 cursor-pointer transition-colors hover:border-emerald-400"
                       style={{
-                        background: "rgba(8, 19, 44, 0.88)",
+                        background: "rgba(8, 19, 44, 0.90)",
                         border: "1px solid var(--fo-border)",
                         color: copiedField === "phone" ? "#34d399" : "var(--fo-ink)",
                       }}
@@ -339,16 +306,16 @@ export default function FolioContact() {
                     href={PROFILE.linkedinHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 transition-all duration-200 hover:border-sky-400/75 hover:bg-sky-950/35 group"
+                    className="px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 transition-all duration-200 hover:border-sky-400/80 hover:bg-sky-950/35 group"
                     style={{
-                      background: "rgba(2, 6, 23, 0.58)",
+                      background: "rgba(2, 6, 23, 0.60)",
                       border: "1px solid rgba(56, 189, 248, 0.22)",
                     }}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
                         className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                        style={{ background: "rgba(8, 19, 44, 0.88)", border: "1px solid var(--fo-border)" }}
+                        style={{ background: "rgba(8, 19, 44, 0.90)", border: "1px solid var(--fo-border)" }}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={`${LOGO}/linkedin.svg`} alt="LinkedIn" width={15} height={15} style={{ width: 15, height: 15, objectFit: "contain" }} />
@@ -528,6 +495,57 @@ export default function FolioContact() {
                 </form>
               )}
             </div>
+          </div>
+
+          {/* RIGHT COLUMN (7 cols): Positioned Top-Right ABOVE Earth with High-Contrast Shield */}
+          <div className="lg:col-span-7 flex flex-col justify-between lg:min-h-[460px]">
+            <div
+              className="lg:ml-auto lg:text-right max-w-xl rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-sky-400/75"
+              style={{
+                background: "rgba(2, 6, 23, 0.72)",
+                border: "1px solid rgba(56, 189, 248, 0.24)",
+                backdropFilter: "blur(14px)",
+                WebkitBackdropFilter: "blur(14px)",
+                boxShadow: "0 12px 36px rgba(2, 6, 23, 0.65)",
+              }}
+            >
+              <div
+                className="inline-flex items-center gap-2 mono text-[11px] font-bold tracking-[0.14em] uppercase px-3.5 py-1.5 rounded-full"
+                style={{
+                  background: "rgba(6, 182, 212, 0.14)",
+                  border: "1px solid rgba(56, 189, 248, 0.40)",
+                  color: "#7dd3fc",
+                }}
+              >
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                CONTACT &amp; COLLABORATION
+              </div>
+
+              <h3
+                className="mt-4 text-[28px] sm:text-[36px] xl:text-[42px] font-extrabold leading-[1.1] tracking-tight text-white"
+                style={{ textShadow: "0 2px 18px rgba(2, 6, 23, 0.9)" }}
+              >
+                Let&apos;s Build Something{" "}
+                <span
+                  className="block"
+                  style={{
+                    background: "linear-gradient(135deg, #ffffff 0%, #7dd3fc 50%, #38bdf8 100%)",
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                    color: "transparent",
+                  }}
+                >
+                  Amazing Together.
+                </span>
+              </h3>
+
+              <p className="mt-3.5 text-[15px] sm:text-[16px] leading-relaxed font-medium text-slate-200">
+                Knowledge grows when shared, ideas flourish when discussed, and opportunities multiply when people collaborate.
+              </p>
+            </div>
+
+            {/* Bottom space stays open over the Earth globe & telemetry HUD */}
+            <div className="hidden lg:block h-44" aria-hidden="true" />
           </div>
         </div>
       </div>
