@@ -265,6 +265,44 @@ body {
   object-fit: cover;
 }
 
+/* ── Skills Horizontal Telemetry Marquee Lanes ───────────────── */
+@keyframes foMarqueeRtl {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.folio .fo-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+.folio .fo-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: foMarqueeRtl var(--lane-duration, 32s) linear infinite;
+}
+.folio .fo-marquee-viewport:hover .fo-marquee-track {
+  animation-play-state: paused;
+}
+.folio .fo-skill-pill {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.folio .fo-skill-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--lane-accent, #38bdf8) !important;
+  box-shadow: 0 0 18px var(--lane-glow, rgba(56, 189, 248, 0.32));
+  background: rgba(15, 31, 68, 0.92) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .folio .fo-fade-up { animation: none !important; }
+  .folio .fo-marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .folio .fo-marquee-track {
+    animation: none !important;
+  }
 }
