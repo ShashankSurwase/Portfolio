@@ -8,21 +8,21 @@ const BASE = "/Portfolio";
  * Unified 1560x520 SVG Pipeline Canvas:
  * - Left (`x: 0..445`): Enlarged 6-source ingestion -> Cloud & Database hub (`hero-sources-hub.webp`).
  * - Right (`x: 1105..1560`): Enlarged BI Dashboards & Smartphone (`hero-bi-output.webp`).
- * - Smooth volumetric S-curve neon telemetry streams connecting Left Cloud-DB Hub -> Right BI Outputs
- *   along a natural arc below the centered Hero copy (zero overlap with `x: 465..1095`).
+ * - Smooth volumetric S-curve neon telemetry streams connecting pixel-for-pixel from the Left
+ *   concentric ring `(300..318, 268..274)` directly into the Right BI bundle `(1172..1182, 448..458)`.
  */
 export function HeroUnifiedArchitecture() {
   const streams = [
     {
-      d: "M 318 292 C 420 385, 510 442, 780 446 C 1030 450, 1085 432, 1170 404",
-      dur: 3.4,
+      d: "M 300 274 C 355 412, 450 458, 780 458 C 1030 458, 1100 458, 1172 456",
+      dur: 3.3,
       delay: 0.0,
       color: "#38bdf8",
     },
     {
-      d: "M 306 306 C 415 408, 520 456, 780 458 C 1035 460, 1095 446, 1185 418",
-      dur: 3.9,
-      delay: 1.0,
+      d: "M 318 268 C 370 396, 465 446, 780 446 C 1030 446, 1105 446, 1182 446",
+      dur: 3.8,
+      delay: 0.9,
       color: "#8b5cf6",
     },
   ];
@@ -36,16 +36,15 @@ export function HeroUnifiedArchitecture() {
         aria-label="3D isometric data pipeline connecting 6 data sources through a cloud-database hub to BI dashboards and mobile analytics"
       >
         <defs>
-          <linearGradient id="smoothStreamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="15%" stopColor="#38bdf8" stopOpacity="0.0" />
-            <stop offset="22%" stopColor="#38bdf8" stopOpacity="0.85" />
-            <stop offset="45%" stopColor="#0ea5e9" stopOpacity="0.38" />
-            <stop offset="55%" stopColor="#6366f1" stopOpacity="0.38" />
-            <stop offset="76%" stopColor="#8b5cf6" stopOpacity="0.88" />
-            <stop offset="84%" stopColor="#8b5cf6" stopOpacity="0.0" />
+          <linearGradient id="smoothStreamGrad" gradientUnits="userSpaceOnUse" x1="300" y1="0" x2="1182" y2="0">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.95" />
+            <stop offset="28%" stopColor="#0ea5e9" stopOpacity="0.65" />
+            <stop offset="50%" stopColor="#3b82f6" stopOpacity="0.52" />
+            <stop offset="72%" stopColor="#6366f1" stopOpacity="0.68" />
+            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.95" />
           </linearGradient>
           <filter id="beamBlur" x="-40%" y="-80%" width="180%" height="260%">
-            <feGaussianBlur stdDeviation="8" />
+            <feGaussianBlur stdDeviation="7" />
           </filter>
           <filter id="unifiedPacketGlow" x="-80%" y="-80%" width="260%" height="260%">
             <feGaussianBlur stdDeviation="4.5" result="blur" />
@@ -85,34 +84,38 @@ export function HeroUnifiedArchitecture() {
                 d={s.d}
                 stroke="url(#smoothStreamGrad)"
                 strokeWidth="12"
-                opacity="0.24"
+                opacity="0.28"
                 filter="url(#beamBlur)"
               />
-              {/* Fine Crisp Core Conduit */}
+              {/* Crisp Continuous Core Conduit */}
               <path
                 d={s.d}
                 stroke="url(#smoothStreamGrad)"
-                strokeWidth="1.6"
+                strokeWidth="1.9"
               />
-              {/* Subtle Animated Energy Flow */}
+              {/* Animated Pulsing Energy Dash */}
               <motion.path
                 d={s.d}
                 stroke="url(#smoothStreamGrad)"
-                strokeWidth="2.2"
-                strokeDasharray="16 28"
-                animate={{ strokeDashoffset: [44, 0] }}
-                transition={{ duration: 1.9, repeat: Infinity, ease: "linear", delay: s.delay * 0.35 }}
+                strokeWidth="2.6"
+                strokeDasharray="18 28"
+                animate={{ strokeDashoffset: [46, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "linear", delay: s.delay * 0.35 }}
               />
               {/* Travelling Luminous Telemetry Packet */}
-              <circle r="4.2" fill={s.color} filter="url(#unifiedPacketGlow)">
+              <circle r="4.5" fill={s.color} filter="url(#unifiedPacketGlow)">
                 <animateMotion dur={`${s.dur}s`} begin={`${s.delay}s`} repeatCount="indefinite" path={s.d} />
               </circle>
             </g>
           ))}
         </g>
 
-        {/* Subtle Breathing Glints on Left Sources, Hub & Right Output Nodes */}
+        {/* Connection Anchor Glow Nodes at Hub Exit & BI Entry + Source Glints */}
         {[
+          { cx: 300, cy: 274, color: "#38bdf8", delay: 0.1 },
+          { cx: 318, cy: 268, color: "#a78bfa", delay: 0.6 },
+          { cx: 1172, cy: 456, color: "#38bdf8", delay: 0.4 },
+          { cx: 1182, cy: 446, color: "#a78bfa", delay: 0.9 },
           { cx: 180, cy: 118, color: "#34d399", delay: 0.0 },
           { cx: 112, cy: 154, color: "#38bdf8", delay: 0.5 },
           { cx: 302, cy: 218, color: "#bae6fd", delay: 0.2 },
