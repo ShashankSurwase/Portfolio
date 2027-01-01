@@ -12,6 +12,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { PROFILE } from "@/lib/profile";
+import OrbitalEarthBackdrop from "@/components/folio/OrbitalEarthBackdrop";
 
 const LOGO = "/Portfolio/logos";
 
@@ -136,18 +137,23 @@ export default function FolioContact() {
   return (
     <section
       id="contact"
-      className="py-16 sm:py-24"
+      className="relative overflow-hidden py-16 sm:py-24"
       style={{
         background: "var(--fo-bg-soft)",
         borderTop: "1px solid var(--fo-border)",
       }}
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <OrbitalEarthBackdrop />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <div className="fo-kicker">Connect With Me</div>
           <h2 className="text-[32px] sm:text-[40px] font-bold mt-1">Get in Touch</h2>
           <div className="fo-underline fo-underline-center" />
-          <p className="mt-4 text-[15.5px] fo-muted leading-relaxed">
+          <p className="mt-3 text-[16.5px] sm:text-[18px] font-semibold fo-gradient-text">
+            Let&apos;s build something together.
+          </p>
+          <p className="mt-2 text-[15.5px] fo-muted leading-relaxed">
             Open to full-time Data Engineering / Analytics Engineering roles and consulting projects. Send a direct message or reach out via email, WhatsApp, LinkedIn, or GitHub.
           </p>
         </div>
