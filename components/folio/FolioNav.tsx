@@ -42,7 +42,7 @@ export default function FolioNav() {
   return (
     <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-2.5 pointer-events-none">
       <div
-        className="max-w-[1380px] mx-auto px-4 sm:px-6 h-14 rounded-2xl flex items-center justify-between gap-4 xl:gap-6 pointer-events-auto transition-all duration-300 backdrop-blur-xl"
+        className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 rounded-2xl flex items-center justify-between gap-4 xl:gap-6 pointer-events-auto transition-all duration-300 backdrop-blur-xl"
         style={{
           background: scrolled ? "rgba(3, 10, 28, 0.88)" : "rgba(8, 19, 44, 0.62)",
           border: scrolled ? "1px solid rgba(56, 189, 248, 0.40)" : "1px solid rgba(56, 189, 248, 0.24)",

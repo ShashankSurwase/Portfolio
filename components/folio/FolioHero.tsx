@@ -9,7 +9,7 @@ import {
   Workflow,
   ArrowRight,
 } from "lucide-react";
-import HeroDataCoreVisual from "@/components/folio/HeroDataCoreVisual";
+import { HeroLeftCluster, HeroRightCluster } from "@/components/folio/HeroDataCoreVisual";
 
 const WHAT_I_DO = [
   {
@@ -83,134 +83,141 @@ export default function FolioHero() {
         className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
         style={{
           opacity: cursor.active ? 1 : 0,
-          background: `radial-gradient(520px circle at ${cursor.x}px ${cursor.y}px, rgba(56, 189, 248, 0.11), rgba(37, 99, 235, 0.04) 45%, transparent 72%)`,
+          background: `radial-gradient(560px circle at ${cursor.x}px ${cursor.y}px, rgba(56, 189, 248, 0.10), rgba(37, 99, 235, 0.04) 45%, transparent 72%)`,
         }}
       />
 
-      {/* Desktop Full-Width Seamless Holographic Earth Globe (Transparent Left Half -> Glowing Globe on Right) */}
-      <div
-        aria-hidden="true"
-        className="hidden lg:flex pointer-events-none absolute inset-0 z-0 items-center justify-center px-6 xl:px-10 pt-10"
-      >
-        <div className="w-full max-w-[1360px] mx-auto">
-          <HeroDataCoreVisual />
-        </div>
-      </div>
-
-      {/* Foreground Content Container */}
-      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="lg:w-[50%] xl:w-[47%] py-1 sm:py-2">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="min-w-0"
-          >
-            {/* Experience Badge */}
-            <div
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase mb-2.5"
-              style={{
-                background: "var(--fo-accent-soft)",
-                border: "1px solid var(--fo-border-strong)",
-                color: "var(--fo-accent)",
-                boxShadow: "0 0 20px rgba(56, 189, 248, 0.22)",
-              }}
-            >
-              <Briefcase size={12} />
-              <span className="mono">5+ Years Experience</span>
-            </div>
-
-            <h1 className="text-[30px] sm:text-[38px] xl:text-[44px] leading-[1.08] font-bold tracking-tight">
-              <span className="fo-ink">Engineering Data Into </span>
-              <span className="fo-gradient-text">Business Intelligence.</span>
-            </h1>
-
-            <p className="mt-1.5 text-[15px] sm:text-[17px] font-semibold text-sky-300 leading-snug">
-              Connected data. Easier work. Future-ready growth.
-            </p>
-
-            <p className="mt-2 text-[13.5px] sm:text-[14.5px] leading-[1.55] max-w-xl fo-body">
-              I help businesses bring their data together, automate repeat work and make better decisions, so daily
-              work gets simpler and growth gets easier.
-            </p>
-
-            {/* What I Do */}
-            <div className="mt-3.5">
-              <div className="text-[11px] font-bold uppercase tracking-widest mono fo-accent mb-2">
-                What I do
-              </div>
-              <div className="space-y-1.5">
-                {WHAT_I_DO.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.title}
-                      className="px-3 py-2 rounded-xl flex items-start gap-2.5 backdrop-blur-md transition-colors hover:border-sky-400/50"
-                      style={{
-                        background: "rgba(8, 19, 44, 0.66)",
-                        border: "1px solid rgba(56, 189, 248, 0.22)",
-                      }}
-                    >
-                      <span
-                        className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"
-                        style={{ background: `${item.accent}20`, color: item.accent }}
-                      >
-                        <Icon size={13} />
-                      </span>
-                      <div className="text-[12.5px] sm:text-[13px] leading-snug">
-                        <strong className="fo-ink font-semibold">{item.title}: </strong>
-                        <span className="fo-muted">{item.text}</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Why It Matters */}
-            <div className="mt-3.5">
-              <div className="text-[11px] font-bold uppercase tracking-widest mono fo-accent mb-2">
-                Why it matters
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {WHY_IT_MATTERS.map((m) => (
-                  <div
-                    key={m.label}
-                    className="px-3 py-2 rounded-xl backdrop-blur-md"
-                    style={{
-                      background: "rgba(8, 19, 44, 0.60)",
-                      border: `1px solid ${m.accent}35`,
-                    }}
-                  >
-                    <div className="text-[11px] font-bold uppercase tracking-wider mono" style={{ color: m.accent }}>
-                      {m.label}
-                    </div>
-                    <div className="mt-0.5 text-[11.5px] fo-body leading-snug">{m.text}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Closing Line */}
-            <div className="mt-3.5 inline-flex items-center gap-2 text-[13.5px] sm:text-[14.5px] font-bold">
-              <Sparkles size={14} style={{ color: "var(--fo-accent)" }} />
-              <span className="fo-gradient-text">Connect once. Automate more. Grow further.</span>
-              <ArrowRight size={14} style={{ color: "var(--fo-accent)" }} />
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Mobile / Tablet Globe Preview (<lg) */}
+      {/* Symmetrical 3-Zone Banner Layout: Left Ingestion · Centered Content · Right BI & Mobile */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[0.76fr_1.34fr_0.76fr] xl:grid-cols-[0.84fr_1.28fr_0.84fr] gap-4 xl:gap-6 items-center">
+        {/* Left Zone (Desktop): Data Sources & Ingestion Hub */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.55, delay: 0.1 }}
-          className="mt-4 lg:hidden overflow-hidden flex justify-center"
+          initial={{ opacity: 0, x: -16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.55 }}
+          className="hidden lg:flex items-center justify-center"
         >
-          <div className="w-[140%] -ml-[42%]">
-            <HeroDataCoreVisual />
+          <div className="w-full max-w-[370px]">
+            <HeroLeftCluster />
           </div>
         </motion.div>
+
+        {/* Center Zone: Existing Portfolio Copy Perfectly Centered */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="min-w-0 py-1 sm:py-2 flex flex-col items-center text-center max-w-2xl mx-auto"
+        >
+          {/* Experience Badge */}
+          <div
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase mb-2.5"
+            style={{
+              background: "var(--fo-accent-soft)",
+              border: "1px solid var(--fo-border-strong)",
+              color: "var(--fo-accent)",
+              boxShadow: "0 0 20px rgba(56, 189, 248, 0.22)",
+            }}
+          >
+            <Briefcase size={12} />
+            <span className="mono">5+ Years Experience</span>
+          </div>
+
+          <h1 className="text-[30px] sm:text-[38px] xl:text-[42px] leading-[1.08] font-bold tracking-tight">
+            <span className="fo-ink block">Engineering Data Into</span>
+            <span className="fo-gradient-text block mt-0.5">Business Intelligence.</span>
+          </h1>
+
+          <p className="mt-1.5 text-[15px] sm:text-[17px] font-semibold text-sky-300 leading-snug">
+            Connected data. Easier work. Future-ready growth.
+          </p>
+
+          <p className="mt-2 text-[13.5px] sm:text-[14.5px] leading-[1.55] max-w-xl fo-body">
+            I help businesses bring their data together, automate repeat work and make better decisions, so daily work
+            gets simpler and growth gets easier.
+          </p>
+
+          {/* What I Do */}
+          <div className="mt-3.5 w-full text-left">
+            <div className="text-[11px] font-bold uppercase tracking-widest mono fo-accent mb-2 text-center">
+              What I do
+            </div>
+            <div className="space-y-1.5">
+              {WHAT_I_DO.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="px-3 py-2 rounded-xl flex items-start gap-2.5 backdrop-blur-md transition-colors hover:border-sky-400/50"
+                    style={{
+                      background: "rgba(8, 19, 44, 0.66)",
+                      border: "1px solid rgba(56, 189, 248, 0.22)",
+                    }}
+                  >
+                    <span
+                      className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"
+                      style={{ background: `${item.accent}20`, color: item.accent }}
+                    >
+                      <Icon size={13} />
+                    </span>
+                    <div className="text-[12.5px] sm:text-[13px] leading-snug">
+                      <strong className="fo-ink font-semibold">{item.title}: </strong>
+                      <span className="fo-muted">{item.text}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Why It Matters */}
+          <div className="mt-3.5 w-full">
+            <div className="text-[11px] font-bold uppercase tracking-widest mono fo-accent mb-2 text-center">
+              Why it matters
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-left">
+              {WHY_IT_MATTERS.map((m) => (
+                <div
+                  key={m.label}
+                  className="px-3 py-2 rounded-xl backdrop-blur-md"
+                  style={{
+                    background: "rgba(8, 19, 44, 0.60)",
+                    border: `1px solid ${m.accent}35`,
+                  }}
+                >
+                  <div className="text-[11px] font-bold uppercase tracking-wider mono" style={{ color: m.accent }}>
+                    {m.label}
+                  </div>
+                  <div className="mt-0.5 text-[11.5px] fo-body leading-snug">{m.text}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Closing Line */}
+          <div className="mt-3.5 inline-flex items-center gap-2 text-[13.5px] sm:text-[14.5px] font-bold">
+            <Sparkles size={14} style={{ color: "var(--fo-accent)" }} />
+            <span className="fo-gradient-text">Connect once. Automate more. Grow further.</span>
+            <ArrowRight size={14} style={{ color: "var(--fo-accent)" }} />
+          </div>
+        </motion.div>
+
+        {/* Right Zone (Desktop): BI Dashboards & Mobile Analytics */}
+        <motion.div
+          initial={{ opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.55 }}
+          className="hidden lg:flex items-center justify-center"
+        >
+          <div className="w-full max-w-[370px]">
+            <HeroRightCluster />
+          </div>
+        </motion.div>
+
+        {/* Mobile / Tablet Paired Cluster Preview (<lg) */}
+        <div className="grid grid-cols-2 gap-3 mt-3 lg:hidden max-w-lg mx-auto w-full">
+          <HeroLeftCluster />
+          <HeroRightCluster />
+        </div>
       </div>
     </section>
   );
