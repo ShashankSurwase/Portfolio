@@ -1,17 +1,27 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 
 const BASE = "/Portfolio";
 
 /**
- * Full-bleed seamlessly blended 3D Data Engineering Architecture visual:
- * - Color-graded `hero-architecture.webp` (1548x860) calibrated to #020617 + Sky Cyan (#38bdf8)
- *   rendered with `mix-blend-screen` and soft edge fades so there is zero rectangular box.
+ * Transparent RGBA 3D Data Engineering Architecture Hero Visual:
+ * - Uses `hero-architecture.webp` with a true RGBA alpha channel calibrated to #020617 + Sky Cyan (#38bdf8),
+ *   so .folio radial gradients and DataPlatformCanvas grid lines shine seamlessly behind it with zero box/seams.
  * - Precision-locked 1548x860 animated neon telemetry packets, rotating ETL orb ring,
- *   rising warehouse cylinder particles, and breathing dashboard status glints.
+ *   rising warehouse cylinder particles, and subtle interactive 3D hover tilt.
  */
 export default function HeroDataCoreVisual() {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setTilt({
+      x: ((e.clientX - rect.left) / rect.width - 0.5) * 5,
+      y: ((e.clientY - rect.top) / rect.height - 0.5) * 5,
+    });
+  };
+
   const inputStreams = [
     { path: "M 212 244 C 335 244, 340 420, 442 436", dur: 2.3, delay: 0.0 },
     { path: "M 214 380 C 318 380, 355 426, 442 440", dur: 2.5, delay: 0.5 },
@@ -37,108 +47,116 @@ export default function HeroDataCoreVisual() {
   ];
 
   return (
-    <div className="relative w-full aspect-[1548/860] select-none pointer-events-none">
-      {/* Seamless Blended 3D Architecture Artwork */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`${BASE}/hero-architecture.webp`}
-        alt="3D isometric data engineering architecture: 5 data sources streaming through ETL orchestration into a central data warehouse cube powering live analytics dashboards and mobile apps"
-        width={1548}
-        height={860}
-        className="w-full h-full object-contain mix-blend-screen"
+    <div
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+      className="relative w-full aspect-[1548/860] select-none"
+    >
+      {/* Subtle 3D Tilt Wrapper */}
+      <div
+        className="relative w-full h-full transition-transform duration-300 ease-out"
         style={{
-          maskImage: "radial-gradient(ellipse 90% 88% at 52% 50%, #000 66%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(ellipse 90% 88% at 52% 50%, #000 66%, transparent 100%)",
+          transform: `perspective(1200px) rotateY(${tilt.x * 0.45}deg) rotateX(${-tilt.y * 0.45}deg)`,
         }}
-      />
-
-      {/* Precision-Locked Animated Telemetry Overlay (1548 x 860 coordinates) */}
-      <svg
-        viewBox="0 0 1548 860"
-        className="absolute inset-0 w-full h-full overflow-visible"
-        aria-hidden="true"
       >
-        <defs>
-          <filter id="archGlow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
+        {/* True Transparent RGBA 3D Architecture Image */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${BASE}/hero-architecture.webp`}
+          alt="3D isometric data engineering architecture: 5 data sources streaming through ETL orchestration into a central data warehouse cube powering live analytics dashboards and mobile apps"
+          width={1548}
+          height={860}
+          className="w-full h-full object-contain pointer-events-none"
+        />
 
-        {/* Animated Input Light Packets (5 Sources -> ETL Orb) */}
-        {inputStreams.map((s, idx) => (
-          <circle key={`in-${idx}`} r="4.5" fill="#bae6fd" filter="url(#archGlow)">
-            <animateMotion dur={`${s.dur}s`} begin={`${s.delay}s`} repeatCount="indefinite" path={s.path} />
-          </circle>
-        ))}
+        {/* Precision-Locked Animated Telemetry Overlay (1548 x 860 coordinates) */}
+        <svg
+          viewBox="0 0 1548 860"
+          className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+          aria-hidden="true"
+        >
+          <defs>
+            <filter id="archGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
 
-        {/* Rotating Orbital Ring Around ETL Orb (cx=490, cy=444) */}
-        <g transform="translate(490, 444)">
-          <motion.circle
-            cx="0"
-            cy="0"
-            r="60"
-            fill="none"
-            stroke="#38bdf8"
-            strokeOpacity="0.65"
-            strokeWidth="1.8"
-            strokeDasharray="12 16"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.circle
-            cx="0"
-            cy="0"
-            r="46"
-            fill="rgba(56, 189, 248, 0.14)"
-            animate={{ scale: [0.94, 1.08, 0.94], opacity: [0.3, 0.7, 0.3] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </g>
+          {/* Animated Input Light Packets (5 Sources -> ETL Orb) */}
+          {inputStreams.map((s, idx) => (
+            <circle key={`in-${idx}`} r="4.5" fill="#bae6fd" filter="url(#archGlow)">
+              <animateMotion dur={`${s.dur}s`} begin={`${s.delay}s`} repeatCount="indefinite" path={s.path} />
+            </circle>
+          ))}
 
-        {/* Rising Luminous Particles Inside Central Warehouse Cube */}
-        {risingParticles.map((p, idx) => (
-          <motion.circle
-            key={`rise-${idx}`}
-            cx={p.cx}
-            cy={p.cy}
-            r="3.2"
-            fill="#7dd3fc"
-            filter="url(#archGlow)"
-            animate={{ y: [0, -76], opacity: [0, 0.95, 0] }}
-            transition={{ duration: p.dur, repeat: Infinity, delay: p.delay, ease: "easeOut" }}
-          />
-        ))}
+          {/* Rotating Orbital Ring Around ETL Orb (cx=490, cy=444) */}
+          <g transform="translate(490, 444)">
+            <motion.circle
+              cx="0"
+              cy="0"
+              r="60"
+              fill="none"
+              stroke="#38bdf8"
+              strokeOpacity="0.65"
+              strokeWidth="1.8"
+              strokeDasharray="12 16"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+            />
+            <motion.circle
+              cx="0"
+              cy="0"
+              r="46"
+              fill="rgba(56, 189, 248, 0.14)"
+              animate={{ scale: [0.94, 1.08, 0.94], opacity: [0.3, 0.7, 0.3] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </g>
 
-        {/* Animated Output Packets (ETL -> Cube -> 3 Dashboards & Mobile User) */}
-        {outputStreams.map((s, idx) => (
-          <circle key={`out-${idx}`} r="4.8" fill={s.color} filter="url(#archGlow)">
-            <animateMotion dur={`${s.dur}s`} begin={`${s.delay}s`} repeatCount="indefinite" path={s.path} />
-          </circle>
-        ))}
+          {/* Rising Luminous Particles Inside Central Warehouse Cube */}
+          {risingParticles.map((p, idx) => (
+            <motion.circle
+              key={`rise-${idx}`}
+              cx={p.cx}
+              cy={p.cy}
+              r="3.2"
+              fill="#7dd3fc"
+              filter="url(#archGlow)"
+              animate={{ y: [0, -76], opacity: [0, 0.95, 0] }}
+              transition={{ duration: p.dur, repeat: Infinity, delay: p.delay, ease: "easeOut" }}
+            />
+          ))}
 
-        {/* Subtle Breathing Glints on 3 Dashboard Status Nodes */}
-        {[
-          { cx: 1222, cy: 256, color: "#38bdf8", delay: 0 },
-          { cx: 1226, cy: 442, color: "#60a5fa", delay: 0.5 },
-          { cx: 1222, cy: 624, color: "#a78bfa", delay: 1.0 },
-        ].map((node, i) => (
-          <motion.circle
-            key={`node-${i}`}
-            cx={node.cx}
-            cy={node.cy}
-            r="6"
-            fill={node.color}
-            filter="url(#archGlow)"
-            animate={{ opacity: [0.35, 1, 0.35], scale: [0.85, 1.35, 0.85] }}
-            transition={{ duration: 2.2, repeat: Infinity, delay: node.delay }}
-            style={{ transformOrigin: `${node.cx}px ${node.cy}px` }}
-          />
-        ))}
-      </svg>
+          {/* Animated Output Packets (ETL -> Cube -> 3 Dashboards & Mobile User) */}
+          {outputStreams.map((s, idx) => (
+            <circle key={`out-${idx}`} r="4.8" fill={s.color} filter="url(#archGlow)">
+              <animateMotion dur={`${s.dur}s`} begin={`${s.delay}s`} repeatCount="indefinite" path={s.path} />
+            </circle>
+          ))}
+
+          {/* Subtle Breathing Glints on 3 Dashboard Status Nodes */}
+          {[
+            { cx: 1222, cy: 256, color: "#38bdf8", delay: 0 },
+            { cx: 1226, cy: 442, color: "#60a5fa", delay: 0.5 },
+            { cx: 1222, cy: 624, color: "#a78bfa", delay: 1.0 },
+          ].map((node, i) => (
+            <motion.circle
+              key={`node-${i}`}
+              cx={node.cx}
+              cy={node.cy}
+              r="6"
+              fill={node.color}
+              filter="url(#archGlow)"
+              animate={{ opacity: [0.35, 1, 0.35], scale: [0.85, 1.35, 0.85] }}
+              transition={{ duration: 2.2, repeat: Infinity, delay: node.delay }}
+              style={{ transformOrigin: `${node.cx}px ${node.cy}px` }}
+            />
+          ))}
+        </svg>
+      </div>
     </div>
   );
 }
