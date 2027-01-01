@@ -189,7 +189,7 @@ const LANES: TelemetryLane[] = [
   },
   {
     id: "portals",
-    title: "30+ Portals, WMS & IoT Integrations",
+    title: "Marketplace Portals, WMS & IoT",
     accent: "#f59e0b",
     glow: "rgba(245, 158, 11, 0.32)",
     softBg: "rgba(245, 158, 11, 0.12)",
@@ -312,33 +312,15 @@ function SkillPill({ item, lane }: { item: SkillItem; lane: TelemetryLane }) {
 export default function FolioSkills() {
   return (
     <section id="skills" className="py-16 sm:py-20 relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <div className="text-center">
-          <div
-            className="inline-flex items-center gap-2 mono text-[11px] font-semibold tracking-[0.12em] uppercase px-3.5 py-1.5 rounded-full mb-3.5"
-            style={{
-              background: "rgba(6, 182, 212, 0.10)",
-              border: "1px solid rgba(56, 189, 248, 0.30)",
-              color: "#38bdf8",
-            }}
-          >
-            <span
-              className="w-2 h-2 rounded-full animate-pulse"
-              style={{
-                background: "#38bdf8",
-                boxShadow: "0 0 10px #38bdf8",
-              }}
-            />
-            TELEMETRY STREAMS · CONTINUOUS RIGHT-TO-LEFT MOTION
-          </div>
-
           <h2 className="text-[32px] sm:text-[40px] font-bold leading-tight">
             Skills &amp; Capabilities
           </h2>
           <div className="fo-underline fo-underline-center" />
-          <p className="mt-4 text-[15.5px] sm:text-[16px] max-w-2xl mx-auto fo-body">
-            Core technologies, AI CLI workflows, cloud hosting, data architectures, and 30+ automated portals I use to design, build, and operate production systems.
+          <p className="mt-4 text-[15.5px] sm:text-[16px] max-w-3xl mx-auto fo-body">
+            Core technologies, AI CLI workflows, cloud hosting, data architectures, and omnichannel portal integrations I use to design, build, and operate production systems.
           </p>
         </div>
 
@@ -356,9 +338,9 @@ export default function FolioSkills() {
                   boxShadow: `0 6px 24px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04)`,
                 }}
               >
-                {/* Pinned Left Category Anchor — full unwrapped title */}
+                {/* Pinned Left Category Anchor — full unwrapped title, no counts */}
                 <div
-                  className="md:w-[295px] lg:w-[320px] flex-shrink-0 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5"
+                  className="md:w-[295px] lg:w-[320px] flex-shrink-0 rounded-xl px-3.5 py-3 flex items-center justify-between gap-2.5"
                   style={{
                     background: `linear-gradient(135deg, ${lane.softBg}, rgba(8, 19, 44, 0.88))`,
                     border: `1px solid ${lane.border}`,
@@ -376,14 +358,9 @@ export default function FolioSkills() {
                     >
                       <LaneIcon size={16} />
                     </span>
-                    <div>
-                      <h3 className="text-[13.5px] sm:text-[14px] font-bold fo-ink leading-snug">
-                        {lane.title}
-                      </h3>
-                      <span className="mono text-[10.5px] block mt-0.5" style={{ color: lane.accent }}>
-                        {lane.items.length} capabilities
-                      </span>
-                    </div>
+                    <h3 className="text-[13.5px] sm:text-[14px] font-bold fo-ink leading-snug">
+                      {lane.title}
+                    </h3>
                   </div>
                   <span
                     aria-hidden="true"
