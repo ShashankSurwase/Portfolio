@@ -175,8 +175,8 @@ export default function FolioContact() {
           }}
         />
         <div
-          className="absolute inset-x-0 top-0 h-28"
-          style={{ background: "linear-gradient(to bottom, #020617 0%, rgba(2, 6, 23, 0.45) 55%, transparent 100%)" }}
+          className="absolute inset-x-0 top-0 h-48"
+          style={{ background: "linear-gradient(to bottom, #020617 0%, rgba(2, 6, 23, 0.72) 48%, transparent 100%)" }}
         />
         <div
           className="absolute inset-x-0 bottom-0 h-20"
@@ -220,6 +220,19 @@ export default function FolioContact() {
                   "0 0 28px rgba(14, 165, 233, 0.14), 0 18px 44px rgba(2, 6, 23, 0.80), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
               }}
             >
+              {/* Merged Badge inside Left Contact Details Box */}
+              <div
+                className="inline-flex items-center gap-2 mono text-[10.5px] font-bold tracking-[0.14em] uppercase px-3 py-1 rounded-full"
+                style={{
+                  background: "rgba(6, 182, 212, 0.14)",
+                  border: "1px solid rgba(56, 189, 248, 0.36)",
+                  color: "#7dd3fc",
+                }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                CONTACT &amp; COLLABORATION
+              </div>
+
               {/* Compact Contact Rows (No Location, No GitHub, Single Call/WhatsApp Number with Logo) */}
               <div className="space-y-2">
                 {/* 1. Email */}
@@ -497,34 +510,23 @@ export default function FolioContact() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN (7 cols): Box-Free Typography Floating Cleanly Above the Earth Horizon */}
+          {/* RIGHT COLUMN (7 cols): High-Contrast Box-Free Typography Above Earth Horizon */}
           <div className="lg:col-span-7 flex flex-col justify-between lg:min-h-[460px]">
             <div className="lg:ml-auto lg:text-right max-w-xl pt-2 lg:pt-4">
-              <div
-                className="inline-flex items-center gap-2 mono text-[11px] font-bold tracking-[0.14em] uppercase px-3.5 py-1.5 rounded-full"
-                style={{
-                  background: "rgba(6, 182, 212, 0.14)",
-                  border: "1px solid rgba(56, 189, 248, 0.38)",
-                  color: "#7dd3fc",
-                }}
-              >
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                CONTACT &amp; COLLABORATION
-              </div>
-
               <h3
-                className="mt-4 text-[30px] sm:text-[38px] xl:text-[44px] font-extrabold leading-[1.08] tracking-tight text-white"
-                style={{ textShadow: "0 4px 28px rgba(2, 6, 23, 0.95), 0 2px 12px rgba(2, 6, 23, 0.9)" }}
+                className="text-[32px] sm:text-[40px] xl:text-[46px] font-extrabold leading-[1.08] tracking-tight text-white"
+                style={{
+                  textShadow:
+                    "0 2px 12px rgba(2, 6, 23, 1), 0 6px 28px rgba(2, 6, 23, 0.96)",
+                }}
               >
                 Let&apos;s Build Something{" "}
                 <span
                   className="block"
                   style={{
-                    background: "linear-gradient(135deg, #ffffff 0%, #7dd3fc 50%, #38bdf8 100%)",
-                    WebkitBackgroundClip: "text",
-                    backgroundClip: "text",
-                    color: "transparent",
-                    filter: "drop-shadow(0 4px 20px rgba(2, 6, 23, 0.95))",
+                    color: "#7dd3fc",
+                    textShadow:
+                      "0 2px 12px rgba(2, 6, 23, 1), 0 4px 26px rgba(2, 6, 23, 0.98), 0 0 26px rgba(56, 189, 248, 0.45)",
                   }}
                 >
                   Amazing Together.
@@ -532,8 +534,11 @@ export default function FolioContact() {
               </h3>
 
               <p
-                className="mt-4 text-[15.5px] sm:text-[17px] leading-relaxed font-medium text-slate-200"
-                style={{ textShadow: "0 2px 18px rgba(2, 6, 23, 0.95), 0 1px 6px rgba(2, 6, 23, 0.9)" }}
+                className="mt-4 text-[15.5px] sm:text-[17px] leading-relaxed font-medium text-slate-100"
+                style={{
+                  textShadow:
+                    "0 2px 14px rgba(2, 6, 23, 1), 0 1px 6px rgba(2, 6, 23, 0.95)",
+                }}
               >
                 Knowledge grows when shared, ideas flourish when discussed, and opportunities multiply when people collaborate.
               </p>
