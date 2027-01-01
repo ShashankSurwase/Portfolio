@@ -99,7 +99,7 @@ export default function FolioHero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="relative min-w-0 py-0.5 lg:pb-12 flex flex-col items-center text-center max-w-xl lg:max-w-[440px] xl:max-w-[540px] 2xl:max-w-[590px] mx-auto"
+          className="relative min-w-0 py-0.5 lg:pb-8 flex flex-col items-center text-center max-w-xl lg:max-w-[440px] xl:max-w-[540px] 2xl:max-w-[590px] mx-auto"
         >
           {/* Experience Badge */}
           <div
