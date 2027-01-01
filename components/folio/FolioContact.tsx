@@ -497,23 +497,14 @@ export default function FolioContact() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN (7 cols): Positioned Top-Right ABOVE Earth with High-Contrast Shield */}
+          {/* RIGHT COLUMN (7 cols): Box-Free Typography Floating Cleanly Above the Earth Horizon */}
           <div className="lg:col-span-7 flex flex-col justify-between lg:min-h-[460px]">
-            <div
-              className="lg:ml-auto lg:text-right max-w-xl rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-sky-400/75"
-              style={{
-                background: "rgba(2, 6, 23, 0.72)",
-                border: "1px solid rgba(56, 189, 248, 0.24)",
-                backdropFilter: "blur(14px)",
-                WebkitBackdropFilter: "blur(14px)",
-                boxShadow: "0 12px 36px rgba(2, 6, 23, 0.65)",
-              }}
-            >
+            <div className="lg:ml-auto lg:text-right max-w-xl pt-2 lg:pt-4">
               <div
                 className="inline-flex items-center gap-2 mono text-[11px] font-bold tracking-[0.14em] uppercase px-3.5 py-1.5 rounded-full"
                 style={{
                   background: "rgba(6, 182, 212, 0.14)",
-                  border: "1px solid rgba(56, 189, 248, 0.40)",
+                  border: "1px solid rgba(56, 189, 248, 0.38)",
                   color: "#7dd3fc",
                 }}
               >
@@ -522,8 +513,8 @@ export default function FolioContact() {
               </div>
 
               <h3
-                className="mt-4 text-[28px] sm:text-[36px] xl:text-[42px] font-extrabold leading-[1.1] tracking-tight text-white"
-                style={{ textShadow: "0 2px 18px rgba(2, 6, 23, 0.9)" }}
+                className="mt-4 text-[30px] sm:text-[38px] xl:text-[44px] font-extrabold leading-[1.08] tracking-tight text-white"
+                style={{ textShadow: "0 4px 28px rgba(2, 6, 23, 0.95), 0 2px 12px rgba(2, 6, 23, 0.9)" }}
               >
                 Let&apos;s Build Something{" "}
                 <span
@@ -533,13 +524,17 @@ export default function FolioContact() {
                     WebkitBackgroundClip: "text",
                     backgroundClip: "text",
                     color: "transparent",
+                    filter: "drop-shadow(0 4px 20px rgba(2, 6, 23, 0.95))",
                   }}
                 >
                   Amazing Together.
                 </span>
               </h3>
 
-              <p className="mt-3.5 text-[15px] sm:text-[16px] leading-relaxed font-medium text-slate-200">
+              <p
+                className="mt-4 text-[15.5px] sm:text-[17px] leading-relaxed font-medium text-slate-200"
+                style={{ textShadow: "0 2px 18px rgba(2, 6, 23, 0.95), 0 1px 6px rgba(2, 6, 23, 0.9)" }}
+              >
                 Knowledge grows when shared, ideas flourish when discussed, and opportunities multiply when people collaborate.
               </p>
             </div>
