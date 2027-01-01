@@ -1,7 +1,7 @@
 # Portfolio Component Architecture & Change History
 
-> **Last Updated:** 2027-01-01  
-> **Repository:** https://github.com/ShashankSurwase/Portfolio.git (`main` branch)  
+> **Last Updated:** 2027-01-02  
+> **Repository:** https://github.com/ShashankSurwase/Portfolio.git (`main` branch, latest `9feba44`)  
 > **Live Site:** https://shashanksurwase.github.io/Portfolio/
 
 ---
@@ -23,7 +23,27 @@
 
 ---
 
-## 2. Recent Change History Log (2026-10-01)
+## 2. Recent Change History Log (2027-01-02)
+
+### `FolioNav.tsx` (Floating Glass Header + Phone + `Let's Connect`)
+- **Cyber-Hex Monogram Logo**: Redesigned the top-left `SS` emblem as a glowing cyber-hexagon SVG (`ssLogoGrad`) with corner nodes alongside `Shashank Surwase` and `Data & Analytics Engineer`.
+- **Navigation Spacing & CTAs**: Widened horizontal spacing across `About`, `Experience`, `Projects`, `Skills`, `Certifications`, and `Contact`. Added a 1-click copy `+91-8788851652` phone button next to GitHub, LinkedIn, and Email, plus a `Let's Connect` CTA (`#contact`) right after `Resume`.
+
+### `FolioHero.tsx` & `HeroDataCoreVisual.tsx` (Ultra-Wide Single-Render Pipeline Hero)
+- **Centered Copy**: Focused on *"Engineering Data Into Business Intelligence."* / *"Connected data. Easier work. Future-ready growth."* with `5+ Years Experience` badge, `What I do` (Data Engineering, Data Analytics, Automation & AI), `Why it matters` (`Today`, `Tomorrow`, `Always`), and closing line *"Connect once. Automate more. Grow further."*
+- **Seamless 1884×756 Transparent RGBA Pipeline**: Built `public/hero-unified-pipeline.webp` (true transparent RGBA WebP calibrated to `#020617`) with matching 3D horizontal cyan-to-violet conduits sweeping cleanly below the unobstructed dark center (`max-w-[590px]`), paired with animated glowing telemetry packets (`1884×756` coordinates).
+
+### `FolioStats.tsx` & `app/page.tsx` (One-Screen Landing Viewport + Compact KPI Cards)
+- **Redesigned Telemetry Cards**: Replaced the flat joined strip with 4 compact glass KPI cards (`300+` Tables Monitored, `131` Automated Pipelines, `50+` Solar Plants Synced, `120+` Hours Saved Monthly) with inline live badges (`GOVERNED`, `PRODUCTION`, `CLOUD ETL`, `IMPACT`), hover shimmer sweeps, and animated counters.
+- **Viewport Framing**: Wrapped `FolioHero` + `FolioStats` in `lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-between` so Home + Stats fit cleanly on the first screen.
+
+### `FolioAbout.tsx` (Circular Portrait + Philosophy Card)
+- **Portrait Shifted from Hero**: Moved `profile.png` from Hero into an enlarged circular glowing frame (`w-64 h-64 sm:w-80 sm:h-80 xl:w-[370px] xl:h-[370px]`) with rotating dashed orbital ring, hover tilt, no overlay badges, and motto quote below.
+- **Streamlined Content**: Kept the clean 3-paragraph *Engineering Data into Intelligence* narrative + **My Engineering Philosophy** card (*"My goal is simple: Build intelligent data systems that turn information into impact."*). Removed the `What I Bring to the Table` section.
+
+---
+
+## 3. Earlier Change History Log (2026-10-01)
 
 ### `FolioAbout.tsx` (Major Redesign)
 - **Executive Hook**: Added CFO quote: *"My measure of success isn't 'does the pipeline run?' — it's 'can the CFO defend this number in a board meeting?'"* and core belief in audit-grade data.
@@ -52,7 +72,7 @@
 
 ---
 
-## 3. How to Resume & Use This History in Next Sessions (Step-by-Step)
+## 4. How to Resume & Use This History in Next Sessions (Step-by-Step)
 
 When starting a new session or prompting an AI assistant:
 
