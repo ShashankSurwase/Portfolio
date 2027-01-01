@@ -11,8 +11,7 @@ import {
 } from "lucide-react";
 import {
   HeroUnifiedArchitecture,
-  HeroSourcesHub,
-  HeroBiOutput,
+  HeroMobilePipeline,
 } from "@/components/folio/HeroDataCoreVisual";
 
 const WHAT_I_DO = [
@@ -91,16 +90,16 @@ export default function FolioHero() {
         }}
       />
 
-      {/* Unified Enlarged Left-to-Right Pipeline Architecture (1560x520 Safe-Zoned Around Center Copy) */}
+      {/* Seamless Ultra-Wide 1884x756 Single-Render Pipeline Backdrop */}
       <HeroUnifiedArchitecture />
 
-      {/* Centered Hero Copy Strictly Inside Open Center Safe-Zone (Zero Diagram Overlap, Compact for 1-Screen Fit) */}
+      {/* Centered Hero Copy Strictly Inside Expanded Open Dark Center (Zero Overlap) */}
       <div className="relative z-10 w-full max-w-[1620px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="relative min-w-0 py-0.5 lg:pb-6 flex flex-col items-center text-center max-w-xl lg:max-w-[470px] xl:max-w-[570px] 2xl:max-w-[610px] mx-auto"
+          className="relative min-w-0 py-0.5 lg:pb-12 flex flex-col items-center text-center max-w-xl lg:max-w-[440px] xl:max-w-[540px] 2xl:max-w-[590px] mx-auto"
         >
           {/* Experience Badge */}
           <div
@@ -116,12 +115,12 @@ export default function FolioHero() {
             <span className="mono">5+ Years Experience</span>
           </div>
 
-          <h1 className="text-[28px] sm:text-[36px] xl:text-[41px] leading-[1.06] font-bold tracking-tight">
+          <h1 className="text-[28px] sm:text-[35px] xl:text-[40px] leading-[1.06] font-bold tracking-tight">
             <span className="fo-ink block">Engineering Data Into</span>
             <span className="fo-gradient-text block mt-0.5">Business Intelligence.</span>
           </h1>
 
-          <p className="mt-1.5 text-[15px] sm:text-[17.5px] font-semibold text-sky-300 leading-snug">
+          <p className="mt-1.5 text-[15px] sm:text-[17px] font-semibold text-sky-300 leading-snug">
             Connected data. Easier work. Future-ready growth.
           </p>
 
@@ -195,14 +194,9 @@ export default function FolioHero() {
           </div>
         </motion.div>
 
-        {/* Mobile / Tablet Paired Pipeline Flow (<lg) */}
-        <div className="grid grid-cols-[1.15fr_auto_0.95fr] items-center gap-2 mt-4 lg:hidden max-w-xl mx-auto w-full">
-          <HeroSourcesHub />
-          <div className="flex flex-col items-center gap-1 px-0.5">
-            <div className="w-6 h-[2px] rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500" />
-            <ArrowRight size={13} className="text-sky-400" />
-          </div>
-          <HeroBiOutput />
+        {/* Mobile / Tablet Full Pipeline Preview (<lg) */}
+        <div className="mt-3 lg:hidden max-w-2xl mx-auto w-full">
+          <HeroMobilePipeline />
         </div>
       </div>
     </section>
