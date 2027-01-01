@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowRight, Download, Menu, X, Mail } from "lucide-react";
+import { ArrowRight, Check, Download, Menu, X, Mail, Phone } from "lucide-react";
 import { PROFILE } from "@/lib/profile";
 
 function LinkedInMark({ size = 14 }: { size?: number }) {
@@ -19,6 +19,46 @@ function GithubMark({ size = 14 }: { size?: number }) {
   );
 }
 
+/** Custom Geometric Neon Data-Node Monogram Logo for Shashank Surwase */
+function BrandMonogram() {
+  return (
+    <span className="relative w-9 h-9 flex items-center justify-center flex-shrink-0">
+      <svg viewBox="0 0 40 40" className="w-9 h-9 overflow-visible" aria-hidden="true">
+        <defs>
+          <linearGradient id="ssLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0ea5e9" />
+            <stop offset="55%" stopColor="#2563eb" />
+            <stop offset="100%" stopColor="#8b5cf6" />
+          </linearGradient>
+        </defs>
+        {/* Outer Cyber Hexagon Frame */}
+        <polygon
+          points="20,2 36,10.5 36,29.5 20,38 4,29.5 4,10.5"
+          fill="rgba(6, 17, 42, 0.9)"
+          stroke="url(#ssLogoGrad)"
+          strokeWidth="1.6"
+        />
+        {/* Inner Glowing Accent Corner Nodes */}
+        <circle cx="20" cy="2" r="1.8" fill="#38bdf8" />
+        <circle cx="36" cy="29.5" r="1.8" fill="#a78bfa" />
+        {/* Crisp Monogram Letters */}
+        <text
+          x="20"
+          y="24"
+          textAnchor="middle"
+          fill="#ffffff"
+          fontSize="13.5"
+          fontWeight="800"
+          fontFamily="var(--font-jetbrains-mono), monospace"
+          letterSpacing="-0.5"
+        >
+          SS
+        </text>
+      </svg>
+    </span>
+  );
+}
+
 const LINKS = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
@@ -31,6 +71,7 @@ const LINKS = [
 export default function FolioNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -39,49 +80,51 @@ export default function FolioNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const handleCopyPhone = () => {
+    navigator.clipboard.writeText(PROFILE.phone);
+    setCopiedPhone(true);
+    setTimeout(() => setCopiedPhone(false), 1800);
+  };
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-2.5 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-2 pointer-events-none">
       <div
-        className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 h-14 rounded-2xl flex items-center justify-between gap-4 xl:gap-6 pointer-events-auto transition-all duration-300 backdrop-blur-xl"
+        className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 h-13 rounded-2xl flex items-center justify-between gap-3 xl:gap-5 pointer-events-auto transition-all duration-300 backdrop-blur-xl"
         style={{
-          background: scrolled ? "rgba(3, 10, 28, 0.88)" : "rgba(8, 19, 44, 0.62)",
-          border: scrolled ? "1px solid rgba(56, 189, 248, 0.40)" : "1px solid rgba(56, 189, 248, 0.24)",
+          background: scrolled ? "rgba(3, 10, 28, 0.90)" : "rgba(8, 19, 44, 0.66)",
+          border: scrolled ? "1px solid rgba(56, 189, 248, 0.42)" : "1px solid rgba(56, 189, 248, 0.25)",
           boxShadow: scrolled
             ? "0 12px 34px rgba(2, 6, 23, 0.65), 0 0 24px rgba(56, 189, 248, 0.14)"
             : "0 6px 24px rgba(2, 6, 23, 0.45)",
         }}
       >
-        {/* Left: Brand Identity */}
-        <a href="#top" className="flex items-center gap-3 min-w-0 flex-shrink-0 group pr-2 xl:pr-4">
-          <span
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[11.5px] font-bold flex-shrink-0 mono transition-shadow group-hover:shadow-[0_0_18px_rgba(56,189,248,0.55)]"
-            style={{
-              background: "linear-gradient(135deg, #0ea5e9, #2563eb)",
-              color: "#fff",
-              border: "1px solid rgba(56, 189, 248, 0.5)",
-            }}
-          >
-            SS
-          </span>
+        {/* Left: Redesigned Cyber-Hex Monogram Logo + Name + Role */}
+        <a href="#top" className="flex items-center gap-2.5 min-w-0 flex-shrink-0 group pr-1 xl:pr-3">
+          <BrandMonogram />
           <div className="min-w-0 leading-tight">
-            <div className="fo-ink text-[14.5px] font-bold tracking-tight truncate">{PROFILE.name}</div>
-            <div className="hidden sm:block text-[10px] mono uppercase tracking-wider text-cyan-300/80 truncate">
+            <div className="flex items-center gap-1.5">
+              <span className="fo-ink text-[14.5px] font-bold tracking-tight truncate group-hover:text-sky-300 transition-colors">
+                {PROFILE.name}
+              </span>
+              <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" title="Available" />
+            </div>
+            <div className="hidden sm:block text-[10px] mono uppercase tracking-wider text-cyan-300/85 truncate">
               Data &amp; Analytics Engineer
             </div>
           </div>
         </a>
 
         {/* Center: Well-Spaced Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1.5 xl:gap-3">
+        <nav className="hidden lg:flex items-center gap-1 xl:gap-2.5">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="fo-navlink !text-[13.5px] !px-3 xl:!px-3.5 !py-1.5 whitespace-nowrap">
+            <a key={l.href} href={l.href} className="fo-navlink !text-[13.5px] !px-2.5 xl:!px-3 !py-1.5 whitespace-nowrap">
               {l.label}
             </a>
           ))}
         </nav>
 
-        {/* Right: Socials + Resume + Let's Connect */}
-        <div className="hidden md:flex items-center gap-2 flex-shrink-0 pl-1 xl:pl-3">
+        {/* Right: GitHub + LinkedIn + Email + Phone Number + Resume + Let's Connect */}
+        <div className="hidden md:flex items-center gap-1.5 flex-shrink-0 pl-1">
           <a
             href={PROFILE.githubHref}
             target="_blank"
@@ -107,23 +150,39 @@ export default function FolioNav() {
           <a
             href={PROFILE.emailHref}
             aria-label="Email"
-            title="Email"
+            title={PROFILE.email}
             className="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-all hover:border-[var(--fo-accent)] hover:text-[var(--fo-accent)]"
             style={{ background: "rgba(6, 15, 36, 0.65)", border: "1px solid var(--fo-border)", color: "var(--fo-ink)" }}
           >
             <Mail size={14} />
           </a>
+          <button
+            type="button"
+            onClick={handleCopyPhone}
+            title={`Click to copy ${PROFILE.phone}`}
+            aria-label={`Copy phone number ${PROFILE.phone}`}
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-[11.5px] font-medium mono cursor-pointer transition-all hover:border-emerald-400/70"
+            style={{
+              background: "rgba(6, 15, 36, 0.65)",
+              border: copiedPhone ? "1px solid rgba(52, 211, 153, 0.65)" : "1px solid var(--fo-border)",
+              color: copiedPhone ? "#34d399" : "var(--fo-ink)",
+            }}
+          >
+            {copiedPhone ? <Check size={12} className="text-emerald-400" /> : <Phone size={12} className="text-emerald-400" />}
+            <span className="hidden xl:inline">{copiedPhone ? "Copied!" : PROFILE.phone}</span>
+          </button>
+
           <a
             href={PROFILE.resumeHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="fo-btn-light !py-1.5 !px-3.5 !text-[12px] !rounded-full ml-1 whitespace-nowrap"
+            className="fo-btn-light !py-1.5 !px-3 !text-[12px] !rounded-full ml-1 whitespace-nowrap"
           >
             <Download size={13} /> Resume
           </a>
           <a
             href="#contact"
-            className="fo-btn !py-1.5 !px-3.5 !text-[12px] !rounded-full whitespace-nowrap"
+            className="fo-btn !py-1.5 !px-3 !text-[12px] !rounded-full whitespace-nowrap"
           >
             Let&apos;s Connect <ArrowRight size={13} />
           </a>
@@ -142,7 +201,7 @@ export default function FolioNav() {
 
       {open && (
         <div
-          className="md:hidden max-w-[1380px] mx-auto mt-2 px-5 pb-4 pt-2 space-y-1.5 rounded-2xl backdrop-blur-xl pointer-events-auto"
+          className="md:hidden max-w-[1560px] mx-auto mt-2 px-5 pb-4 pt-2 space-y-1.5 rounded-2xl backdrop-blur-xl pointer-events-auto"
           style={{
             background: "rgba(3, 10, 28, 0.94)",
             border: "1px solid rgba(56, 189, 248, 0.32)",
@@ -153,6 +212,9 @@ export default function FolioNav() {
               {l.label}
             </a>
           ))}
+          <div className="pt-1 text-[12.5px] mono text-emerald-400 flex items-center gap-2">
+            <Phone size={13} /> <span>{PROFILE.phone}</span>
+          </div>
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
             <a href={PROFILE.resumeHref} target="_blank" rel="noopener noreferrer" className="fo-btn-light !py-1.5 !px-4 !text-[12.5px] !rounded-full">
               <Download size={13} /> Resume

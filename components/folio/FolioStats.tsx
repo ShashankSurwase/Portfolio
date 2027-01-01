@@ -134,19 +134,19 @@ export default function FolioStats() {
   }, []);
 
   return (
-    <section className="pt-2 pb-5 sm:pt-3 sm:pb-6 lg:pb-7 relative z-10">
+    <section className="pt-1 pb-3 sm:pt-1.5 sm:pb-4 relative z-10">
       <div ref={ref} className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
           {STATS.map((s, idx) => {
             const Icon = s.icon;
             return (
               <motion.div
                 key={s.label}
-                initial={{ opacity: 0, y: 14 }}
-                animate={seen ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-                transition={{ duration: 0.4, delay: idx * 0.07 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={seen ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 whileHover={{ y: -3, scale: 1.01 }}
-                className="group relative rounded-xl px-4 py-3.5 overflow-hidden backdrop-blur-xl transition-all duration-300"
+                className="group relative rounded-xl px-3.5 py-2.5 overflow-hidden backdrop-blur-xl transition-all duration-300"
                 style={{
                   background: "linear-gradient(145deg, rgba(10, 24, 54, 0.80), rgba(6, 15, 36, 0.70))",
                   border: `1px solid ${s.border}`,
