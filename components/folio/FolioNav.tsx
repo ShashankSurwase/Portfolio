@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Download, Menu, X, Mail } from "lucide-react";
+import { ArrowRight, Download, Menu, X, Mail } from "lucide-react";
 import { PROFILE } from "@/lib/profile";
 
 function LinkedInMark({ size = 14 }: { size?: number }) {
@@ -42,7 +42,7 @@ export default function FolioNav() {
   return (
     <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-2.5 pointer-events-none">
       <div
-        className="max-w-[1380px] mx-auto px-4 sm:px-6 h-14 rounded-2xl flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300 backdrop-blur-xl"
+        className="max-w-[1380px] mx-auto px-4 sm:px-6 h-14 rounded-2xl flex items-center justify-between gap-4 xl:gap-6 pointer-events-auto transition-all duration-300 backdrop-blur-xl"
         style={{
           background: scrolled ? "rgba(3, 10, 28, 0.88)" : "rgba(8, 19, 44, 0.62)",
           border: scrolled ? "1px solid rgba(56, 189, 248, 0.40)" : "1px solid rgba(56, 189, 248, 0.24)",
@@ -51,7 +51,8 @@ export default function FolioNav() {
             : "0 6px 24px rgba(2, 6, 23, 0.45)",
         }}
       >
-        <a href="#top" className="flex items-center gap-2.5 min-w-0 group">
+        {/* Left: Brand Identity */}
+        <a href="#top" className="flex items-center gap-3 min-w-0 flex-shrink-0 group pr-2 xl:pr-4">
           <span
             className="w-8 h-8 rounded-lg flex items-center justify-center text-[11.5px] font-bold flex-shrink-0 mono transition-shadow group-hover:shadow-[0_0_18px_rgba(56,189,248,0.55)]"
             style={{
@@ -70,15 +71,17 @@ export default function FolioNav() {
           </div>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-0.5">
+        {/* Center: Well-Spaced Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-1.5 xl:gap-3">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="fo-navlink !text-[13.5px] !px-2.5 !py-1.5">
+            <a key={l.href} href={l.href} className="fo-navlink !text-[13.5px] !px-3 xl:!px-3.5 !py-1.5 whitespace-nowrap">
               {l.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-1.5">
+        {/* Right: Socials + Resume + Let's Connect */}
+        <div className="hidden md:flex items-center gap-2 flex-shrink-0 pl-1 xl:pl-3">
           <a
             href={PROFILE.githubHref}
             target="_blank"
@@ -114,9 +117,15 @@ export default function FolioNav() {
             href={PROFILE.resumeHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="fo-btn !py-1.5 !px-3.5 !text-[12px] !rounded-full ml-1"
+            className="fo-btn-light !py-1.5 !px-3.5 !text-[12px] !rounded-full ml-1 whitespace-nowrap"
           >
             <Download size={13} /> Resume
+          </a>
+          <a
+            href="#contact"
+            className="fo-btn !py-1.5 !px-3.5 !text-[12px] !rounded-full whitespace-nowrap"
+          >
+            Let&apos;s Connect <ArrowRight size={13} />
           </a>
         </div>
 
@@ -133,7 +142,7 @@ export default function FolioNav() {
 
       {open && (
         <div
-          className="md:hidden max-w-6xl mx-auto mt-2 px-5 pb-4 pt-2 space-y-1.5 rounded-2xl backdrop-blur-xl pointer-events-auto"
+          className="md:hidden max-w-[1380px] mx-auto mt-2 px-5 pb-4 pt-2 space-y-1.5 rounded-2xl backdrop-blur-xl pointer-events-auto"
           style={{
             background: "rgba(3, 10, 28, 0.94)",
             border: "1px solid rgba(56, 189, 248, 0.32)",
@@ -145,8 +154,11 @@ export default function FolioNav() {
             </a>
           ))}
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
-            <a href={PROFILE.resumeHref} target="_blank" rel="noopener noreferrer" className="fo-btn !py-1.5 !px-4 !text-[12.5px] !rounded-full">
+            <a href={PROFILE.resumeHref} target="_blank" rel="noopener noreferrer" className="fo-btn-light !py-1.5 !px-4 !text-[12.5px] !rounded-full">
               <Download size={13} /> Resume
+            </a>
+            <a href="#contact" onClick={() => setOpen(false)} className="fo-btn !py-1.5 !px-4 !text-[12.5px] !rounded-full">
+              Let&apos;s Connect <ArrowRight size={13} />
             </a>
           </div>
         </div>

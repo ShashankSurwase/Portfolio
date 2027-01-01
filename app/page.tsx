@@ -17,8 +17,10 @@ export default function Home() {
       <div className="relative z-10">
         <FolioNav />
         <main>
-          <FolioHero />
-          <FolioStats />
+          <div className="lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-between">
+            <FolioHero />
+            <FolioStats />
+          </div>
           <FolioAbout />
           <FolioJourney />
           <FolioProjects />

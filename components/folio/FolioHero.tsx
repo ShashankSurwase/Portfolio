@@ -54,7 +54,7 @@ export default function FolioHero() {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setCursor((c) => ({ ...c, active: false }))}
-      className="relative overflow-hidden pt-20 pb-2 sm:pt-24 sm:pb-4"
+      className="relative overflow-hidden pt-20 pb-2 sm:pt-[76px] lg:pt-[84px] lg:flex-1 lg:flex lg:items-center"
     >
       {/* Subtle Cursor Glow Spotlight across Hero (blends cleanly over .folio + DataPlatformCanvas) */}
       <div
@@ -67,7 +67,7 @@ export default function FolioHero() {
       />
 
       {/* Seamless 2-Column Hero Grid: Zero Opaque Box Overlays */}
-      <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-4 lg:gap-4 items-center">
+      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-4 lg:gap-6 items-center">
         {/* Left Column: Crisp First-Impression Hook */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
