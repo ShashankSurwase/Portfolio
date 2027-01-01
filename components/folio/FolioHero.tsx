@@ -77,19 +77,19 @@ export default function FolioHero() {
                 <li className="flex items-start gap-2.5">
                   <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "var(--fo-accent)", boxShadow: "0 0 8px var(--fo-accent)" }} />
                   <span>
-                    <strong className="fo-ink">Multi-client ecommerce platform</strong> → 250+ daily tables, <strong className="fo-ink">$1.05M revenue recovered</strong>
+                    <strong className="fo-ink">Multi-brand ecommerce platform (3 companies)</strong> → 300+ tables migrated &amp; governed, <strong className="fo-ink">C-Suite SSOT &amp; 80+ hrs/mo MIS saved</strong>
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#a855f7", boxShadow: "0 0 8px #a855f7" }} />
                   <span>
-                    <strong className="fo-ink">EdTech analytics suite</strong> → 5,000+ students, <strong className="fo-ink">grading cut from 7 days to 1 hour</strong>
+                    <strong className="fo-ink">EdTech analytics &amp; AI app suite (2 clients)</strong> → 3,000+ students/yr, <strong className="fo-ink">30–40 hrs/wk saved, ~30-min OMR &amp; AI-built portal</strong>
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#fbbf24", boxShadow: "0 0 8px #fbbf24" }} />
                   <span>
-                    <strong className="fo-ink">Solar IoT platform</strong> → 85 plants on Redshift Serverless, <strong className="fo-ink">99% cost reduction, ≤10-min freshness</strong>
+                    <strong className="fo-ink">Solar IoT data engineering</strong> → 50+ plants (~250 inverters), <strong className="fo-ink">SFTP, AWS Lambda &amp; Redshift Auto-Copy + billing schema</strong>
                   </span>
                 </li>
               </ul>

@@ -17,41 +17,41 @@ export const DOMAINS: DomainDetail[] = [
   {
     id: "ecommerce",
     name: "E-commerce & Retail",
-    clients: "3 client brands",
+    clients: "3 E-Commerce brands",
     tagline:
-      "Unified 7-module omnichannel data, BI, MIS & observability platform across 3 consumer brands (31+ sources) — from <10 AM automated portal/OTP ingestion to $1.05M UAE ASIN recovery and 30 enterprise dashboards.",
+      "Reusable C-Suite Single Source of Truth (SSOT) across 3 E-Commerce brands (31+ sources) — automating multi-portal & D2C collection with AWS S3 backups, PostgreSQL→ClickHouse migration, internal catalog/Parent–Child SKU profit mapping, 300+ table monitoring, and 30 self-serve BI dashboards.",
     overview:
-      "Three separate engagements: a D2C apparel brand (India), a personal-care brand (India + UAE), and a K-beauty cosmetics brand (India). In each case teams lost hours to manual portal logins and could not get one reliable cross-channel number. I engineered the complete 7-module stack: unattended S3→ClickHouse ingestion, 129-col unified sales & 92-col inventory facts, marketplace ads + GA4 BigQuery attribution, automated 16-channel MIS, 300+ table observability, and a 30-dashboard BI suite.",
+      "Engineered a combined, reusable 7-module data, BI, MIS & observability platform deployed across 3 consumer E-Commerce companies. Eliminated daily Account Manager manual report chasing (3–4 people × ~3 hrs/day), migrated high-volume workloads from PostgreSQL to ClickHouse with immutable AWS S3 raw backups, mapped disparate marketplace catalogs onto internal master & Parent–Child SKUs for true profit math, and aligned daily operations and C-Suite leadership on one governed source of truth.",
     engagements: [
       {
-        title: "Omnichannel Ingestion, Modeling & Supply Chain (Modules 01–03)",
+        title: "Omnichannel Automation, PostgreSQL → ClickHouse Migration & SKU Mapping (Modules 01–03)",
         points: [
-          "130+ Airflow DAGs, Playwright/Selenium + Gmail IMAP 2FA OTP bots, and 7 systemd FastAPI webhooks unifying 31+ sources (Amazon, Flipkart, Myntra, Ajio, Q-Comm, D2C, WMS, ClickPost, 100+ EBO POS, GT) into AWS S3 Parquet → ClickHouse before 10:00 AM daily (<1 hr D2C freshness).",
-          "Hourly (10 * * * *) 129-col unified_sales_fact + order-level & 180-day views with combo child-SKU revenue splits; recovered $1.05M in unattributed UAE marketplace revenue (ASIN match rate 0% → 99.8%) at ~15,000 records/sec.",
-          "92-col SKU × Facility inventory fact computing True In-Stock ADS (36 channel-ADS cols), M/L/XL size-set fill rate, 70-day factory pre-PO triggers, and 5-org email/store RBAC BI.",
+          "130+ Airflow DAGs, Playwright/Selenium + Gmail IMAP 2FA OTP bots, and 7 FastAPI webhooks unifying 31+ sources (marketplaces, Q-Commerce, own D2C websites, WMS/OMS, 3PL couriers, 100+ POS, GT) with immutable AWS S3 raw Parquet backups — saving 3–4 Account Managers ~3 hrs/day.",
+          "Migrated heavy analytical workloads from PostgreSQL to ClickHouse OLAP (`unified_sales_fact` 129 cols, `SKU × Facility` inventory 92 cols), mapping marketplace IDs (`ASIN`, `FSN`, `Style ID`) and Parent–Child/combo SKUs onto internal master catalogs for accurate revenue, Cancel/RTO/DTO returns, margins & profit.",
+          "Computed True In-Stock ADS (excluding OOS days), Days of Health (`>120d` ageing), `M/L/XL` size-set fill rate, 70-day factory Pre-PO plans, and 5-org RBAC store views.",
         ],
       },
       {
-        title: "Ads Attribution, MIS, Observability & 30-Dashboard BI (Modules 04–07)",
+        title: "GA4 Attribution, Automated MIS, Observability & 30-Dashboard BI Hub (Modules 04–07)",
         points: [
-          "Marketplace Ads (ASIN/FSN → SKU + <10d stock guard) unified with raw GA4 BigQuery event funnels and 30-day First-Touch vs. Last-Click attribution + TACoS/MER tracking.",
-          "Dependency-gated Daily/Weekly/Monthly A4 email MIS suite across 16 channels (7 AM / 8 AM D2C + 11 AM Marketplaces) with MTD pacing & CM1/CM2 margin—saving 80+ analyst hrs/month.",
-          "Control Tower governing 300+ tables (1h/3h/20h lag SLAs, Delete+Insert duplicacy <0.15%, 2-track Account Manager vs. Engineer alert routing) + 30-Dashboard Power BI / Superset suite cutting ad-hoc asks by 70%.",
+          "Unified marketplace ads (internal SKU + `<10d` low-stock pause guard) with raw GA4 BigQuery funnels and 30-day First-Touch vs. Last-Click attribution (`ROAS`, `TACoS`, `MER`, `CAC`).",
+          "Automated Daily/Weekly/Monthly A4 email MIS across 16 channels (`7 AM / 8 AM / 11 AM`) tracking MTD target pacing and `CM1/CM2` margin — saving 80+ analyst hrs/month.",
+          "Governed 300+ tables (`1h/3h/20h` lag SLAs, `<0.15%` duplicacy, `3σ` anomaly checks, 2-track Account Manager vs. Engineer alerts) feeding 30 Power BI / Superset dashboards with chart-level insights and 1-click `.XLSX`/`.CSV` raw exports (`70%` fewer ad-hoc asks).",
         ],
       },
     ],
     metrics: [
+      "3 E-Commerce brands",
       "31+ source systems",
-      "130+ Airflow DAGs",
-      "$1.05M UAE recovered",
-      "<10 AM & <1 hr SLAs",
-      "129-col sales · 92-col inv",
+      "3–4×3h/day ops saved",
+      "PostgreSQL → ClickHouse",
+      "AWS S3 raw backups",
       "300+ tables monitored",
-      "30 BI dashboards",
-      "80+ hrs/month saved",
+      "30 BI + .XLSX exports",
+      "80+ hrs/mo MIS saved",
     ],
     dataFlow:
-      "31+ Marketplaces / D2C / Webhooks / WMS / POS / GT / GA4 BigQuery → Playwright OTP + Airflow (130+ DAGs) + FastAPI hooks → AWS S3 Parquet → ClickHouse (Sales & Inventory Facts, Ads/GA4 Marts) → 300+ Table Observability Gate → 30 Superset/Power BI Dashboards + 16-Channel Daily MIS",
+      "31+ Portals / Own D2C / WMS / 3PL / POS / GA4 BigQuery → Playwright 2FA + Airflow + FastAPI → AWS S3 Raw Backups → PostgreSQL → ClickHouse OLAP (Catalog & Parent–Child SKU Mapping) → 300+ Table Observability Gate → 30 BI Dashboards (1-Click Raw Export) + 16-Channel MIS",
     stack: [
       "Python", "SQL", "Apache Airflow", "ClickHouse", "AWS S3 Parquet", "Playwright / Selenium",
       "FastAPI Webhooks", "Google BigQuery / GA4", "Power BI", "Apache Superset", "Grafana", "PostgreSQL",
@@ -107,47 +107,42 @@ export const DOMAINS: DomainDetail[] = [
   {
     id: "energy",
     name: "Renewable Energy (Solar)",
-    clients: "1 utility-scale solar company",
+    clients: "Solar IPP (50+ plants)",
     tagline:
-      "Cloud energy-management platform for a utility-scale solar power producer — 245 plants across India, monitored to the IEC 61724 standard.",
+      "Cloud Solar Data Engineering pipeline syncing ~250 inverters across 50+ plants in India via SFTP, AWS S3, AWS Lambda, and Amazon Redshift Auto-Copy — plus Redshift schema design & billing architecture.",
     overview:
-      "A solar Independent Power Producer operating 245 plants (utility ground-mount, rooftop and captive). I owned every layer: IoT ingestion from plant dataloggers, ETL, the KPI engine, 13 dashboard surfaces, and billing/alarm automation. Signature pieces: fixing performance KPIs that were silently 6–17× wrong, re-architecting ingestion that was about to fail at scale, and adding a real-time Kinesis streaming lane feeding a two-layer staged ETL built to scale toward a 500-plant target.",
+      "Owned the Data Engineering layer for a solar company operating 50+ plants (~250 inverters / dataloggers) across India. Synced continuous 5-minute telemetry from plant dataloggers over SFTP into AWS S3, built AWS Lambda functions and Amazon Redshift Auto-Copy ingestion, designed and maintained clean Redshift warehouse schemas, and created SQL billing schemas and aggregation logic.",
     engagements: [
       {
-        title: "IoT ingestion & warehouse",
+        title: "SFTP Ingestion, AWS Lambda & Redshift Auto-Copy (Modules 01–02)",
         points: [
-          "Dual-protocol ingestion for two datalogger families (Modbus register parsing with scaling maps, and pre-scaled CSV) → SFTP → S3 → Lambda → Redshift; ~70,560 file events per day, historic archive backfilled to June 2021.",
-          "Re-architected a Lambda-per-file design hitting Redshift's 500-connection hard limit into one scheduled ETL via Redshift Data API: 864,000 → 8,600 invocations/month (−99%), zero connection failures, headroom for 1,000+ plants.",
-          "10M+ row analytics table with watermark incremental loads, 36-hour lookback for late data, deduplication and atomic writes; plant-to-dashboard freshness ≤10 minutes.",
-          "Added a real-time streaming lane — producer → Kinesis → Redshift streaming materialized view — cutting latency from minutes to seconds, with a per-shard sequence-number watermark for exactly-once loads and a grouped-JSON payload 86% smaller than the CSV.",
-          "Re-engineered the KPI ETL into a two-layer staged pipeline (Base ETL → clean fact table, then a Formula ETL of parallel workers applying per-site compiled-SQL overrides), idempotent on a site-name/device/timestamp key and keyed on an immutable site slug rather than fragile cross-database integer ids.",
+          "Synced 5-minute datalogger telemetry from 50+ solar plants (~250 inverters) across India over SFTP into structured AWS S3 landing zones with immutable raw file backups.",
+          "Wrote AWS Lambda functions to parse, validate timestamps, clean multi-format inverter logs, and trigger reliable Amazon Redshift Auto-Copy ingestion without persistent DB connection bottlenecks.",
+          "Designed and maintained Amazon Redshift warehouse schemas covering telemetry landing tables, plant/device definition mappings (safe UPSERT patterns preserving curated metadata), and incremental load watermarks.",
         ],
       },
       {
-        title: "KPI engine, dashboards & automation",
+        title: "Generation Aggregation & Billing Schema Design (Module 03)",
         points: [
-          "Audited all 13 dashboards and found Performance Ratio errors of 6–17× (aggregation and unit-conversion bugs); rewrote the KPI SQL — now within ±2% of the IEC 61724 standard.",
-          "13 dashboard surfaces for 12 user roles (operations, finance, management, clients) with row-level access control enforced at query level.",
-          "Real-time alarm engine using absence-based detection: fault discovery 8–12 hours → ≤10 minutes, protecting ~₹2.8 lakh per 8-hour incident on a 10 MW plant.",
-          "Automated Daily Generation Reports (80+ hrs/month saved) and tariff × generation PDF invoicing (15–20 hrs/month saved, billing disputes eliminated).",
+          "Created SQL-driven generation aggregation tables and structured billing schemas in Amazon Redshift linking processed inverter telemetry to plant tariff models.",
+          "Maintained schema integrity and row-level auditability across ongoing plant additions so finance billing outputs reconcile directly back to datalogger files.",
         ],
       },
     ],
     metrics: [
-      "245 plants",
-      "≤10 min freshness",
-      "seconds via streaming",
-      "10M+ rows",
-      "−99% Lambda cost",
-      "±2% of IEC 61724",
-      "13 dashboards · 12 roles",
-      "95+ hrs/month saved",
+      "50+ solar plants",
+      "~250 inverters synced",
+      "SFTP → AWS S3",
+      "AWS Lambda parsing",
+      "Redshift Auto-Copy",
+      "Schema design & maint.",
+      "Billing SQL & schemas",
     ],
     dataFlow:
-      "Plant dataloggers (5-min polling) → SFTP → S3 → parsing Lambda → { real-time: Kinesis → Redshift streaming MV · batch: Auto-Copy } → two-layer staged ETL (Base → Formula, Redshift Data API) → KPI engine (IEC 61724) → FastAPI → 13 Grafana dashboards + automated reports, invoices and alarms",
+      "Plant Dataloggers (50+ plants, ~250 inverters) → SFTP → AWS S3 (Raw Backup) → AWS Lambda (Clean & Normalize) → Amazon Redshift Auto-Copy → Designed Redshift Telemetry & Billing Schemas",
     stack: [
-      "Python", "SQL", "AWS Lambda", "Amazon Redshift", "Kinesis", "EventBridge", "S3",
-      "PostgreSQL", "FastAPI", "Grafana", "SFTPGo", "Docker / Kubernetes", "Modbus / IoT",
+      "Python", "SQL", "Amazon Redshift", "Redshift Auto-Copy", "AWS Lambda", "AWS S3",
+      "SFTP", "Database Schema Design", "PostgreSQL",
     ],
   },
 ];

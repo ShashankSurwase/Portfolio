@@ -191,21 +191,21 @@ export const EDTECH_PROJECTS: EdTechProject[] = [
     problem:
       "Raw BI logins and multi-filter charts overwhelmed students and parents—delaying weekly home follow-up on marks, attendance, homework deadlines, and missed tests.",
     solution:
-      "Branded Android & iOS web portal with per-student login, 500-pt habit gamification, dual-ring attendance, HW deadline modals, SWOT, and 1-click 7-KPI & 9-chapter diagnostic PDFs.",
+      "Built via AI-assisted vibe coding as a branded Android & iOS web portal with per-student login, 500-pt habit gamification, dual-ring attendance, HW deadline modals, SWOT, and 1-click 7-KPI & 9-chapter diagnostic PDFs.",
     benefit: "Enables 5-minute weekly parent check-ins and clear subtopic study action plans.",
     details: [
-      "Per-student username/password authentication isolates personal ranks, marks, and faculty noticeboard alerts.",
+      "Designed and shipped rapidly via AI-assisted vibe coding with per-student authentication isolating personal ranks, marks, and faculty noticeboard alerts.",
       "500-point Reward meter and Leaderboard reward attendance, homework discipline, and progress—not just top scores.",
       "Surfaces dual-ring attendance, red Missed Tests tracker, 'View Details' homework deadline popups, batch slider, and subject spider radar.",
       "1-click downloadable 7-KPI Assessment & 2-page Chapter Mastery Action Plan PDFs pinpoint exact formula/calculation/step gaps.",
     ],
     metrics: [
-      "Android + iOS Web",
-      "5-Min Weekly Check-In",
+      "Android + iOS App",
+      "AI Vibe-Coded Build",
       "500-Pt Habit Meter",
       "1-Click Diagnostic PDFs",
     ],
-    tags: ["Web & Mobile Portal", "PostgreSQL", "Per-Student Auth", "Diagnostic PDFs", "SWOT"],
+    tags: ["AI Vibe Coding", "Web & Mobile App", "PostgreSQL", "Per-Student Auth", "Diagnostic PDFs"],
     repo: `${EDTECH_REPO_BASE}/07_student_parent_analytics_portal`,
   },
   {

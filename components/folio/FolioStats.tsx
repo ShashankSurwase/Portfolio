@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { TrendingUp, GitBranch, Sun, Zap } from "lucide-react";
+import { Database, GitBranch, Sun, Zap } from "lucide-react";
 
 interface StatItem {
   target: number;
@@ -10,19 +10,18 @@ interface StatItem {
   fallback: string;
   label: string;
   desc: string;
-  icon: typeof TrendingUp;
+  icon: typeof Database;
 }
 
 const STATS: StatItem[] = [
   {
-    target: 1.05,
-    decimals: 2,
-    prefix: "$",
-    suffix: "M",
-    fallback: "$1.05M",
-    label: "Revenue recovered",
-    desc: "for a client through one data fix",
-    icon: TrendingUp,
+    target: 300,
+    decimals: 0,
+    suffix: "+",
+    fallback: "300+",
+    label: "Tables monitored",
+    desc: "with SLA, duplicacy & anomaly checks",
+    icon: Database,
   },
   {
     target: 131,
@@ -33,11 +32,12 @@ const STATS: StatItem[] = [
     icon: GitBranch,
   },
   {
-    target: 245,
+    target: 50,
     decimals: 0,
-    fallback: "245",
-    label: "Solar plants monitored",
-    desc: "with data ready in under 10 minutes",
+    suffix: "+",
+    fallback: "50+",
+    label: "Solar plants synced",
+    desc: "~250 inverters via SFTP → Redshift",
     icon: Sun,
   },
   {

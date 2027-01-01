@@ -5,6 +5,7 @@ import { ShoppingCart, BookOpen, Sun, X, Users, Workflow, ArrowRight, ArrowLeft,
 import { DOMAINS, DomainDetail } from "@/lib/domains";
 import { EDTECH_PROJECTS, EdTechProject } from "@/lib/edtech-projects";
 import { ECOM_PROJECTS } from "@/lib/ecom-projects";
+import { ENERGY_PROJECTS } from "@/lib/energy-projects";
 
 const COVER = "/Portfolio/covers";
 
@@ -49,7 +50,7 @@ type Project = {
   metrics?: string[];
 };
 
-const toProject = (domain: "E-commerce" | "EdTech") => (p: EdTechProject): Project => ({
+const toProject = (domain: "E-commerce" | "EdTech" | "Energy") => (p: EdTechProject): Project => ({
   id: p.id,
   title: p.title,
   domain,
@@ -73,38 +74,12 @@ const PROJECTS: Project[] = [
   // EDTECH & ACADEMIC ANALYTICS (11 projects from EdTech GitHub repo)
   ...EDTECH_PROJECTS.map(toProject("EdTech")),
 
-  // RENEWABLE ENERGY (SOLAR)
-  {
-    id: "energy_iot_ingestion_pipeline",
-    title: "IoT Data Ingestion & Real-Time Streaming Platform",
-    domain: "Energy",
-    image: `${COVER}/energy_iot_ingestion_pipeline.svg`,
-    impact: "Serverless IoT telemetry ingestion into Redshift Data API across 245 solar plants (cut Lambda invocations 864k → 8.6k/mo, -99% cost). Features a Kinesis real-time streaming lane with exactly-once shard watermarks.",
-    tags: ["AWS Lambda (Serverless)", "Amazon Redshift Data API", "AWS Kinesis Streaming", "245 Solar Plants", "-99% Lambda Cost"],
-    repo: repoUrl("Energy", 1),
-  },
-  {
-    id: "energy_solar_kpi_engine_pr_audit",
-    title: "IEC 61724 KPI Engine, EMS Dashboards & Operations Automation Suite",
-    domain: "Energy",
-    image: `${COVER}/energy_solar_kpi_engine_pr_audit.svg`,
-    impact: "Audited Performance Ratio calculation bugs (6–17x error) to within ±2% of the IEC 61724 standard. Serves 13 Grafana dashboard surfaces with query-level RBAC (FastAPI) and automates daily generation reports & tariff PDF invoicing.",
-    tags: ["IEC 61724 PR Audit (±2%)", "13 Grafana Surfaces", "FastAPI Query-Level RBAC", "Automated DGR & Invoicing"],
-    repo: repoUrl("Energy", 4),
-  },
+  // RENEWABLE ENERGY (SOLAR DATA ENGINEERING)
+  ...ENERGY_PROJECTS.map(toProject("Energy")),
 ];
 
-// Per-project detail fallback for Energy when a project card is clicked.
-const DETAILS: Record<string, { blurb: string; results: string[] }> = {
-  energy_iot_ingestion_pipeline: {
-    blurb: "Event-driven serverless ingestion of 5-minute solar telemetry from two datalogger families across 245 solar plants (~70,560 files/day). Re-architected a connection-heavy Lambda design into a scheduled Redshift Data API pipeline — cutting compute invocations 864,000 → 8,600/month (−99%). Added a real-time Kinesis streaming lane cutting latency from minutes to seconds.",
-    results: ["245 solar plants live", "Latency minutes → seconds", "Lambda invocations −99%", "740M+ rows ingested"],
-  },
-  energy_solar_kpi_engine_pr_audit: {
-    blurb: "Audited all 13 EMS dashboards and found Performance Ratio errors of 6–17x (aggregation & unit-conversion bugs); rewrote the KPI engine to within ±2% of the international IEC 61724 standard. Serves 13 Grafana dashboard surfaces with query-level RBAC via FastAPI and automates DGR reporting (80+ hrs/mo saved) and tariff invoicing.",
-    results: ["±2% of IEC 61724 standard", "13 dashboards corrected", "Query-level RBAC (FastAPI)", "95+ hrs/month saved"],
-  },
-};
+// Per-project detail fallback when needed.
+const DETAILS: Record<string, { blurb: string; results: string[] }> = {};
 
 const DOMAIN_FILTER: Record<string, string> = { ecommerce: "E-commerce", edtech: "EdTech", energy: "Energy" };
 const DOMAIN_GLOW: Record<string, string> = {

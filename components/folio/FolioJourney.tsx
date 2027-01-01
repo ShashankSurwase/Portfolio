@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MapPin, ArrowRight, X, Briefcase, Sparkles, CheckCircle2 } from "lucide-react";
+import { MapPin, ArrowRight, ExternalLink, X, Briefcase, Sparkles, CheckCircle2 } from "lucide-react";
 
 const BASE = "/Portfolio";
 
@@ -28,6 +28,7 @@ interface TimelineMilestone {
   badge: string;
   highlights: string[];
   roles?: RoleBreakdown[];
+  externalLink?: { label: string; href: string };
 }
 
 const MILESTONES: TimelineMilestone[] = [
@@ -41,6 +42,8 @@ const MILESTONES: TimelineMilestone[] = [
     logoBg: "#ffffff",
     accent: "cyan",
     badge: "Engineering & Campus Leadership",
+    cardSummary:
+      "Dept. Vice President (3rd Yr) · Treasurer (4th Yr) · NSS Member · College Events · AI/ML & Renewable Energy Electives",
     highlights: [
       "Bachelor of Engineering in Electronics Engineering from MIT Academy of Engineering (Alandi), Savitribai Phule Pune University.",
       "Completed final-year engineering project alongside electives in AI & Machine Learning and Renewable Energy Systems.",
@@ -60,6 +63,8 @@ const MILESTONES: TimelineMilestone[] = [
     logoRoundedFull: true,
     accent: "blue",
     badge: "Big Data Analytics Specialization",
+    cardSummary:
+      "Python & Advanced Analytics · SQL & DBMS · Big Data Technologies · Linux & Cloud Computing · Practical ML",
     highlights: [
       "Post Graduate Diploma in Big Data Analytics (Feb 2020 – Jan 2021) — transitioned from Electronics into Data Engineering.",
       "Core specialization in Data Collection & DBMS, Practical Machine Learning, Linux & Cloud Computing, and Python & Advanced Analytics.",
@@ -77,68 +82,64 @@ const MILESTONES: TimelineMilestone[] = [
     accent: "violet",
     featured: true,
     eraLabel: "CAREER START · 5 YEARS",
-    cardSummary: "Data Analyst → Data Analyst I → Data Analyst II → Senior Data Analyst → Senior Data Analyst & Engineer",
+    cardSummary: "Data Analyst Intern → Data Analyst → Data Analyst II → Senior Data Analyst → Senior Data Analyst & Engineer",
     badge: "5 Years · Production Scale Across 3 Domains",
     highlights: [
-      "Grew across 5 roles over 5 years in Nagpur — from foundational Selenium scraping and SQL automation to owning multi-client production data platforms across Solar EMS (245 plants), E-Commerce (131 DAGs, $1.05M recovered), and EdTech.",
+      "Progressed across 5 roles over 5 years in Nagpur — starting with 3 years scaling reusable E-Commerce data platforms across 3 brands (including PostgreSQL → ClickHouse database migration), followed by EdTech academic analytics & an AI-built student app (3,000+ students/yr across 2 clients), and Solar Data Engineering (50+ plants, ~250 inverters via SFTP, AWS Lambda & Redshift Auto-Copy).",
     ],
     roles: [
       {
         title: "Senior Data Analyst & Engineer",
-        period: "Oct 2024 – Jul 2026",
-        focus: "Solar EMS & Multi-Client Data Platforms",
+        period: "Jan 2026 – Jul 2026",
+        focus: "Renewable Energy Data Engineering (SFTP, AWS Lambda & Redshift Auto-Copy)",
         points: [
-          "Owned the cloud Energy Management System end-to-end for a utility-scale solar producer — 245 plants monitored in real time to the IEC 61724 standard.",
-          "Re-architected serverless IoT ingestion (SFTP → S3 → Lambda → Redshift): cut Lambda invocations 864k → 8.6k/month (−99%) and eliminated Redshift connection-limit failures.",
-          "Rebuilt the KPI engine — Performance Ratio was silently 6–17× wrong across 13 dashboards — to within ±2% of IEC 61724, and added a real-time alarm engine cutting fault detection from T+1 day to ≤10 minutes.",
-          "Automated Daily Generation Reports and tariff-based invoicing (95+ hrs/month saved); optimised databases and Airflow DAGs to cut infrastructure cost 20–30%.",
-          "Owned client requirements and delivery end-to-end across solar, e-commerce and edtech (Jira / Bitrix24).",
+          "Owned the Solar Data Engineering pipeline syncing 5-minute datalogger telemetry across 50+ solar plants (~250 inverters) in India via SFTP into AWS S3 and Amazon Redshift.",
+          "Wrote AWS Lambda parsing and normalization functions paired with Redshift Auto-Copy jobs to standardize multi-format inverter data reliably.",
+          "Designed and maintained Amazon Redshift database schemas, normalized plant/device definition tables, and incremental telemetry storage structures.",
+          "Created SQL-driven generation aggregation and billing schemas in Redshift so finance teams had accurate, auditable billing datasets.",
         ],
       },
       {
         title: "Senior Data Analyst",
-        period: "Mid 2024 – Late 2024",
-        focus: "Leadership & Cost Optimization",
+        period: "Jul 2024 – Dec 2025",
+        focus: "EdTech Warehousing, Automated OMR/PDFs & AI-Vibe-Coded Student Portal (2 Clients)",
         points: [
-          "Led multi-client analytics delivery across Ecommerce (D2C Apparel Brand, Korean Beauty Brand, FMCG Wholesale Distributor), EdTech, and Renewable Energy.",
-          "Engineered ASIN revenue reconciliation ($1.05M recovered) and ClickHouse DWH design (30+ tables).",
-          "Accelerated project timelines by 30% using Jira and Bitrix24 Agile project tracking.",
-          "Optimised databases and Airflow DAGs, reducing cloud costs by 20–30%.",
-          "Owned client relationships and technical discovery visits, ensuring clear communication and project alignment.",
+          "Unified 7 disconnected institute sources (ERP/CRM, Drive OMR dumps, Google Sheets, LMS APIs, RFID/IoT) and 15-year Excel archives across 2 EdTech clients (3,000+ students/year) into 70+ PostgreSQL tables & 15+ Views/MVs — saving 30–40 hrs/week and lifting accuracy from ~80% to 99%+.",
+          "Engineered 15-min automated OMR scoring (1–2 days → ~30 min), 3-source biometric/faculty/mentor attendance reconciliation (≤1-hr alerts), pre-report DQ Green Signal gates, and printable TBR/TPR/MSR PDFs (2–3 days → ~30 min).",
+          "Built the Student & Parent Analytics Portal web/mobile app using AI-assisted vibe coding (per-student login, 500-pt habit meter, homework/SWOT views, 1-click diagnostic PDFs), alongside 6 Grafana decision suites (95+ KPIs), a 3,000+ Q-Bank + EOD SWOT PDF generator, and Dual-Control Admissions CRM + 9 AM / 2 PM MIS.",
+          "Executed 2 AI R&D feasibility POCs: privacy-first Edge Vision-AI classroom comprehension (zero video saved) and Mistral OCR + Pixtral-12B handwritten grading.",
         ],
       },
       {
         title: "Data Analyst II",
-        period: "Jun 2023 – Sep 2024",
-        focus: "EdTech & Student Analytics",
+        period: "Jun 2023 – Jun 2024",
+        focus: "PostgreSQL → ClickHouse Migration, 3-Brand C-Suite SSOT & BI",
         points: [
-          "Built 70+ Python ETL pipelines across 7 EdTech source systems into PostgreSQL (47 views) and ClickHouse (16 tables).",
-          "Automated SQL OMR scoring engine for 5,000+ students, ReportLab SWOT PDF generator, and 3-source IoT attendance reconciliation.",
-          "Implemented alerting systems and customised PDF reports, cutting operational time by 80%.",
-          "Developed a question bank that streamlined question creation, Bloom's taxonomy, and topic tagging.",
-          "Optimised marketing dashboards, saving 20% of budget through real-time reporting and alerts.",
-        ],
-      },
-      {
-        title: "Data Analyst I",
-        period: "Jun 2022 – May 2023",
-        focus: "BI & Cloud Data Integration",
-        points: [
-          "Automated GA4 clickstream from BigQuery into PostgreSQL cloud data integration pipelines, cutting costs by 50%.",
-          "Built SQL ETL for sales, marketing and inventory reports — delivering 11 packaged daily MIS reports to executive teams.",
-          "Developed real-time dashboards in Apache Superset, reducing team dependency and supporting business growth.",
-          "Contributed to front-end development and webhook integration for seamless analytics access.",
+          "Led the full production database migration from PostgreSQL to ClickHouse OLAP across high-volume omnichannel sales, inventory, and ad workloads — designing MergeTree/ReplacingMergeTree partitioning, translating SQL views, validating parity, and completing cutover with zero reporting downtime.",
+          "Engineered 30 role-based Power BI & Apache Superset dashboards on a single governed semantic layer with chart-level insights and 1-click .XLSX/.CSV raw data exports, cutting ad-hoc analyst requests by 70%.",
+          "Built an automated Data Observability & Monitoring framework governing 300+ tables — enforcing freshness SLAs, <0.15% duplicacy gates, 3σ anomaly checks, and 2-track alerting (Account Managers vs. Data Engineers) to prevent silent discrepancies.",
+          "Templatized the entire ingestion, catalog-mapping, MIS, and BI stack as a reusable C-Suite Single Source of Truth (SSOT) deployed across 3 E-Commerce brands to align daily operations and executive decisions.",
         ],
       },
       {
         title: "Data Analyst",
-        period: "Jun 2021 – May 2022",
-        focus: "Foundational Automation & Scraping",
+        period: "Dec 2021 – May 2023",
+        focus: "Omnichannel ETL, Internal Catalog Mapping & Migration Prep",
         points: [
-          "Engineered headless Selenium web scraping routines for 20+ non-API seller portals (Amazon, Flipkart, Myntra), reducing manual effort by 90%.",
-          "Automated report generation with cron and Apache Airflow, ensuring real-time data sync at 100% accuracy.",
-          "Hosted and monitored databases on Docker containerised cloud hosting, cutting deployment time to ~10 minutes.",
-          "Maintained relational database schemas and automated Python data validation scripts.",
+          "Scaled automated report collection across 31+ e-commerce sources (marketplaces, quick-commerce, own D2C websites via API/SFTP/webhooks, WMS/OMS, 3PL couriers, POS) with immutable AWS S3 Parquet backups — eliminating daily Account Manager chasing (saving 3–4 people × ~3 hrs/day).",
+          "Built combined Sales & Inventory warehouse models mapping heterogeneous marketplace IDs (ASIN, FSN, Style ID) and Parent–Child / combo SKUs onto internal master catalogs so revenue, Cancel/RTO/DTO returns, and profit calculate accurately on internal business truth.",
+          "Executed Phase-1 PostgreSQL → ClickHouse database migration prep — profiling analytical query bottlenecks, designing columnar schemas/partition keys, and piloting dual-write Parquet pipelines ahead of full cutover.",
+          "Integrated own-website GA4 BigQuery clickstream with retail media ads (ROAS, TACoS, MER) and automated 16-channel Daily/Weekly/Monthly Email MIS digests (saving 80+ analyst hrs/month).",
+        ],
+      },
+      {
+        title: "Data Analyst Intern",
+        period: "Jun 2021 – Nov 2021",
+        focus: "E-Commerce Portal Automation & Foundational Warehousing",
+        points: [
+          "Engineered headless Selenium & Playwright web automation paired with Gmail IMAP 2FA OTP handlers across 20+ non-API seller portals, replacing repetitive manual report downloads.",
+          "Standardized inconsistent multi-portal CSV/Excel exports into clean tabular schemas using automated Python transformation and data validation scripts.",
+          "Archived raw portal files in AWS S3 and ingested cleaned operational datasets into PostgreSQL via cron & Docker-hosted pipelines.",
         ],
       },
     ],
@@ -146,8 +147,8 @@ const MILESTONES: TimelineMilestone[] = [
   {
     id: "freelance",
     year: "Aug 2026 – Present",
-    title: "Data & Analytics Consultant (Freelance)",
-    organization: "Patil's Classes & Group of Classes",
+    title: "Data & Analytics Consultant · Web Delivery (Freelance)",
+    organization: "Patil's Classes & Group + Law Firm Web",
     location: "Nagpur, India",
     logo: `${BASE}/patilclasseslogo.jpg`,
     logoBg: "#ffffff",
@@ -155,14 +156,14 @@ const MILESTONES: TimelineMilestone[] = [
     featured: true,
     eraLabel: "CURRENT · FREELANCE CONSULTING",
     cardSummary:
-      "In-house Admissions CRM (telecalling, acquisition & marketing tracking), multi-branch central data flow, process automation, team building & AI workflows",
-    badge: "In-House CRM · Multi-Branch Automation & AI",
+      "Patil's Classes In-House Admissions CRM, Multi-Branch Data Flow & AI + Law Firm Website Delivery (bkgaikwadlegal.in)",
+    badge: "In-House CRM · Automation & Web Delivery (bkgaikwadlegal.in)",
+    externalLink: { label: "Visit bkgaikwadlegal.in", href: "https://bkgaikwadlegal.in/" },
     highlights: [
       "Working independently as a Data & Analytics Consultant for Patil's Classes and their group of classes & branches across Nagpur.",
       "Designed and built an in-house Admissions CRM system for the marketing team — tracking admission enquiries end-to-end, supporting in-house and out-house targeting, live monitoring, and individual targeting for telecalling and student acquisition.",
-      "Unified multi-location class branches into one centralized data flow and coordination system across the entire organization.",
-      "Solved internal process automation bottlenecks by setting up their in-house analytics stack, automated reporting creation, and executive dashboards.",
-      "Built and guided the in-house data & analytics team while integrating modern AI workflows to accelerate operations and reporting.",
+      "Unified multi-location class branches into one centralized data flow and coordination system while building their in-house analytics stack, automated reporting, and AI workflows.",
+      "Designed, built, hosted, and maintain the live website for a legal practice (B.K. Gaikwad Legal — bkgaikwadlegal.in), handling client information gathering, UI/UX layout design, site creation, domain/hosting setup, and ongoing updates.",
     ],
   },
 ];
@@ -698,10 +699,22 @@ export default function FolioJourney() {
                   </div>
                 )}
 
-                <div className="pt-3 flex items-center justify-between gap-3" style={{ borderTop: "1px solid var(--fo-border)" }}>
-                  <a href="#contact" onClick={() => setSelected(null)} className="fo-btn !py-2 !px-4 !text-[13px] !rounded-full">
-                    Let&apos;s Connect <ArrowRight size={14} />
-                  </a>
+                <div className="pt-3 flex flex-wrap items-center justify-between gap-3" style={{ borderTop: "1px solid var(--fo-border)" }}>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a href="#contact" onClick={() => setSelected(null)} className="fo-btn !py-2 !px-4 !text-[13px] !rounded-full">
+                      Let&apos;s Connect <ArrowRight size={14} />
+                    </a>
+                    {selected.externalLink && (
+                      <a
+                        href={selected.externalLink.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="fo-btn-light !py-2 !px-4 !text-[13px] !rounded-full inline-flex items-center gap-1.5"
+                      >
+                        {selected.externalLink.label} <ExternalLink size={13} />
+                      </a>
+                    )}
+                  </div>
                   <button
                     type="button"
                     onClick={() => setSelected(null)}
