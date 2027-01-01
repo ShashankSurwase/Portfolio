@@ -154,24 +154,25 @@ const MILESTONES: TimelineMilestone[] = [
     accent: "emerald",
     featured: true,
     eraLabel: "CURRENT · FREELANCE CONSULTING",
-    cardSummary: "Process automation, in-house analytics setup, team building, automated reporting & AI workflows",
-    badge: "EdTech Consulting · In-House Setup & AI Workflows",
+    cardSummary:
+      "In-house Admissions CRM (telecalling, acquisition & marketing tracking), multi-branch central data flow, process automation, team building & AI workflows",
+    badge: "In-House CRM · Multi-Branch Automation & AI",
     highlights: [
-      "Working independently as a Data & Analytics Consultant for Patil's Classes and their group of classes in Nagpur.",
-      "Designing and implementing end-to-end process automation across academic, operational, and administrative workflows.",
-      "Setting up their complete in-house analytics infrastructure from scratch — replacing manual spreadsheet processes with structured, reliable data pipelines.",
-      "Building and mentoring their in-house data & analytics team — guiding workflows, standardizing practices, and enabling independent execution.",
-      "Automating reporting creation, management MIS, and interactive dashboards, while integrating modern AI tools and workflows to accelerate daily operations.",
+      "Working independently as a Data & Analytics Consultant for Patil's Classes and their group of classes & branches across Nagpur.",
+      "Designed and built an in-house Admissions CRM system for the marketing team — tracking admission enquiries end-to-end, supporting in-house and out-house targeting, live monitoring, and individual targeting for telecalling and student acquisition.",
+      "Unified multi-location class branches into one centralized data flow and coordination system across the entire organization.",
+      "Solved internal process automation bottlenecks by setting up their in-house analytics stack, automated reporting creation, and executive dashboards.",
+      "Built and guided the in-house data & analytics team while integrating modern AI workflows to accelerate operations and reporting.",
     ],
   },
 ];
 
-// Full-width layout positions on a 1400x410 SVG canvas (4 cards starting from B.E. Engineering)
-const DESKTOP_POSITIONS = [
-  { cardX: "1%", cardY: "6%", width: "20%", nodeX: 154, nodeY: 205, stemH: 40, dir: "up" as const },
-  { cardX: "22.5%", cardY: "58%", width: "20%", nodeX: 455, nodeY: 222, stemH: 32, dir: "down" as const },
-  { cardX: "44.5%", cardY: "4%", width: "27%", nodeX: 812, nodeY: 202, stemH: 22, dir: "up" as const },
-  { cardX: "73%", cardY: "52%", width: "26%", nodeX: 1204, nodeY: 216, stemH: 20, dir: "down" as const },
+// Column center X positions for a 4-column grid on a 1200-unit wide SVG band (centers at 12.5%, 37.5%, 62.5%, 87.5%)
+const NODE_ANCHORS = [
+  { id: "be", x: 150, y: 42, dir: "up" as const },
+  { id: "pgdbda", x: 450, y: 58, dir: "down" as const },
+  { id: "delphi", x: 750, y: 40, dir: "up" as const },
+  { id: "freelance", x: 1050, y: 54, dir: "down" as const },
 ];
 
 const ACCENT_STYLES: Record<
@@ -238,7 +239,7 @@ function MilestoneCard({
       onMouseLeave={() => onHover(null)}
       className={`w-full text-left fo-card rounded-2xl cursor-pointer group transition-all duration-300 ${
         m.featured ? "p-4 sm:p-5" : "p-4"
-      } ${isHovered ? "-translate-y-1.5" : ""}`}
+      } ${isHovered ? "-translate-y-1" : ""}`}
       style={{
         borderWidth: m.featured ? "1.5px" : "1px",
         borderColor: isHovered ? st.hoverBorder : st.border,
@@ -265,12 +266,12 @@ function MilestoneCard({
         <img
           src={m.logo}
           alt={m.organization}
-          width={m.featured ? 48 : 44}
-          height={m.featured ? 48 : 44}
+          width={m.featured ? 48 : 42}
+          height={m.featured ? 48 : 42}
           className={`${m.logoRoundedFull ? "rounded-full" : "rounded-xl"} flex-shrink-0`}
           style={{
-            width: m.featured ? 48 : 44,
-            height: m.featured ? 48 : 44,
+            width: m.featured ? 48 : 42,
+            height: m.featured ? 48 : 42,
             objectFit: "contain",
             background: m.logoBg || "transparent",
             padding: m.logoBg === "#ffffff" ? 4 : 0,
@@ -283,7 +284,7 @@ function MilestoneCard({
           </div>
           <h3
             className={`font-bold fo-ink leading-snug mt-0.5 transition-colors ${
-              m.featured ? "text-[15.5px] sm:text-[16px]" : "text-[14.5px]"
+              m.featured ? "text-[15px] sm:text-[16px]" : "text-[14px]"
             }`}
           >
             {m.title}
@@ -351,9 +352,9 @@ export default function FolioJourney() {
           </p>
         </div>
 
-        {/* DESKTOP (lg+): Full-Width Stretched Curved Pipeline */}
-        <div className="hidden lg:block mt-10 fo-card p-5 xl:p-6 rounded-2xl relative overflow-hidden">
-          <div className="flex items-center justify-end mb-1">
+        {/* DESKTOP (lg+): Self-Fitting 4-Column Pipeline (zero clipping or overflow) */}
+        <div className="hidden lg:block mt-10 fo-card p-6 xl:p-7 rounded-2xl">
+          <div className="flex items-center justify-end mb-4">
             <a
               href="#contact"
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[12px] font-bold text-white transition-all hover:scale-[1.03]"
@@ -367,12 +368,34 @@ export default function FolioJourney() {
             </a>
           </div>
 
-          <div className="relative w-full" style={{ height: 420 }}>
-            {/* Animated Curved SVG Track + Traveling Glowing Data Packets */}
+          {/* Row 1: Top Milestone Cards (Col 1: B.E. Electronics, Col 3: Delphi Analytics) */}
+          <div className="grid grid-cols-4 gap-5 items-end">
+            <div>
+              <MilestoneCard
+                m={MILESTONES[0]}
+                isHovered={hoveredId === MILESTONES[0].id}
+                onHover={setHoveredId}
+                onSelect={handleOpen}
+              />
+            </div>
+            <div aria-hidden="true" />
+            <div>
+              <MilestoneCard
+                m={MILESTONES[2]}
+                isHovered={hoveredId === MILESTONES[2].id}
+                onHover={setHoveredId}
+                onSelect={handleOpen}
+              />
+            </div>
+            <div aria-hidden="true" />
+          </div>
+
+          {/* Row 2: Centered Animated Curved SVG Pipeline Band */}
+          <div className="relative w-full h-24 my-1">
             <svg
-              viewBox="0 0 1400 410"
+              viewBox="0 0 1200 96"
               preserveAspectRatio="none"
-              className="absolute inset-0 w-full h-full pointer-events-none"
+              className="w-full h-full pointer-events-none block"
               aria-hidden="true"
             >
               <defs>
@@ -393,21 +416,21 @@ export default function FolioJourney() {
 
               <path
                 id="careerTrack"
-                d="M 16 208 C 90 200, 110 205, 154 205 C 260 205, 340 228, 455 222 C 580 216, 680 198, 812 202 C 960 206, 1080 220, 1204 216 L 1384 210"
+                d="M 12 44 C 70 40, 105 42, 150 42 C 260 42, 340 62, 450 58 C 560 54, 640 36, 750 40 C 860 44, 940 58, 1050 54 L 1184 48"
                 fill="none"
                 stroke="rgba(56, 189, 248, 0.14)"
                 strokeWidth="10"
                 strokeLinecap="round"
               />
               <path
-                d="M 16 208 C 90 200, 110 205, 154 205 C 260 205, 340 228, 455 222 C 580 216, 680 198, 812 202 C 960 206, 1080 220, 1204 216 L 1384 210"
+                d="M 12 44 C 70 40, 105 42, 150 42 C 260 42, 340 62, 450 58 C 560 54, 640 36, 750 40 C 860 44, 940 58, 1050 54 L 1184 48"
                 fill="none"
                 stroke="url(#pipeGrad)"
                 strokeWidth="2.6"
                 strokeLinecap="round"
               />
               <path
-                d="M 16 208 C 90 200, 110 205, 154 205 C 260 205, 340 228, 455 222 C 580 216, 680 198, 812 202 C 960 206, 1080 220, 1204 216 L 1384 210"
+                d="M 12 44 C 70 40, 105 42, 150 42 C 260 42, 340 62, 450 58 C 560 54, 640 36, 750 40 C 860 44, 940 58, 1050 54 L 1184 48"
                 fill="none"
                 stroke="#7dd3fc"
                 strokeWidth="2.6"
@@ -419,12 +442,12 @@ export default function FolioJourney() {
 
               {[0, 1.5, 3.0].map((delay, pIdx) => (
                 <g key={pIdx} filter="url(#glowPacket)">
-                  <circle r={pIdx === 0 ? "6.5" : "4.5"} fill={pIdx === 2 ? "#34d399" : "#38bdf8"} opacity="0.9">
+                  <circle r={pIdx === 0 ? "6" : "4.5"} fill={pIdx === 2 ? "#34d399" : "#38bdf8"} opacity="0.9">
                     <animateMotion dur="4.5s" begin={`${delay}s`} repeatCount="indefinite">
                       <mpath href="#careerTrack" />
                     </animateMotion>
                   </circle>
-                  <circle r="2.3" fill="#ffffff">
+                  <circle r="2.2" fill="#ffffff">
                     <animateMotion dur="4.5s" begin={`${delay}s`} repeatCount="indefinite">
                       <mpath href="#careerTrack" />
                     </animateMotion>
@@ -433,35 +456,35 @@ export default function FolioJourney() {
               ))}
 
               {MILESTONES.map((m, idx) => {
-                const pos = DESKTOP_POSITIONS[idx];
+                const anchor = NODE_ANCHORS[idx];
                 const st = ACCENT_STYLES[m.accent];
-                const y2 = pos.dir === "up" ? pos.nodeY - pos.stemH : pos.nodeY + pos.stemH;
                 const isActive = hoveredId === m.id;
+                const y2 = anchor.dir === "up" ? 0 : 96;
                 return (
                   <g key={m.id}>
                     <line
-                      x1={pos.nodeX}
-                      y1={pos.nodeY}
-                      x2={pos.nodeX}
+                      x1={anchor.x}
+                      y1={anchor.y}
+                      x2={anchor.x}
                       y2={y2}
                       stroke={st.dot}
-                      strokeOpacity={isActive ? "1" : "0.6"}
-                      strokeWidth={isActive ? "2.6" : "1.8"}
+                      strokeOpacity={isActive ? "1" : "0.65"}
+                      strokeWidth={isActive ? "2.8" : "2"}
                     />
                     <circle
-                      cx={pos.nodeX}
-                      cy={pos.nodeY}
-                      r={isActive ? "18" : "13"}
+                      cx={anchor.x}
+                      cy={anchor.y}
+                      r={isActive ? "18" : "12"}
                       fill="none"
                       stroke={st.dot}
-                      strokeOpacity={isActive ? "0.85" : "0.35"}
+                      strokeOpacity={isActive ? "0.9" : "0.35"}
                     >
                       <animate attributeName="r" values="8;18;8" dur={`${2.2 + idx * 0.2}s`} repeatCount="indefinite" />
                       <animate attributeName="opacity" values="0.75;0.12;0.75" dur={`${2.2 + idx * 0.2}s`} repeatCount="indefinite" />
                     </circle>
                     <circle
-                      cx={pos.nodeX}
-                      cy={pos.nodeY}
+                      cx={anchor.x}
+                      cy={anchor.y}
                       r={isActive ? "8.5" : m.featured ? "7.5" : "6.5"}
                       fill={isActive ? st.dot : "#020617"}
                       stroke={st.dot}
@@ -471,36 +494,34 @@ export default function FolioJourney() {
                 );
               })}
 
-              <circle cx="1384" cy="210" r="10" fill="none" stroke="#34d399" strokeWidth="2">
-                <animate attributeName="r" values="6;22" dur="2s" repeatCount="indefinite" />
+              <circle cx="1184" cy="48" r="10" fill="none" stroke="#34d399" strokeWidth="2">
+                <animate attributeName="r" values="6;20" dur="2s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0.9;0" dur="2s" repeatCount="indefinite" />
               </circle>
-              <circle cx="1384" cy="210" r="4.5" fill="#34d399" />
+              <circle cx="1184" cy="48" r="4.5" fill="#34d399" />
             </svg>
+          </div>
 
-            {/* Positioned Milestone Cards */}
-            {MILESTONES.map((m, idx) => {
-              const pos = DESKTOP_POSITIONS[idx];
-              return (
-                <div
-                  key={m.id}
-                  className="absolute"
-                  style={{
-                    left: pos.cardX,
-                    top: pos.cardY,
-                    width: pos.width,
-                    zIndex: hoveredId === m.id ? 20 : m.featured ? 14 : 10,
-                  }}
-                >
-                  <MilestoneCard
-                    m={m}
-                    isHovered={hoveredId === m.id}
-                    onHover={setHoveredId}
-                    onSelect={handleOpen}
-                  />
-                </div>
-              );
-            })}
+          {/* Row 3: Bottom Milestone Cards (Col 2: PG-DBDA, Col 4: Patil's Classes & Group) */}
+          <div className="grid grid-cols-4 gap-5 items-start">
+            <div aria-hidden="true" />
+            <div>
+              <MilestoneCard
+                m={MILESTONES[1]}
+                isHovered={hoveredId === MILESTONES[1].id}
+                onHover={setHoveredId}
+                onSelect={handleOpen}
+              />
+            </div>
+            <div aria-hidden="true" />
+            <div>
+              <MilestoneCard
+                m={MILESTONES[3]}
+                isHovered={hoveredId === MILESTONES[3].id}
+                onHover={setHoveredId}
+                onSelect={handleOpen}
+              />
+            </div>
           </div>
         </div>
 
