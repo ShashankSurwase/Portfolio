@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Award, CheckCircle2, ExternalLink, GraduationCap } from "lucide-react";
+import { Award, CheckCircle2, ExternalLink } from "lucide-react";
 
 const BASE = "/Portfolio";
 
@@ -23,25 +23,24 @@ const EARNED_CERTS: EarnedCert[] = [
     name: "PG Diploma in Big Data Analytics (PG-DBDA)",
     issuer: "C-DAC ACTS / KNOW-IT · Pune",
     category: "Post Graduate Big Data Program",
-    completedDate: "Feb 2020 – Jan 2021 · Grade A",
+    completedDate: "Issued Jan 30, 2021 · Grade A",
     statusLabel: "Completed",
     logoSrc: `${BASE}/cdaclogo.jpeg`,
     logoBg: "#000000",
     logoRoundedFull: true,
+    certificateHref: `${BASE}/certificate3.pdf`,
     summary:
-      "Intensive 24-week postgraduate big data engineering diploma covering distributed storage & processing, relational/NoSQL databases, Linux & cloud computing, statistical analytics, BI, and practical machine learning.",
+      "24-week full-time Post Graduate Diploma at KNOW-IT / C-DAC ACTS, Pune — covering big data frameworks, DBMS, Linux & cloud computing, Python/R/Java, practical ML, and visual analytics.",
     skills: [
-      "Python & R",
-      "Java (OOP)",
-      "Linux & Shell",
-      "AWS & Cloud",
-      "SQL / PostgreSQL",
-      "MongoDB (NoSQL)",
-      "Apache Hadoop (HDFS)",
-      "Apache Spark & PySpark",
-      "Apache Kafka",
-      "Scikit-Learn (ML)",
-      "Tableau & Power BI",
+      "Python Programming",
+      "Statistical Analysis with R",
+      "OOP with Java",
+      "Data Collection & DBMS",
+      "Linux & Cloud Computing",
+      "Big Data Technologies",
+      "Advanced Analytics",
+      "Practical Machine Learning",
+      "Data Visualization & Reporting",
       "Capstone Project",
     ],
   },
@@ -185,7 +184,7 @@ export default function FolioCertifications() {
 
               <div className="pt-3.5 flex items-center justify-between gap-3" style={{ borderTop: "1px solid var(--fo-border)" }}>
                 <span className="mono text-[11px] fo-muted">{cert.category}</span>
-                {cert.certificateHref ? (
+                {cert.certificateHref && (
                   <a
                     href={cert.certificateHref}
                     target="_blank"
@@ -193,13 +192,6 @@ export default function FolioCertifications() {
                     className="fo-btn !py-2 !px-3.5 !text-[12px] flex-shrink-0 !rounded-full"
                   >
                     View Certificate <ExternalLink size={13} />
-                  </a>
-                ) : (
-                  <a
-                    href="#experience"
-                    className="fo-btn-light !py-2 !px-3.5 !text-[12px] flex-shrink-0 !rounded-full"
-                  >
-                    <GraduationCap size={13} /> Academic Record
                   </a>
                 )}
               </div>
