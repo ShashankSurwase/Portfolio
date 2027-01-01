@@ -4,28 +4,49 @@ import { motion } from "framer-motion";
 import {
   Sparkles,
   Briefcase,
-  Layers,
-  ShieldCheck,
-  Cpu,
+  Database,
   BarChart3,
-  CheckCircle2,
+  Workflow,
+  ArrowRight,
 } from "lucide-react";
 import HeroDataCoreVisual from "@/components/folio/HeroDataCoreVisual";
 
-const HERO_PILLARS = [
-  { icon: Briefcase, label: "5+ Years Experience", accent: "#38bdf8" },
-  { icon: Layers, label: "3 Industry Domains", accent: "#a78bfa" },
-  { icon: ShieldCheck, label: "End-to-End Ownership", accent: "#34d399" },
-];
-
-const QUICK_HIGHLIGHTS = [
+const WHAT_I_DO = [
   {
-    icon: Cpu,
-    text: "Turning disconnected portals, spreadsheets & cloud streams into one reliable source of truth.",
+    icon: Database,
+    title: "Data Engineering",
+    text: "I connect your portals, spreadsheets and cloud tools into one reliable source of truth.",
+    accent: "#38bdf8",
   },
   {
     icon: BarChart3,
-    text: "Replacing hours of manual reporting with automated pipelines, clear dashboards & smart AI workflows.",
+    title: "Data Analytics",
+    text: "I turn that data into clear dashboards, so you can see what\u2019s working and decide what to do next.",
+    accent: "#a78bfa",
+  },
+  {
+    icon: Workflow,
+    title: "Automation & AI",
+    text: "I replace manual reports with automated pipelines and smart AI workflows that save hours.",
+    accent: "#34d399",
+  },
+];
+
+const WHY_IT_MATTERS = [
+  {
+    label: "Today",
+    text: "less manual work and fewer errors.",
+    accent: "#38bdf8",
+  },
+  {
+    label: "Tomorrow",
+    text: "data you can reuse for new ideas, products and decisions.",
+    accent: "#60a5fa",
+  },
+  {
+    label: "Always",
+    text: "a connected business that\u2019s ready to grow.",
+    accent: "#34d399",
   },
 ];
 
@@ -54,9 +75,9 @@ export default function FolioHero() {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setCursor((c) => ({ ...c, active: false }))}
-      className="relative overflow-hidden pt-20 pb-2 sm:pt-[76px] lg:pt-[84px] lg:flex-1 lg:flex lg:items-center"
+      className="relative overflow-hidden pt-20 pb-2 sm:pt-[76px] lg:pt-[80px] lg:flex-1 lg:flex lg:items-center"
     >
-      {/* Subtle Cursor Glow Spotlight across Hero (blends cleanly over .folio + DataPlatformCanvas) */}
+      {/* Subtle Cursor Glow Spotlight across Hero */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
@@ -66,78 +87,105 @@ export default function FolioHero() {
         }}
       />
 
-      {/* Seamless 2-Column Hero Grid: Zero Opaque Box Overlays */}
-      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-4 lg:gap-6 items-center">
-        {/* Left Column: Crisp First-Impression Hook */}
+      {/* Seamless 2-Column Hero Grid */}
+      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-4 lg:gap-6 items-center">
+        {/* Left Column: Clear, Human-Friendly Value Proposition */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="min-w-0 py-2 sm:py-4"
+          className="min-w-0 py-1 sm:py-2"
         >
-          {/* Role Pill Badge */}
+          {/* Experience Badge */}
           <div
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase mb-3.5"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase mb-2.5"
             style={{
               background: "var(--fo-accent-soft)",
               border: "1px solid var(--fo-border-strong)",
               color: "var(--fo-accent)",
-              boxShadow: "0 0 22px rgba(56, 189, 248, 0.24)",
+              boxShadow: "0 0 20px rgba(56, 189, 248, 0.22)",
             }}
           >
-            <Sparkles size={12} />
-            <span className="mono">Data Engineer &middot; Analytics Engineer &middot; Automation</span>
+            <Briefcase size={12} />
+            <span className="mono">5+ Years Experience</span>
           </div>
 
-          <h1 className="text-[34px] sm:text-[46px] xl:text-[52px] leading-[1.07] font-bold tracking-tight">
-            <span className="fo-ink block">Engineering Data Into</span>
-            <span className="fo-gradient-text block mt-0.5">Business Intelligence.</span>
+          <h1 className="text-[30px] sm:text-[38px] xl:text-[44px] leading-[1.08] font-bold tracking-tight">
+            <span className="fo-ink">Engineering Data Into </span>
+            <span className="fo-gradient-text">Business Intelligence.</span>
           </h1>
 
-          <p className="mt-3.5 text-[15px] sm:text-[16px] leading-[1.6] max-w-xl fo-body">
-            I design the behind-the-scenes data engines and decision-ready analytics that modern businesses run on
-            across <strong className="fo-ink font-semibold">E-Commerce, Education, and Renewable Energy</strong>.
+          <p className="mt-1.5 text-[15px] sm:text-[17px] font-semibold text-sky-300 leading-snug">
+            Connected data. Easier work. Future-ready growth.
           </p>
 
-          {/* 2 Concise One-Line Showcase Highlights */}
-          <div className="mt-3.5 space-y-2 max-w-xl">
-            {QUICK_HIGHLIGHTS.map((item) => (
-              <div
-                key={item.text}
-                className="flex items-start gap-2.5 text-[13.5px] sm:text-[14px] fo-muted leading-snug"
-              >
-                <CheckCircle2
-                  size={15}
-                  className="flex-shrink-0 mt-0.5"
-                  style={{ color: "var(--fo-accent)" }}
-                />
-                <span>{item.text}</span>
-              </div>
-            ))}
+          <p className="mt-2 text-[13.5px] sm:text-[14.5px] leading-[1.55] max-w-xl fo-body">
+            I help businesses bring their data together, automate repeat work and make better decisions, so daily work
+            gets simpler and growth gets easier.
+          </p>
+
+          {/* What I Do */}
+          <div className="mt-3.5">
+            <div className="text-[11px] font-bold uppercase tracking-widest mono fo-accent mb-2">
+              What I do
+            </div>
+            <div className="space-y-1.5">
+              {WHAT_I_DO.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="px-3 py-2 rounded-xl flex items-start gap-2.5 backdrop-blur-md transition-colors hover:border-sky-400/50"
+                    style={{
+                      background: "rgba(8, 19, 44, 0.62)",
+                      border: "1px solid rgba(56, 189, 248, 0.20)",
+                    }}
+                  >
+                    <span
+                      className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"
+                      style={{ background: `${item.accent}20`, color: item.accent }}
+                    >
+                      <Icon size={13} />
+                    </span>
+                    <div className="text-[12.5px] sm:text-[13px] leading-snug">
+                      <strong className="fo-ink font-semibold">{item.title}: </strong>
+                      <span className="fo-muted">{item.text}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Redesigned 3 Showcase Pillar Chips */}
-          <div className="mt-5 flex flex-wrap items-center gap-2.5">
-            {HERO_PILLARS.map((item) => (
-              <div
-                key={item.label}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-[12.5px] font-semibold backdrop-blur-md transition-all hover:-translate-y-0.5"
-                style={{
-                  background: "linear-gradient(135deg, rgba(12, 27, 60, 0.85), rgba(7, 17, 42, 0.78))",
-                  border: `1px solid ${item.accent}44`,
-                  color: "var(--fo-ink)",
-                  boxShadow: "0 4px 16px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255,255,255,0.06)",
-                }}
-              >
-                <span
-                  className="w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0"
-                  style={{ background: `${item.accent}22`, color: item.accent }}
+          {/* Why It Matters */}
+          <div className="mt-3.5">
+            <div className="text-[11px] font-bold uppercase tracking-widest mono fo-accent mb-2">
+              Why it matters
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {WHY_IT_MATTERS.map((m) => (
+                <div
+                  key={m.label}
+                  className="px-3 py-2 rounded-xl backdrop-blur-md"
+                  style={{
+                    background: "rgba(8, 19, 44, 0.55)",
+                    border: `1px solid ${m.accent}35`,
+                  }}
                 >
-                  <item.icon size={12} />
-                </span>
-                <span>{item.label}</span>
-              </div>
-            ))}
+                  <div className="text-[11px] font-bold uppercase tracking-wider mono" style={{ color: m.accent }}>
+                    {m.label}
+                  </div>
+                  <div className="mt-0.5 text-[11.5px] fo-body leading-snug">{m.text}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Closing Line */}
+          <div className="mt-3.5 inline-flex items-center gap-2 text-[13.5px] sm:text-[14.5px] font-bold">
+            <Sparkles size={14} style={{ color: "var(--fo-accent)" }} />
+            <span className="fo-gradient-text">Connect once. Automate more. Grow further.</span>
+            <ArrowRight size={14} style={{ color: "var(--fo-accent)" }} />
           </div>
         </motion.div>
 
@@ -146,7 +194,7 @@ export default function FolioHero() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.55, delay: 0.08 }}
-          className="relative w-full lg:scale-[1.04] lg:origin-right"
+          className="relative w-full lg:scale-[1.03] lg:origin-right"
         >
           <HeroDataCoreVisual />
         </motion.div>
