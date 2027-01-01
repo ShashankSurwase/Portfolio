@@ -8,7 +8,7 @@ import {
   Send,
   CheckCircle2,
   Mail,
-  MessageCircle,
+  Phone,
   AlertCircle,
 } from "lucide-react";
 import { PROFILE } from "@/lib/profile";
@@ -110,7 +110,7 @@ export default function FolioContact() {
       });
     } catch {
       setSubmitError(
-        `Could not reach the mail relay right now. Please email directly at ${PROFILE.email} or use WhatsApp.`
+        `Could not reach the mail relay right now. Please email directly at ${PROFILE.email}.`
       );
     } finally {
       setIsSubmitting(false);
@@ -124,10 +124,6 @@ export default function FolioContact() {
     setSubmittedData(null);
   };
 
-  const whatsappHref = `https://wa.me/${PROFILE.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-    "Hello Shashank, I saw your portfolio and would like to connect."
-  )}`;
-
   const mailtoFallbackHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
     `Portfolio Connect: ${formData.fullName || "Inquiry"}`
   )}&body=${encodeURIComponent(
@@ -137,7 +133,7 @@ export default function FolioContact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden py-16 sm:py-20 lg:min-h-[680px] flex items-center"
+      className="relative overflow-hidden py-16 sm:py-20 lg:min-h-[760px]"
       style={{
         background: "#020617",
         borderTop: "1px solid var(--fo-border)",
@@ -151,337 +147,360 @@ export default function FolioContact() {
           alt=""
           className="w-full h-full object-cover object-right-bottom opacity-95"
         />
-        {/* Seamless dark left-side & top/bottom vignettes blending into #020617 */}
+        {/* Smooth dark left/top/bottom fades blending seamlessly into #020617 */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(2, 6, 23, 0.94) 0%, rgba(2, 6, 23, 0.78) 34%, rgba(2, 6, 23, 0.18) 62%, rgba(2, 6, 23, 0.04) 100%)",
+              "linear-gradient(90deg, rgba(2, 6, 23, 0.92) 0%, rgba(2, 6, 23, 0.72) 38%, rgba(2, 6, 23, 0.16) 66%, rgba(2, 6, 23, 0.04) 100%)",
           }}
         />
         <div
-          className="absolute inset-x-0 top-0 h-28"
-          style={{ background: "linear-gradient(to bottom, #020617 0%, transparent 100%)" }}
+          className="absolute inset-x-0 top-0 h-32"
+          style={{ background: "linear-gradient(to bottom, #020617 0%, rgba(2, 6, 23, 0.55) 55%, transparent 100%)" }}
         />
         <div
           className="absolute inset-x-0 bottom-0 h-24"
           style={{ background: "linear-gradient(to top, #020617 0%, rgba(2, 6, 23, 0.55) 45%, transparent 100%)" }}
         />
-        {/* Soft corner blend over bottom-right */}
         <div
           className="absolute bottom-0 right-0 w-36 h-24"
           style={{ background: "radial-gradient(circle at 100% 100%, #020617 15%, transparent 72%)" }}
         />
       </div>
 
-      {/* Main Content Container: Sleek Left Card (~40% width) + Completely Open Right Earth Showcase */}
+      {/* Main Content Container aligned to same max-w-[1600px] grid as other sections */}
       <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="w-full lg:w-[42%] lg:max-w-[560px]">
-          <div
-            className="rounded-3xl p-5 sm:p-7"
-            style={{
-              background: "rgba(5, 13, 34, 0.74)",
-              border: "1px solid rgba(56, 189, 248, 0.36)",
-              backdropFilter: "blur(18px)",
-              WebkitBackdropFilter: "blur(18px)",
-              boxShadow:
-                "0 0 36px rgba(14, 165, 233, 0.16), 0 20px 48px rgba(2, 6, 23, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
-            }}
-          >
-            {/* Status Pill Badge */}
-            <div
-              className="inline-flex items-center gap-2 mono text-[10.5px] font-bold tracking-[0.14em] uppercase px-3 py-1 rounded-full"
-              style={{
-                background: "rgba(6, 182, 212, 0.12)",
-                border: "1px solid rgba(56, 189, 248, 0.35)",
-                color: "#38bdf8",
-              }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              CONTACT &amp; COLLABORATION
-            </div>
+        {/* Centered Section Heading matching all other sections */}
+        <div className="text-center mb-10 sm:mb-12">
+          <div className="fo-kicker mb-2">Connect With Me</div>
+          <h2 className="text-[32px] sm:text-[40px] font-bold">Get in Touch</h2>
+          <div className="fo-underline fo-underline-center" />
+        </div>
 
-            {/* Big Highlighted Main Headline */}
-            <h2 className="mt-3.5 text-[28px] sm:text-[34px] xl:text-[38px] font-extrabold leading-[1.12] tracking-tight fo-ink">
-              Let&apos;s Build Something{" "}
-              <span className="fo-gradient-text block sm:inline">Amazing Together.</span>
-            </h2>
-
-            <p className="mt-2.5 text-[14px] sm:text-[14.5px] leading-relaxed fo-body">
-              Open to Data Engineering, Analytics Engineering, and challenging technology opportunities. Reach out for projects, partnerships, or team roles.
-            </p>
-
-            {/* Compact Contact Detail Pill Badges */}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => handleCopy(PROFILE.email, "email")}
-                title="Copy email address"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[12px] font-medium transition-all cursor-pointer hover:border-sky-400"
-                style={{
-                  background: "rgba(8, 19, 44, 0.88)",
-                  border: "1px solid rgba(56, 189, 248, 0.28)",
-                  color: "#f8fafc",
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${LOGO}/gmail.svg`} alt="" width={14} height={14} style={{ width: 14, height: 14, objectFit: "contain" }} />
-                <span className="mono text-[11.5px]">{PROFILE.email}</span>
-                {copiedField === "email" ? (
-                  <Check size={12} className="text-emerald-400" />
-                ) : (
-                  <Copy size={11} className="text-slate-400" />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleCopy(PROFILE.phone, "phone")}
-                title="Copy phone number"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[12px] font-medium transition-all cursor-pointer hover:border-emerald-400"
-                style={{
-                  background: "rgba(8, 19, 44, 0.88)",
-                  border: "1px solid rgba(56, 189, 248, 0.28)",
-                  color: "#f8fafc",
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${LOGO}/whatsapp.svg`} alt="" width={14} height={14} style={{ width: 14, height: 14, objectFit: "contain" }} />
-                <span className="mono text-[11.5px]">{PROFILE.phone}</span>
-                {copiedField === "phone" ? (
-                  <Check size={12} className="text-emerald-400" />
-                ) : (
-                  <Copy size={11} className="text-slate-400" />
-                )}
-              </button>
-
-              <a
-                href={PROFILE.linkedinHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[12px] font-medium transition-all hover:border-sky-400"
-                style={{
-                  background: "rgba(8, 19, 44, 0.88)",
-                  border: "1px solid rgba(56, 189, 248, 0.28)",
-                  color: "#e2e8f0",
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${LOGO}/linkedin.svg`} alt="" width={13} height={13} style={{ width: 13, height: 13, objectFit: "contain" }} />
-                <span>LinkedIn</span>
-                <ExternalLink size={10} className="text-sky-400" />
-              </a>
-
-              <a
-                href={PROFILE.githubHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[12px] font-medium transition-all hover:border-sky-400"
-                style={{
-                  background: "rgba(8, 19, 44, 0.88)",
-                  border: "1px solid rgba(56, 189, 248, 0.28)",
-                  color: "#e2e8f0",
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${LOGO}/github.svg`} alt="" width={13} height={13} style={{ width: 13, height: 13, objectFit: "contain" }} />
-                <span>GitHub</span>
-                <ExternalLink size={10} className="text-sky-400" />
-              </a>
-
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[12px] font-semibold text-emerald-300 transition-all hover:bg-emerald-500/20"
-                style={{
-                  background: "rgba(16, 185, 129, 0.12)",
-                  border: "1px solid rgba(16, 185, 129, 0.36)",
-                }}
-              >
-                <MessageCircle size={12} />
-                <span>WhatsApp</span>
-              </a>
-
-              <span
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium text-slate-300"
-                style={{
-                  background: "rgba(8, 19, 44, 0.65)",
-                  border: "1px solid rgba(148, 163, 184, 0.22)",
-                }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <MapPin size={11} className="text-sky-400" />
-                <span>Pune / Nagpur · Remote</span>
-              </span>
-            </div>
-
-            <div className="my-4" style={{ borderTop: "1px solid rgba(56, 189, 248, 0.18)" }} />
-
-            {/* Clean Direct Message Form */}
-            {submittedData ? (
-              <div className="py-3 text-center space-y-3.5">
+        {/* Two-Column Split: Left Contact Form & Details Card + Right Top CTA Above Earth */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* LEFT COLUMN (5 cols): Direct Info Pills + Message Box */}
+          <div className="lg:col-span-5">
+            <div className="fo-card p-5 sm:p-6 rounded-2xl space-y-5">
+              {/* Compact Contact Details List inside Card */}
+              <div className="space-y-2.5">
+                {/* 1. Email */}
                 <div
-                  className="w-11 h-11 rounded-full mx-auto flex items-center justify-center"
+                  className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2.5"
                   style={{
-                    background: "rgba(16, 185, 129, 0.14)",
-                    border: "1px solid rgba(16, 185, 129, 0.38)",
-                    color: "#10b981",
+                    background: "rgba(2, 6, 23, 0.55)",
+                    border: "1px solid var(--fo-border)",
                   }}
                 >
-                  <CheckCircle2 size={22} />
-                </div>
-
-                <div>
-                  <h3 className="text-[19px] font-bold fo-ink">Message Sent Successfully</h3>
-                  <p className="text-[13px] fo-muted mt-1">
-                    Thank you, <strong className="fo-ink">{submittedData.fullName}</strong>. Forwarded directly to my inbox.
-                  </p>
-                </div>
-
-                <div
-                  className="p-3 rounded-xl text-left space-y-1.5"
-                  style={{ background: "rgba(2, 6, 23, 0.55)", border: "1px solid var(--fo-border)" }}
-                >
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider" style={{ color: "var(--fo-accent)" }}>
-                      Direct Inbox Delivery
-                    </span>
+                  <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className="mono text-[10.5px] font-semibold px-2 py-0.5 rounded fo-muted"
-                      style={{ background: "var(--fo-card)", border: "1px solid var(--fo-border)" }}
+                      className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{ background: "rgba(8, 19, 44, 0.85)", border: "1px solid var(--fo-border)" }}
                     >
-                      Ref: {submittedData.refId}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`${LOGO}/gmail.svg`} alt="Email" width={17} height={17} style={{ width: 17, height: 17, objectFit: "contain" }} />
                     </span>
+                    <div className="min-w-0">
+                      <span className="block text-[10px] font-bold tracking-wider uppercase fo-muted">Email</span>
+                      <span className="block mono text-[12.5px] sm:text-[13px] font-semibold fo-ink truncate select-all">
+                        {PROFILE.email}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2 text-[12px] mono font-semibold fo-ink">
-                    <Mail size={13} style={{ color: "var(--fo-accent)" }} className="flex-shrink-0" />
-                    <span>{PROFILE.email}</span>
-                  </div>
-                  <div className="text-[11.5px] fo-muted">
-                    <strong className="fo-ink">From:</strong> {submittedData.email}
-                    {submittedData.phone ? ` · ${submittedData.phone}` : ""}
-                  </div>
-                </div>
-
-                <button type="button" onClick={handleReset} className="fo-btn w-full justify-center">
-                  ← Send Another Message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div>
-                    <label htmlFor="contact-name" className="block text-[11.5px] font-semibold fo-ink mb-1">
-                      Full Name *
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      value={formData.fullName}
-                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      placeholder="Your Name"
-                      className="w-full px-3 py-2 rounded-xl text-[13px] fo-ink focus:outline-none focus:ring-2 focus:ring-[var(--fo-accent)] transition-all"
-                      style={{
-                        background: "rgba(2, 6, 23, 0.58)",
-                        border: `1px solid ${errors.fullName ? "#ef4444" : "rgba(56, 189, 248, 0.25)"}`,
-                      }}
-                    />
-                    {errors.fullName && <p className="text-[11px] text-red-400 mt-0.5">{errors.fullName}</p>}
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-email" className="block text-[11.5px] font-semibold fo-ink mb-1">
-                      Email *
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="you@company.com"
-                      className="w-full px-3 py-2 rounded-xl text-[13px] fo-ink focus:outline-none focus:ring-2 focus:ring-[var(--fo-accent)] transition-all"
-                      style={{
-                        background: "rgba(2, 6, 23, 0.58)",
-                        border: `1px solid ${errors.email ? "#ef4444" : "rgba(56, 189, 248, 0.25)"}`,
-                      }}
-                    />
-                    {errors.email && <p className="text-[11px] text-red-400 mt-0.5">{errors.email}</p>}
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="contact-phone" className="block text-[11.5px] font-semibold fo-ink mb-1">
-                    Phone <span className="fo-muted font-normal">(optional)</span>
-                  </label>
-                  <input
-                    id="contact-phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+91 98765 43210"
-                    className="w-full px-3 py-2 rounded-xl text-[13px] fo-ink focus:outline-none focus:ring-2 focus:ring-[var(--fo-accent)] transition-all"
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(PROFILE.email, "email")}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-medium flex-shrink-0 cursor-pointer transition-colors hover:border-sky-400"
                     style={{
-                      background: "rgba(2, 6, 23, 0.58)",
-                      border: `1px solid ${errors.phone ? "#ef4444" : "rgba(56, 189, 248, 0.25)"}`,
-                    }}
-                  />
-                  {errors.phone && <p className="text-[11px] text-red-400 mt-0.5">{errors.phone}</p>}
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" className="block text-[11.5px] font-semibold fo-ink mb-1">
-                    Message *
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={3}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Share details about a role, data engineering project, or question..."
-                    className="w-full px-3 py-2 rounded-xl text-[13px] fo-ink focus:outline-none focus:ring-2 focus:ring-[var(--fo-accent)] transition-all resize-none"
-                    style={{
-                      background: "rgba(2, 6, 23, 0.58)",
-                      border: `1px solid ${errors.message ? "#ef4444" : "rgba(56, 189, 248, 0.25)"}`,
-                    }}
-                  />
-                  {errors.message && <p className="text-[11px] text-red-400 mt-0.5">{errors.message}</p>}
-                </div>
-
-                {submitError && (
-                  <div
-                    className="p-2.5 rounded-xl flex items-start justify-between gap-2 text-[11.5px]"
-                    style={{
-                      background: "rgba(239, 68, 68, 0.1)",
-                      border: "1px solid rgba(239, 68, 68, 0.35)",
-                      color: "#fca5a5",
+                      background: "rgba(8, 19, 44, 0.85)",
+                      border: "1px solid var(--fo-border)",
+                      color: copiedField === "email" ? "#34d399" : "var(--fo-ink)",
                     }}
                   >
-                    <div className="flex items-start gap-2">
-                      <AlertCircle size={14} className="flex-shrink-0 mt-0.5" />
-                      <span>{submitError}</span>
-                    </div>
-                    <a href={mailtoFallbackHref} className="underline font-semibold flex-shrink-0">
-                      Open Email App
-                    </a>
-                  </div>
-                )}
+                    {copiedField === "email" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} className="fo-muted" />}
+                    <span>{copiedField === "email" ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="fo-btn w-full justify-center !py-2.5 !text-[13.5px] disabled:opacity-65 cursor-pointer !rounded-xl"
+                {/* 2. Single Combined Call & WhatsApp Number */}
+                <div
+                  className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2.5"
+                  style={{
+                    background: "rgba(2, 6, 23, 0.55)",
+                    border: "1px solid var(--fo-border)",
+                  }}
                 >
-                  {isSubmitting ? (
-                    "Sending Message..."
-                  ) : (
-                    <>
-                      Send Message <Send size={14} />
-                    </>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{ background: "rgba(8, 19, 44, 0.85)", border: "1px solid var(--fo-border)" }}
+                    >
+                      <Phone size={15} className="text-emerald-400" />
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block text-[10px] font-bold tracking-wider uppercase fo-muted">
+                        Call / WhatsApp
+                      </span>
+                      <span className="block mono text-[12.5px] sm:text-[13px] font-semibold fo-ink truncate select-all">
+                        {PROFILE.phone}
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(PROFILE.phone, "phone")}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-medium flex-shrink-0 cursor-pointer transition-colors hover:border-emerald-400"
+                    style={{
+                      background: "rgba(8, 19, 44, 0.85)",
+                      border: "1px solid var(--fo-border)",
+                      color: copiedField === "phone" ? "#34d399" : "var(--fo-ink)",
+                    }}
+                  >
+                    {copiedField === "phone" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} className="fo-muted" />}
+                    <span>{copiedField === "phone" ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
+
+                {/* 3. LinkedIn + Location Row (No GitHub here per preference) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <a
+                    href={PROFILE.linkedinHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 transition-colors hover:border-sky-400 group"
+                    style={{
+                      background: "rgba(2, 6, 23, 0.55)",
+                      border: "1px solid var(--fo-border)",
+                    }}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`${LOGO}/linkedin.svg`} alt="LinkedIn" width={16} height={16} style={{ width: 16, height: 16, objectFit: "contain" }} />
+                      <span className="text-[12.5px] font-semibold fo-ink truncate group-hover:text-[var(--fo-accent)]">
+                        LinkedIn
+                      </span>
+                    </div>
+                    <ExternalLink size={13} className="fo-muted group-hover:text-[var(--fo-accent)] flex-shrink-0" />
+                  </a>
+
+                  <div
+                    className="px-3.5 py-2.5 rounded-xl flex items-center gap-2 text-[12px] font-medium fo-body"
+                    style={{
+                      background: "rgba(2, 6, 23, 0.55)",
+                      border: "1px solid var(--fo-border)",
+                    }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
+                    <MapPin size={13} className="text-sky-400 flex-shrink-0" />
+                    <span className="truncate">Pune / Nagpur · Remote</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ borderTop: "1px solid var(--fo-border)" }} />
+
+              {/* Message Form */}
+              {submittedData ? (
+                <div className="py-4 text-center space-y-4">
+                  <div
+                    className="w-12 h-12 rounded-full mx-auto flex items-center justify-center"
+                    style={{
+                      background: "rgba(16, 185, 129, 0.14)",
+                      border: "1px solid rgba(16, 185, 129, 0.38)",
+                      color: "#10b981",
+                    }}
+                  >
+                    <CheckCircle2 size={24} />
+                  </div>
+
+                  <div>
+                    <h3 className="text-[20px] font-bold fo-ink">Message Sent Successfully</h3>
+                    <p className="text-[13.5px] fo-muted mt-1">
+                      Thank you, <strong className="fo-ink">{submittedData.fullName}</strong>. Forwarded directly to my inbox.
+                    </p>
+                  </div>
+
+                  <div
+                    className="p-3.5 rounded-xl text-left space-y-1.5"
+                    style={{ background: "rgba(2, 6, 23, 0.55)", border: "1px solid var(--fo-border)" }}
+                  >
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--fo-accent)" }}>
+                        Direct Inbox Delivery
+                      </span>
+                      <span
+                        className="mono text-[11px] font-semibold px-2 py-0.5 rounded fo-muted"
+                        style={{ background: "var(--fo-card)", border: "1px solid var(--fo-border)" }}
+                      >
+                        Ref: {submittedData.refId}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[12.5px] mono font-semibold fo-ink">
+                      <Mail size={14} style={{ color: "var(--fo-accent)" }} className="flex-shrink-0" />
+                      <span>{PROFILE.email}</span>
+                    </div>
+                    <div className="text-[12px] fo-muted">
+                      <strong className="fo-ink">From:</strong> {submittedData.email}
+                      {submittedData.phone ? ` · ${submittedData.phone}` : ""}
+                    </div>
+                  </div>
+
+                  <button type="button" onClick={handleReset} className="fo-btn w-full justify-center">
+                    ← Send Another Message
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+                  <div>
+                    <h3 className="text-[18px] font-bold fo-ink">Send Me a Message</h3>
+                    <p className="text-[12.5px] fo-muted mt-0.5">
+                      Delivered straight to <span className="mono text-sky-300">{PROFILE.email}</span>
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="contact-name" className="block text-[12px] font-semibold fo-ink mb-1">
+                        Full Name *
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        value={formData.fullName}
+                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                        placeholder="Your Name"
+                        className="w-full px-3.5 py-2 rounded-xl text-[13.5px] fo-ink focus:outline-none focus:ring-2 focus:ring-[var(--fo-accent)] transition-all"
+                        style={{
+                          background: "rgba(2, 6, 23, 0.58)",
+                          border: `1px solid ${errors.fullName ? "#ef4444" : "var(--fo-border)"}`,
+                        }}
+                      />
+                      {errors.fullName && <p className="text-[11px] text-red-400 mt-1">{errors.fullName}</p>}
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-email" className="block text-[12px] font-semibold fo-ink mb-1">
+                        Email *
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="you@company.com"
+                        className="w-full px-3.5 py-2 rounded-xl text-[13.5px] fo-ink focus:outline-none focus:ring-2 focus:ring-[var(--fo-accent)] transition-all"
+                        style={{
+                          background: "rgba(2, 6, 23, 0.58)",
+                          border: `1px solid ${errors.email ? "#ef4444" : "var(--fo-border)"}`,
+                        }}
+                      />
+                      {errors.email && <p className="text-[11px] text-red-400 mt-1">{errors.email}</p>}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-phone" className="block text-[12px] font-semibold fo-ink mb-1">
+                      Phone <span className="fo-muted font-normal">(optional)</span>
+                    </label>
+                    <input
+                      id="contact-phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="+91 98765 43210"
+                      className="w-full px-3.5 py-2 rounded-xl text-[13.5px] fo-ink focus:outline-none focus:ring-2 focus:ring-[var(--fo-accent)] transition-all"
+                      style={{
+                        background: "rgba(2, 6, 23, 0.58)",
+                        border: `1px solid ${errors.phone ? "#ef4444" : "var(--fo-border)"}`,
+                      }}
+                    />
+                    {errors.phone && <p className="text-[11px] text-red-400 mt-1">{errors.phone}</p>}
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-message" className="block text-[12px] font-semibold fo-ink mb-1">
+                      Message *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={3}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Share details about a role, data engineering project, or question..."
+                      className="w-full px-3.5 py-2 rounded-xl text-[13.5px] fo-ink focus:outline-none focus:ring-2 focus:ring-[var(--fo-accent)] transition-all resize-none"
+                      style={{
+                        background: "rgba(2, 6, 23, 0.58)",
+                        border: `1px solid ${errors.message ? "#ef4444" : "var(--fo-border)"}`,
+                      }}
+                    />
+                    {errors.message && <p className="text-[11px] text-red-400 mt-1">{errors.message}</p>}
+                  </div>
+
+                  {submitError && (
+                    <div
+                      className="p-2.5 rounded-xl flex items-start justify-between gap-2 text-[12px]"
+                      style={{
+                        background: "rgba(239, 68, 68, 0.1)",
+                        border: "1px solid rgba(239, 68, 68, 0.35)",
+                        color: "#fca5a5",
+                      }}
+                    >
+                      <div className="flex items-start gap-2">
+                        <AlertCircle size={14} className="flex-shrink-0 mt-0.5" />
+                        <span>{submitError}</span>
+                      </div>
+                      <a href={mailtoFallbackHref} className="underline font-semibold flex-shrink-0">
+                        Open Email App
+                      </a>
+                    </div>
                   )}
-                </button>
-              </form>
-            )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="fo-btn w-full justify-center !py-2.5 !text-[14px] disabled:opacity-65 cursor-pointer !rounded-xl"
+                  >
+                    {isSubmitting ? (
+                      "Sending Message..."
+                    ) : (
+                      <>
+                        Send Message <Send size={15} />
+                      </>
+                    )}
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN (7 cols): Positioned in Top-Right Dark Space ABOVE the Earth Globe */}
+          <div className="lg:col-span-7 flex flex-col justify-between lg:min-h-[540px]">
+            <div className="lg:ml-auto lg:text-right max-w-xl pt-1 lg:pt-2">
+              <div
+                className="inline-flex items-center gap-2 mono text-[11px] font-bold tracking-[0.14em] uppercase px-3.5 py-1.5 rounded-full"
+                style={{
+                  background: "rgba(6, 182, 212, 0.12)",
+                  border: "1px solid rgba(56, 189, 248, 0.35)",
+                  color: "#38bdf8",
+                }}
+              >
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                CONTACT &amp; COLLABORATION
+              </div>
+
+              <h3 className="mt-4 text-[30px] sm:text-[40px] xl:text-[46px] font-extrabold leading-[1.08] tracking-tight fo-ink">
+                Let&apos;s Build Something{" "}
+                <span className="fo-gradient-text block">Amazing Together.</span>
+              </h3>
+
+              <p className="mt-3.5 text-[15px] sm:text-[16px] leading-relaxed fo-body">
+                Open to Data Engineering, Analytics Engineering, and challenging technology opportunities. Reach out for projects, partnerships, or team roles.
+              </p>
+            </div>
+
+            {/* Bottom space stays 100% open over the glowing Earth & HUD telemetry tags */}
+            <div className="hidden lg:block h-64" aria-hidden="true" />
           </div>
         </div>
       </div>
