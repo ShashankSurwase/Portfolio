@@ -2,6 +2,8 @@
 import { ArrowUp } from "lucide-react";
 import { PROFILE } from "@/lib/profile";
 
+const LOGO = "/Portfolio/logos";
+
 export default function FolioFooter() {
   return (
     <footer
@@ -22,27 +24,61 @@ export default function FolioFooter() {
       />
 
       <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="text-center sm:text-left flex flex-wrap items-center justify-center sm:justify-start gap-x-2.5 gap-y-1 text-[12px] text-slate-400">
-          <span className="font-medium text-slate-300">© 2026 {PROFILE.name}</span>
-          <span className="text-slate-600">·</span>
-          <span>Data Engineer &amp; Analytics Engineer</span>
-        </div>
+        <p className="text-center sm:text-left text-[12px] text-slate-400">
+          © 2026 <span className="font-medium text-slate-300">{PROFILE.name}</span>. All rights reserved.
+        </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 text-[12px] mono text-slate-400">
-          <a href={PROFILE.githubHref} target="_blank" rel="noopener noreferrer" className="hover:text-sky-400 transition-colors">
-            GitHub
+        {/* Clean Icon-Only Logo Links + Top Button */}
+        <div className="flex items-center justify-center gap-2.5">
+          <a
+            href={PROFILE.emailHref}
+            aria-label="Email"
+            title={PROFILE.email}
+            className="w-8 h-8 rounded-lg flex items-center justify-center transition-all hover:border-sky-400 hover:bg-sky-950/50"
+            style={{
+              background: "rgba(8, 19, 44, 0.65)",
+              border: "1px solid rgba(56, 189, 248, 0.22)",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${LOGO}/gmail.svg`} alt="Email" width={15} height={15} style={{ width: 15, height: 15, objectFit: "contain" }} />
           </a>
-          <span className="text-slate-700">·</span>
-          <a href={PROFILE.linkedinHref} target="_blank" rel="noopener noreferrer" className="hover:text-sky-400 transition-colors">
-            LinkedIn
+
+          <a
+            href={PROFILE.linkedinHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            className="w-8 h-8 rounded-lg flex items-center justify-center transition-all hover:border-sky-400 hover:bg-sky-950/50"
+            style={{
+              background: "rgba(8, 19, 44, 0.65)",
+              border: "1px solid rgba(56, 189, 248, 0.22)",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${LOGO}/linkedin.svg`} alt="LinkedIn" width={15} height={15} style={{ width: 15, height: 15, objectFit: "contain" }} />
           </a>
-          <span className="text-slate-700">·</span>
-          <a href={PROFILE.emailHref} className="hover:text-sky-400 transition-colors">
-            Email
+
+          <a
+            href={PROFILE.githubHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            className="w-8 h-8 rounded-lg flex items-center justify-center transition-all hover:border-sky-400 hover:bg-sky-950/50"
+            style={{
+              background: "rgba(8, 19, 44, 0.65)",
+              border: "1px solid rgba(56, 189, 248, 0.22)",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${LOGO}/github.svg`} alt="GitHub" width={15} height={15} style={{ width: 15, height: 15, objectFit: "contain" }} />
           </a>
+
           <a
             href="#top"
-            className="ml-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11.5px] text-slate-300 hover:text-sky-300 transition-colors"
+            className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11.5px] mono text-slate-300 hover:text-sky-300 hover:border-sky-400 transition-colors"
             style={{
               background: "rgba(8, 19, 44, 0.65)",
               border: "1px solid rgba(56, 189, 248, 0.22)",
