@@ -5,186 +5,105 @@ import { motion } from "framer-motion";
 const BASE = "/Portfolio";
 
 /**
- * Left Flanking Cluster: Data Sources (spreadsheet, cloud API, databases, chips)
- * streaming into the central glowing database hub on concentric rings.
+ * Ultra-wide transparent RGBA Data Engineering Pipeline Backdrop (`hero-telemetry-banner.webp`, 1344x756):
+ * - Left: Green spreadsheet, cloud node, dual DBs & microchip pads streaming into concentric Cloud-DB hub.
+ * - Center: Open deep dark space above faint horizontal cyan-to-violet conduits along the lower edge.
+ * - Right: Glowing BI line, bar, scatter & donut dashboards + translucent mobile analytics smartphone.
+ * - Layered with precision-locked 1344x756 animated telemetry packets traveling left-to-right.
  */
-export function HeroLeftCluster() {
+export function HeroConnectedBackdrop() {
+  // Exact 1344x756 paths matching hero-telemetry-banner.webp conduits
+  const leftToHub = [
+    { path: "M 284 192 C 330 226, 352 292, 378 360", dur: 2.3, delay: 0.0, color: "#38bdf8" },
+    { path: "M 168 266 C 242 298, 286 358, 354 388", dur: 2.5, delay: 0.5, color: "#34d399" },
+    { path: "M 136 382 C 218 398, 282 402, 346 410", dur: 2.1, delay: 0.9, color: "#38bdf8" },
+    { path: "M 172 512 C 254 486, 294 452, 354 434", dur: 2.6, delay: 0.3, color: "#60a5fa" },
+    { path: "M 248 568 C 294 532, 326 486, 368 448", dur: 2.4, delay: 0.7, color: "#38bdf8" },
+  ];
+
+  const lowerConduits = [
+    {
+      path: "M 384 504 L 384 568 C 384 584, 404 590, 440 590 L 842 590 C 895 590, 916 530, 944 434",
+      dur: 3.4,
+      delay: 0.0,
+      color: "#38bdf8",
+    },
+    {
+      path: "M 398 504 L 398 566 C 398 580, 418 584, 456 584 L 856 584 C 950 584, 1054 510, 1068 378",
+      dur: 3.8,
+      delay: 0.7,
+      color: "#60a5fa",
+    },
+    {
+      path: "M 412 504 L 412 562 C 412 574, 434 578, 472 578 L 872 578 C 972 578, 1046 616, 1154 544",
+      dur: 4.1,
+      delay: 1.4,
+      color: "#8b5cf6",
+    },
+  ];
+
   return (
-    <motion.div
-      animate={{ y: [0, -5, 0] }}
-      transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-      className="relative w-full aspect-[483/544] select-none pointer-events-none"
-    >
+    <div className="relative w-full aspect-[1344/756] select-none pointer-events-none">
+      {/* Seamless Transparent RGBA Telemetry Banner */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`${BASE}/hero-left-cluster.webp`}
-        alt="3D isometric data sources including spreadsheet, cloud, databases, and chips streaming into a central hub"
-        width={483}
-        height={544}
+        src={`${BASE}/hero-telemetry-banner.webp`}
+        alt="3D isometric data pipeline: left data sources into cloud-database hub, lower conduits across dark center, into right BI dashboards and mobile analytics"
+        width={1344}
+        height={756}
         className="w-full h-full object-contain"
       />
 
-      <svg viewBox="0 0 483 544" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
+      {/* Precision-Locked Animated Telemetry Packets (1344 x 756) */}
+      <svg
+        viewBox="0 0 1344 756"
+        className="absolute inset-0 w-full h-full overflow-visible"
+        aria-hidden="true"
+      >
         <defs>
-          <filter id="leftNodeGlow" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <filter id="telemetryGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="3.8" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
         </defs>
+
+        {/* Left Sources -> Cloud-DB Hub Packets */}
+        {leftToHub.map((p, i) => (
+          <circle key={`l-${i}`} r="3.4" fill={p.color} filter="url(#telemetryGlow)">
+            <animateMotion dur={`${p.dur}s`} begin={`${p.delay}s`} repeatCount="indefinite" path={p.path} />
+          </circle>
+        ))}
+
+        {/* Cloud-DB Hub -> Lower Horizontal Conduits -> Right BI & Smartphone Packets */}
+        {lowerConduits.map((p, i) => (
+          <circle key={`b-${i}`} r="4.0" fill={p.color} filter="url(#telemetryGlow)">
+            <animateMotion dur={`${p.dur}s`} begin={`${p.delay}s`} repeatCount="indefinite" path={p.path} />
+          </circle>
+        ))}
+
+        {/* Subtle Breathing Glints on Hub & Output Terminals */}
         {[
-          { cx: 170, cy: 255, color: "#38bdf8", delay: 0.0 },
-          { cx: 112, cy: 332, color: "#22d3ee", delay: 0.6 },
-          { cx: 294, cy: 224, color: "#a78bfa", delay: 1.1 },
-          { cx: 226, cy: 318, color: "#38bdf8", delay: 0.4 },
-        ].map((n, i) => (
+          { cx: 406, cy: 364, color: "#38bdf8", delay: 0.0 },
+          { cx: 944, cy: 434, color: "#a78bfa", delay: 0.6 },
+          { cx: 1068, cy: 378, color: "#38bdf8", delay: 1.1 },
+          { cx: 1154, cy: 544, color: "#a78bfa", delay: 0.3 },
+        ].map((n, idx) => (
           <motion.circle
-            key={i}
+            key={idx}
             cx={n.cx}
             cy={n.cy}
-            r="3.8"
+            r="4.2"
             fill={n.color}
-            filter="url(#leftNodeGlow)"
-            animate={{ opacity: [0.3, 0.95, 0.3], scale: [0.8, 1.35, 0.8] }}
+            filter="url(#telemetryGlow)"
+            animate={{ opacity: [0.35, 1, 0.35], scale: [0.85, 1.35, 0.85] }}
             transition={{ duration: 2.4, repeat: Infinity, delay: n.delay }}
             style={{ transformOrigin: `${n.cx}px ${n.cy}px` }}
           />
         ))}
       </svg>
-    </motion.div>
-  );
-}
-
-/**
- * Right Flanking Cluster: Glowing blue-violet data lines flowing into
- * floating dark-glass BI dashboard charts and a mobile analytics smartphone.
- */
-export function HeroRightCluster() {
-  return (
-    <motion.div
-      animate={{ y: [0, 5, 0] }}
-      transition={{ duration: 7.2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-      className="relative w-full aspect-[484/544] select-none pointer-events-none"
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`${BASE}/hero-right-cluster.webp`}
-        alt="3D isometric BI dashboard charts, donut KPIs, and mobile analytics smartphone"
-        width={484}
-        height={544}
-        className="w-full h-full object-contain"
-      />
-
-      <svg viewBox="0 0 484 544" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
-        <defs>
-          <filter id="rightNodeGlow" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-        {[
-          { cx: 236, cy: 158, color: "#7dd3fc", delay: 0.2 },
-          { cx: 280, cy: 204, color: "#38bdf8", delay: 0.8 },
-          { cx: 364, cy: 248, color: "#a78bfa", delay: 1.3 },
-          { cx: 344, cy: 332, color: "#38bdf8", delay: 0.5 },
-        ].map((n, i) => (
-          <motion.circle
-            key={i}
-            cx={n.cx}
-            cy={n.cy}
-            r="3.8"
-            fill={n.color}
-            filter="url(#rightNodeGlow)"
-            animate={{ opacity: [0.3, 0.95, 0.3], scale: [0.8, 1.35, 0.8] }}
-            transition={{ duration: 2.5, repeat: Infinity, delay: n.delay }}
-            style={{ transformOrigin: `${n.cx}px ${n.cy}px` }}
-          />
-        ))}
-      </svg>
-    </motion.div>
-  );
-}
-
-/**
- * Full-width unified Hero Architectural Backdrop:
- * - Scales Left (Data Extraction Hub) and Right (BI & Mobile Analytics) large on screen flanks.
- * - Bridges both sides with luminous animated bezier data conduits flowing left-to-right
- *   smoothly behind the centered Hero content (with subtle center dimming for crisp text legibility).
- */
-export function HeroConnectedBackdrop() {
-  const bridgePaths = [
-    { d: "M 320 290 C 520 350, 920 350, 1120 280", dur: 3.4, delay: 0.0, color: "#38bdf8" },
-    { d: "M 310 315 C 530 390, 910 390, 1130 310", dur: 3.9, delay: 0.8, color: "#2563eb" },
-    { d: "M 300 340 C 540 430, 900 430, 1140 340", dur: 3.6, delay: 1.6, color: "#8b5cf6" },
-    { d: "M 290 265 C 510 310, 930 310, 1150 250", dur: 4.2, delay: 0.4, color: "#06b6d4" },
-  ];
-
-  return (
-    <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none overflow-hidden">
-      <div className="relative w-full h-full max-w-[1560px] mx-auto">
-        {/* Continuous Left-to-Right Data Stream Bridge SVG Connecting Left Hub -> Right Dashboards */}
-        <svg
-          viewBox="0 0 1440 520"
-          preserveAspectRatio="none"
-          className="absolute inset-0 w-full h-full overflow-visible"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="bridgeLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="18%" stopColor="#38bdf8" stopOpacity="0.65" />
-              <stop offset="36%" stopColor="#0ea5e9" stopOpacity="0.22" />
-              <stop offset="50%" stopColor="#2563eb" stopOpacity="0.14" />
-              <stop offset="64%" stopColor="#6366f1" stopOpacity="0.22" />
-              <stop offset="82%" stopColor="#8b5cf6" stopOpacity="0.65" />
-            </linearGradient>
-            <filter id="bridgePacketGlow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          {bridgePaths.map((p, idx) => (
-            <g key={idx}>
-              <path
-                d={p.d}
-                fill="none"
-                stroke="url(#bridgeLineGrad)"
-                strokeWidth="1.6"
-              />
-              <motion.path
-                d={p.d}
-                fill="none"
-                stroke="url(#bridgeLineGrad)"
-                strokeWidth="2.2"
-                strokeDasharray="12 22"
-                animate={{ strokeDashoffset: [34, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "linear", delay: p.delay * 0.4 }}
-              />
-              <circle r="3.6" fill={p.color} opacity="0.85" filter="url(#bridgePacketGlow)">
-                <animateMotion dur={`${p.dur}s`} begin={`${p.delay}s`} repeatCount="indefinite" path={p.d} />
-              </circle>
-            </g>
-          ))}
-        </svg>
-
-        {/* Left Data Extraction Cluster (Large, Anchored Left) */}
-        <div className="absolute left-0 xl:left-2 top-1/2 -translate-y-1/2 w-[33%] xl:w-[34%] max-w-[490px]">
-          <HeroLeftCluster />
-        </div>
-
-        {/* Right BI & Mobile Output Cluster (Large, Anchored Right) */}
-        <div className="absolute right-0 xl:right-2 top-1/2 -translate-y-1/2 w-[33%] xl:w-[34%] max-w-[490px]">
-          <HeroRightCluster />
-        </div>
-      </div>
     </div>
   );
 }

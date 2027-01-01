@@ -9,11 +9,7 @@ import {
   Workflow,
   ArrowRight,
 } from "lucide-react";
-import {
-  HeroConnectedBackdrop,
-  HeroLeftCluster,
-  HeroRightCluster,
-} from "@/components/folio/HeroDataCoreVisual";
+import { HeroConnectedBackdrop } from "@/components/folio/HeroDataCoreVisual";
 
 const WHAT_I_DO = [
   {
@@ -79,7 +75,7 @@ export default function FolioHero() {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setCursor((c) => ({ ...c, active: false }))}
-      className="relative overflow-hidden pt-20 pb-2 sm:pt-[78px] lg:pt-[82px] lg:flex-1 lg:flex lg:items-center"
+      className="relative overflow-hidden pt-20 pb-2 sm:pt-[76px] lg:pt-[80px] lg:flex-1 lg:flex lg:items-center"
     >
       {/* Subtle Cursor Glow Spotlight across Hero */}
       <div
@@ -91,27 +87,24 @@ export default function FolioHero() {
         }}
       />
 
-      {/* Full-Width Connected Architecture Backdrop (Left Ingestion ━━▶ Right BI & Mobile) */}
-      <HeroConnectedBackdrop />
+      {/* Desktop Full-Width Connected Telemetry Backdrop (Left Sources -> Lower Conduits -> Right BI) */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:flex pointer-events-none absolute inset-0 z-0 items-center justify-center px-3 xl:px-6 pt-10"
+      >
+        <div className="w-full max-w-[1440px] mx-auto">
+          <HeroConnectedBackdrop />
+        </div>
+      </div>
 
-      {/* Centered Foreground Copy */}
+      {/* Centered Foreground Copy (Kept Unchanged, Seated Cleanly in Empty Dark Center Above Lower Conduits) */}
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="relative min-w-0 py-1 sm:py-2 flex flex-col items-center text-center max-w-[580px] xl:max-w-[620px] mx-auto"
+          className="relative min-w-0 py-1 sm:py-2 lg:pb-12 flex flex-col items-center text-center max-w-[540px] xl:max-w-[580px] mx-auto"
         >
-          {/* Soft Radial Readability Halo Behind Center Copy (Keeps Text Crisp Over Connecting Streams) */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute -inset-x-10 -inset-y-6 rounded-full blur-2xl pointer-events-none -z-10"
-            style={{
-              background:
-                "radial-gradient(ellipse at center, rgba(2, 6, 23, 0.84) 0%, rgba(2, 6, 23, 0.56) 62%, transparent 100%)",
-            }}
-          />
-
           {/* Experience Badge */}
           <div
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase mb-2.5"
@@ -205,14 +198,9 @@ export default function FolioHero() {
           </div>
         </motion.div>
 
-        {/* Mobile / Tablet Connected Cluster Preview (<lg) */}
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mt-4 lg:hidden max-w-lg mx-auto w-full">
-          <HeroLeftCluster />
-          <div className="flex flex-col items-center gap-1 px-1">
-            <div className="w-8 h-[2px] rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500" />
-            <ArrowRight size={14} className="text-sky-400" />
-          </div>
-          <HeroRightCluster />
+        {/* Mobile / Tablet Full Pipeline Preview (<lg) */}
+        <div className="mt-3 lg:hidden max-w-2xl mx-auto w-full">
+          <HeroConnectedBackdrop />
         </div>
       </div>
     </section>
