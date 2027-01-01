@@ -11,8 +11,8 @@
 | Order | Component | Purpose | Key Content / State |
 | :--- | :--- | :--- | :--- |
 | 1 | [`FolioNav.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioNav.tsx) | Sticky header navigation | Brand logo, nav links (`#about`, `#experience`, `#projects`, `#skills`, `#certifications`, `#contact`) |
-| 2 | [`FolioHero.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioHero.tsx) | Hero introduction | Executive headline, concise summary, CTAs, 3 highlight chips, 3D isometric `hero-datacore.webp` + floating E-Commerce / EdTech / Solar panels |
-| 3 | [`FolioStats.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioStats.tsx) | Top-line impact numbers | 300+ tables, 131 pipelines, 50+ solar plants, 120+ hours saved |
+| 2 | [`FolioHero.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioHero.tsx) | Hero introduction | Headline (`Engineering Data Into Business Intelligence.`), inviting overview, CTAs (`Explore Projects`, `Let's Connect`), 3 highlight chips, large `mix-blend-screen` 3D `hero-datacore.webp` + floating E-Commerce / EdTech / Solar cards |
+| 3 | [`FolioStats.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioStats.tsx) | Top-line impact telemetry cards | 4 separate animated glass KPI cards (300+ tables, 131 pipelines, 50+ solar plants, 120+ hours saved) with progress bars & live status tags |
 | 4 | [`FolioAbout.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioAbout.tsx) | About Me & philosophy | Circular glowing portrait frame (`profile.png`) + motto, Engineering Data into Intelligence bio, 3 capability pillar cards, Engineering Philosophy + goal |
 | 5 | [`FolioJourney.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioJourney.tsx) | Career progression accordion | Delphi Analytics (5 roles, 2021–Present). *Note: Unstaged edits exist—preserve them.* |
 | 6 | [`FolioProjects.tsx`](file:///home/shashank/Career/portfolio-site/components/folio/FolioProjects.tsx) | Deep-dive case studies | Multi-Client Ecommerce Platform, EdTech Analytics Suite, Solar EMS Platform |
