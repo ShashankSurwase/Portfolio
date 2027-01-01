@@ -135,7 +135,7 @@ export default function FolioStats() {
 
   return (
     <section className="pt-2 pb-8 sm:pt-3 sm:pb-10 relative z-10">
-      <div ref={ref} className="max-w-6xl mx-auto px-5 sm:px-8">
+      <div ref={ref} className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {STATS.map((s, idx) => {
             const Icon = s.icon;
