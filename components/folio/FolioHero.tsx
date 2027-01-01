@@ -31,7 +31,7 @@ const QUICK_HIGHLIGHTS = [
 export default function FolioHero() {
   return (
     <section id="top" className="pt-20 pb-2 sm:pt-24 sm:pb-3 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-6 lg:gap-8 items-center">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-6 lg:gap-6 items-center">
         {/* Left Column: Crisp First-Impression Hook Fitted for One Laptop Screen */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
