@@ -1,162 +1,125 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 
 const BASE = "/Portfolio";
 
 /**
- * Transparent RGBA 3D Data Engineering Architecture Hero Visual:
- * - Uses `hero-architecture.webp` with a true RGBA alpha channel calibrated to #020617 + Sky Cyan (#38bdf8),
- *   so .folio radial gradients and DataPlatformCanvas grid lines shine seamlessly behind it with zero box/seams.
- * - Precision-locked 1548x860 animated neon telemetry packets, rotating ETL orb ring,
- *   rising warehouse cylinder particles, and subtle interactive 3D hover tilt.
+ * Seamless Transparent RGBA 3D Holographic Earth Globe Hero Backdrop:
+ * - Left 40% is 100% alpha=0 transparent so Hero copy sits cleanly with full contrast.
+ * - Right side features the glowing 3D holographic Earth globe with electric-blue, cyan,
+ *   and subtle violet telemetry networks + gently animated orbital rings & data packets.
  */
 export default function HeroDataCoreVisual() {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setTilt({
-      x: ((e.clientX - rect.left) / rect.width - 0.5) * 5,
-      y: ((e.clientY - rect.top) / rect.height - 0.5) * 5,
-    });
-  };
-
-  const inputStreams = [
-    { path: "M 212 244 C 335 244, 340 420, 442 436", dur: 2.3, delay: 0.0 },
-    { path: "M 214 380 C 318 380, 355 426, 442 440", dur: 2.5, delay: 0.5 },
-    { path: "M 214 478 C 318 478, 360 448, 442 444", dur: 2.1, delay: 0.9 },
-    { path: "M 214 576 C 325 576, 355 466, 442 448", dur: 2.6, delay: 0.3 },
-    { path: "M 214 684 C 338 684, 348 474, 442 452", dur: 2.4, delay: 0.7 },
-  ];
-
-  const outputStreams = [
-    { path: "M 538 444 L 664 444", dur: 1.3, delay: 0.0, color: "#38bdf8" },
-    { path: "M 1004 434 C 1105 422, 1085 262, 1222 256", dur: 2.2, delay: 0.2, color: "#38bdf8" },
-    { path: "M 1004 442 L 1226 442", dur: 1.9, delay: 0.6, color: "#60a5fa" },
-    { path: "M 1004 452 C 1105 464, 1085 620, 1222 624", dur: 2.4, delay: 0.4, color: "#a78bfa" },
-    { path: "M 910 554 C 958 584, 1030 606, 1008 648 C 986 688, 920 710, 996 742", dur: 2.7, delay: 0.8, color: "#38bdf8" },
-  ];
-
-  const risingParticles = [
-    { cx: 804, cy: 382, delay: 0.0, dur: 2.6 },
-    { cx: 822, cy: 374, delay: 0.7, dur: 2.9 },
-    { cx: 838, cy: 380, delay: 1.3, dur: 2.5 },
-    { cx: 814, cy: 390, delay: 1.8, dur: 3.1 },
-    { cx: 830, cy: 386, delay: 0.4, dur: 2.8 },
-  ];
+  const globeCx = 994;
+  const globeCy = 378;
 
   return (
-    <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      className="relative w-full aspect-[1548/860] select-none"
-    >
-      {/* Subtle 3D Tilt Wrapper */}
-      <div
-        className="relative w-full h-full transition-transform duration-300 ease-out"
-        style={{
-          transform: `perspective(1200px) rotateY(${tilt.x * 0.45}deg) rotateX(${-tilt.y * 0.45}deg)`,
-        }}
+    <div className="relative w-full aspect-[1344/756] select-none pointer-events-none">
+      <motion.div
+        animate={{ y: [0, -5, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        className="relative w-full h-full"
       >
-        {/* True Transparent RGBA 3D Architecture Image */}
+        {/* True Transparent RGBA Holographic Globe */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`${BASE}/hero-architecture.webp`}
-          alt="3D isometric data engineering architecture: 5 data sources streaming through ETL orchestration into a central data warehouse cube powering live analytics dashboards and mobile apps"
-          width={1548}
-          height={860}
-          className="w-full h-full object-contain pointer-events-none"
+          src={`${BASE}/hero-globe.webp`}
+          alt="3D holographic Earth globe with electric blue, cyan, and violet data telemetry networks"
+          width={1344}
+          height={756}
+          className="w-full h-full object-contain"
         />
 
-        {/* Precision-Locked Animated Telemetry Overlay (1548 x 860 coordinates) */}
+        {/* Subtle Animated Orbital Telemetry Rings & City Node Pulses */}
         <svg
-          viewBox="0 0 1548 860"
-          className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+          viewBox="0 0 1344 756"
+          className="absolute inset-0 w-full h-full overflow-visible"
           aria-hidden="true"
         >
           <defs>
-            <filter id="archGlow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
+            <filter id="globeGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
+            <path
+              id="orbitPath1"
+              d={`M ${globeCx - 315} ${globeCy} A 315 108 0 1 0 ${globeCx + 315} ${globeCy} A 315 108 0 1 0 ${globeCx - 315} ${globeCy}`}
+            />
+            <path
+              id="orbitPath2"
+              d={`M ${globeCx - 295} ${globeCy} A 295 98 0 1 0 ${globeCx + 295} ${globeCy} A 295 98 0 1 0 ${globeCx - 295} ${globeCy}`}
+            />
           </defs>
 
-          {/* Animated Input Light Packets (5 Sources -> ETL Orb) */}
-          {inputStreams.map((s, idx) => (
-            <circle key={`in-${idx}`} r="4.5" fill="#bae6fd" filter="url(#archGlow)">
-              <animateMotion dur={`${s.dur}s`} begin={`${s.delay}s`} repeatCount="indefinite" path={s.path} />
-            </circle>
-          ))}
-
-          {/* Rotating Orbital Ring Around ETL Orb (cx=490, cy=444) */}
-          <g transform="translate(490, 444)">
-            <motion.circle
-              cx="0"
-              cy="0"
-              r="60"
+          {/* Tilted Cyan Orbital Ring 1 */}
+          <g transform={`rotate(-16 ${globeCx} ${globeCy})`}>
+            <motion.ellipse
+              cx={globeCx}
+              cy={globeCy}
+              rx="315"
+              ry="108"
               fill="none"
               stroke="#38bdf8"
-              strokeOpacity="0.65"
-              strokeWidth="1.8"
-              strokeDasharray="12 16"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+              strokeOpacity="0.32"
+              strokeWidth="1.2"
+              strokeDasharray="8 14"
+              animate={{ strokeDashoffset: [0, -44] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
             />
-            <motion.circle
-              cx="0"
-              cy="0"
-              r="46"
-              fill="rgba(56, 189, 248, 0.14)"
-              animate={{ scale: [0.94, 1.08, 0.94], opacity: [0.3, 0.7, 0.3] }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-            />
+            <circle r="3.6" fill="#bae6fd" filter="url(#globeGlow)">
+              <animateMotion dur="9s" repeatCount="indefinite">
+                <mpath href="#orbitPath1" />
+              </animateMotion>
+            </circle>
           </g>
 
-          {/* Rising Luminous Particles Inside Central Warehouse Cube */}
-          {risingParticles.map((p, idx) => (
-            <motion.circle
-              key={`rise-${idx}`}
-              cx={p.cx}
-              cy={p.cy}
-              r="3.2"
-              fill="#7dd3fc"
-              filter="url(#archGlow)"
-              animate={{ y: [0, -76], opacity: [0, 0.95, 0] }}
-              transition={{ duration: p.dur, repeat: Infinity, delay: p.delay, ease: "easeOut" }}
+          {/* Counter-Tilted Violet/Blue Orbital Ring 2 */}
+          <g transform={`rotate(19 ${globeCx} ${globeCy})`}>
+            <motion.ellipse
+              cx={globeCx}
+              cy={globeCy}
+              rx="295"
+              ry="98"
+              fill="none"
+              stroke="#8b5cf6"
+              strokeOpacity="0.28"
+              strokeWidth="1.2"
+              strokeDasharray="6 16"
+              animate={{ strokeDashoffset: [0, 44] }}
+              transition={{ duration: 7.5, repeat: Infinity, ease: "linear" }}
             />
-          ))}
-
-          {/* Animated Output Packets (ETL -> Cube -> 3 Dashboards & Mobile User) */}
-          {outputStreams.map((s, idx) => (
-            <circle key={`out-${idx}`} r="4.8" fill={s.color} filter="url(#archGlow)">
-              <animateMotion dur={`${s.dur}s`} begin={`${s.delay}s`} repeatCount="indefinite" path={s.path} />
+            <circle r="3.2" fill="#a78bfa" filter="url(#globeGlow)">
+              <animateMotion dur="11s" begin="2.5s" repeatCount="indefinite">
+                <mpath href="#orbitPath2" />
+              </animateMotion>
             </circle>
-          ))}
+          </g>
 
-          {/* Subtle Breathing Glints on 3 Dashboard Status Nodes */}
+          {/* Softly Pulsing City Network Telemetry Nodes */}
           {[
-            { cx: 1222, cy: 256, color: "#38bdf8", delay: 0 },
-            { cx: 1226, cy: 442, color: "#60a5fa", delay: 0.5 },
-            { cx: 1222, cy: 624, color: "#a78bfa", delay: 1.0 },
+            { cx: 882, cy: 294, color: "#38bdf8", delay: 0.0 },
+            { cx: 1094, cy: 278, color: "#7dd3fc", delay: 0.7 },
+            { cx: 924, cy: 438, color: "#60a5fa", delay: 1.3 },
+            { cx: 1118, cy: 446, color: "#a78bfa", delay: 0.4 },
           ].map((node, i) => (
             <motion.circle
-              key={`node-${i}`}
+              key={i}
               cx={node.cx}
               cy={node.cy}
-              r="6"
+              r="4"
               fill={node.color}
-              filter="url(#archGlow)"
-              animate={{ opacity: [0.35, 1, 0.35], scale: [0.85, 1.35, 0.85] }}
-              transition={{ duration: 2.2, repeat: Infinity, delay: node.delay }}
+              filter="url(#globeGlow)"
+              animate={{ opacity: [0.3, 0.95, 0.3], scale: [0.8, 1.35, 0.8] }}
+              transition={{ duration: 2.6, repeat: Infinity, delay: node.delay }}
               style={{ transformOrigin: `${node.cx}px ${node.cy}px` }}
             />
           ))}
         </svg>
-      </div>
+      </motion.div>
     </div>
   );
 }

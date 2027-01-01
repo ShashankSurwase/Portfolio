@@ -83,120 +83,133 @@ export default function FolioHero() {
         className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
         style={{
           opacity: cursor.active ? 1 : 0,
-          background: `radial-gradient(520px circle at ${cursor.x}px ${cursor.y}px, rgba(56, 189, 248, 0.10), rgba(37, 99, 235, 0.04) 45%, transparent 72%)`,
+          background: `radial-gradient(520px circle at ${cursor.x}px ${cursor.y}px, rgba(56, 189, 248, 0.11), rgba(37, 99, 235, 0.04) 45%, transparent 72%)`,
         }}
       />
 
-      {/* Seamless 2-Column Hero Grid */}
-      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-4 lg:gap-6 items-center">
-        {/* Left Column: Clear, Human-Friendly Value Proposition */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="min-w-0 py-1 sm:py-2"
-        >
-          {/* Experience Badge */}
-          <div
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase mb-2.5"
-            style={{
-              background: "var(--fo-accent-soft)",
-              border: "1px solid var(--fo-border-strong)",
-              color: "var(--fo-accent)",
-              boxShadow: "0 0 20px rgba(56, 189, 248, 0.22)",
-            }}
+      {/* Desktop Full-Width Seamless Holographic Earth Globe (Transparent Left Half -> Glowing Globe on Right) */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:flex pointer-events-none absolute inset-0 z-0 items-center justify-center px-6 xl:px-10 pt-10"
+      >
+        <div className="w-full max-w-[1360px] mx-auto">
+          <HeroDataCoreVisual />
+        </div>
+      </div>
+
+      {/* Foreground Content Container */}
+      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="lg:w-[50%] xl:w-[47%] py-1 sm:py-2">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="min-w-0"
           >
-            <Briefcase size={12} />
-            <span className="mono">5+ Years Experience</span>
-          </div>
-
-          <h1 className="text-[30px] sm:text-[38px] xl:text-[44px] leading-[1.08] font-bold tracking-tight">
-            <span className="fo-ink">Engineering Data Into </span>
-            <span className="fo-gradient-text">Business Intelligence.</span>
-          </h1>
-
-          <p className="mt-1.5 text-[15px] sm:text-[17px] font-semibold text-sky-300 leading-snug">
-            Connected data. Easier work. Future-ready growth.
-          </p>
-
-          <p className="mt-2 text-[13.5px] sm:text-[14.5px] leading-[1.55] max-w-xl fo-body">
-            I help businesses bring their data together, automate repeat work and make better decisions, so daily work
-            gets simpler and growth gets easier.
-          </p>
-
-          {/* What I Do */}
-          <div className="mt-3.5">
-            <div className="text-[11px] font-bold uppercase tracking-widest mono fo-accent mb-2">
-              What I do
+            {/* Experience Badge */}
+            <div
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase mb-2.5"
+              style={{
+                background: "var(--fo-accent-soft)",
+                border: "1px solid var(--fo-border-strong)",
+                color: "var(--fo-accent)",
+                boxShadow: "0 0 20px rgba(56, 189, 248, 0.22)",
+              }}
+            >
+              <Briefcase size={12} />
+              <span className="mono">5+ Years Experience</span>
             </div>
-            <div className="space-y-1.5">
-              {WHAT_I_DO.map((item) => {
-                const Icon = item.icon;
-                return (
+
+            <h1 className="text-[30px] sm:text-[38px] xl:text-[44px] leading-[1.08] font-bold tracking-tight">
+              <span className="fo-ink">Engineering Data Into </span>
+              <span className="fo-gradient-text">Business Intelligence.</span>
+            </h1>
+
+            <p className="mt-1.5 text-[15px] sm:text-[17px] font-semibold text-sky-300 leading-snug">
+              Connected data. Easier work. Future-ready growth.
+            </p>
+
+            <p className="mt-2 text-[13.5px] sm:text-[14.5px] leading-[1.55] max-w-xl fo-body">
+              I help businesses bring their data together, automate repeat work and make better decisions, so daily
+              work gets simpler and growth gets easier.
+            </p>
+
+            {/* What I Do */}
+            <div className="mt-3.5">
+              <div className="text-[11px] font-bold uppercase tracking-widest mono fo-accent mb-2">
+                What I do
+              </div>
+              <div className="space-y-1.5">
+                {WHAT_I_DO.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="px-3 py-2 rounded-xl flex items-start gap-2.5 backdrop-blur-md transition-colors hover:border-sky-400/50"
+                      style={{
+                        background: "rgba(8, 19, 44, 0.66)",
+                        border: "1px solid rgba(56, 189, 248, 0.22)",
+                      }}
+                    >
+                      <span
+                        className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"
+                        style={{ background: `${item.accent}20`, color: item.accent }}
+                      >
+                        <Icon size={13} />
+                      </span>
+                      <div className="text-[12.5px] sm:text-[13px] leading-snug">
+                        <strong className="fo-ink font-semibold">{item.title}: </strong>
+                        <span className="fo-muted">{item.text}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Why It Matters */}
+            <div className="mt-3.5">
+              <div className="text-[11px] font-bold uppercase tracking-widest mono fo-accent mb-2">
+                Why it matters
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {WHY_IT_MATTERS.map((m) => (
                   <div
-                    key={item.title}
-                    className="px-3 py-2 rounded-xl flex items-start gap-2.5 backdrop-blur-md transition-colors hover:border-sky-400/50"
+                    key={m.label}
+                    className="px-3 py-2 rounded-xl backdrop-blur-md"
                     style={{
-                      background: "rgba(8, 19, 44, 0.62)",
-                      border: "1px solid rgba(56, 189, 248, 0.20)",
+                      background: "rgba(8, 19, 44, 0.60)",
+                      border: `1px solid ${m.accent}35`,
                     }}
                   >
-                    <span
-                      className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"
-                      style={{ background: `${item.accent}20`, color: item.accent }}
-                    >
-                      <Icon size={13} />
-                    </span>
-                    <div className="text-[12.5px] sm:text-[13px] leading-snug">
-                      <strong className="fo-ink font-semibold">{item.title}: </strong>
-                      <span className="fo-muted">{item.text}</span>
+                    <div className="text-[11px] font-bold uppercase tracking-wider mono" style={{ color: m.accent }}>
+                      {m.label}
                     </div>
+                    <div className="mt-0.5 text-[11.5px] fo-body leading-snug">{m.text}</div>
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Why It Matters */}
-          <div className="mt-3.5">
-            <div className="text-[11px] font-bold uppercase tracking-widest mono fo-accent mb-2">
-              Why it matters
+            {/* Closing Line */}
+            <div className="mt-3.5 inline-flex items-center gap-2 text-[13.5px] sm:text-[14.5px] font-bold">
+              <Sparkles size={14} style={{ color: "var(--fo-accent)" }} />
+              <span className="fo-gradient-text">Connect once. Automate more. Grow further.</span>
+              <ArrowRight size={14} style={{ color: "var(--fo-accent)" }} />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {WHY_IT_MATTERS.map((m) => (
-                <div
-                  key={m.label}
-                  className="px-3 py-2 rounded-xl backdrop-blur-md"
-                  style={{
-                    background: "rgba(8, 19, 44, 0.55)",
-                    border: `1px solid ${m.accent}35`,
-                  }}
-                >
-                  <div className="text-[11px] font-bold uppercase tracking-wider mono" style={{ color: m.accent }}>
-                    {m.label}
-                  </div>
-                  <div className="mt-0.5 text-[11.5px] fo-body leading-snug">{m.text}</div>
-                </div>
-              ))}
-            </div>
-          </div>
+          </motion.div>
+        </div>
 
-          {/* Closing Line */}
-          <div className="mt-3.5 inline-flex items-center gap-2 text-[13.5px] sm:text-[14.5px] font-bold">
-            <Sparkles size={14} style={{ color: "var(--fo-accent)" }} />
-            <span className="fo-gradient-text">Connect once. Automate more. Grow further.</span>
-            <ArrowRight size={14} style={{ color: "var(--fo-accent)" }} />
-          </div>
-        </motion.div>
-
-        {/* Right Column: Large Transparent RGBA 3D Architecture Floating Directly Over Site Theme */}
+        {/* Mobile / Tablet Globe Preview (<lg) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.55, delay: 0.08 }}
-          className="relative w-full lg:scale-[1.03] lg:origin-right"
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="mt-4 lg:hidden overflow-hidden flex justify-center"
         >
-          <HeroDataCoreVisual />
+          <div className="w-[140%] -ml-[42%]">
+            <HeroDataCoreVisual />
+          </div>
         </motion.div>
       </div>
     </section>
