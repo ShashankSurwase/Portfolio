@@ -9,7 +9,11 @@ import {
   Workflow,
   ArrowRight,
 } from "lucide-react";
-import { HeroLeftCluster, HeroRightCluster } from "@/components/folio/HeroDataCoreVisual";
+import {
+  HeroConnectedBackdrop,
+  HeroLeftCluster,
+  HeroRightCluster,
+} from "@/components/folio/HeroDataCoreVisual";
 
 const WHAT_I_DO = [
   {
@@ -75,7 +79,7 @@ export default function FolioHero() {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setCursor((c) => ({ ...c, active: false }))}
-      className="relative overflow-hidden pt-20 pb-2 sm:pt-[76px] lg:pt-[80px] lg:flex-1 lg:flex lg:items-center"
+      className="relative overflow-hidden pt-20 pb-2 sm:pt-[78px] lg:pt-[82px] lg:flex-1 lg:flex lg:items-center"
     >
       {/* Subtle Cursor Glow Spotlight across Hero */}
       <div
@@ -87,27 +91,27 @@ export default function FolioHero() {
         }}
       />
 
-      {/* Symmetrical 3-Zone Banner Layout: Left Ingestion · Centered Content · Right BI & Mobile */}
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[0.76fr_1.34fr_0.76fr] xl:grid-cols-[0.84fr_1.28fr_0.84fr] gap-4 xl:gap-6 items-center">
-        {/* Left Zone (Desktop): Data Sources & Ingestion Hub */}
-        <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.55 }}
-          className="hidden lg:flex items-center justify-center"
-        >
-          <div className="w-full max-w-[370px]">
-            <HeroLeftCluster />
-          </div>
-        </motion.div>
+      {/* Full-Width Connected Architecture Backdrop (Left Ingestion ━━▶ Right BI & Mobile) */}
+      <HeroConnectedBackdrop />
 
-        {/* Center Zone: Existing Portfolio Copy Perfectly Centered */}
+      {/* Centered Foreground Copy */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="min-w-0 py-1 sm:py-2 flex flex-col items-center text-center max-w-2xl mx-auto"
+          className="relative min-w-0 py-1 sm:py-2 flex flex-col items-center text-center max-w-[580px] xl:max-w-[620px] mx-auto"
         >
+          {/* Soft Radial Readability Halo Behind Center Copy (Keeps Text Crisp Over Connecting Streams) */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute -inset-x-10 -inset-y-6 rounded-full blur-2xl pointer-events-none -z-10"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(2, 6, 23, 0.84) 0%, rgba(2, 6, 23, 0.56) 62%, transparent 100%)",
+            }}
+          />
+
           {/* Experience Badge */}
           <div
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase mb-2.5"
@@ -149,8 +153,8 @@ export default function FolioHero() {
                     key={item.title}
                     className="px-3 py-2 rounded-xl flex items-start gap-2.5 backdrop-blur-md transition-colors hover:border-sky-400/50"
                     style={{
-                      background: "rgba(8, 19, 44, 0.66)",
-                      border: "1px solid rgba(56, 189, 248, 0.22)",
+                      background: "rgba(8, 19, 44, 0.72)",
+                      border: "1px solid rgba(56, 189, 248, 0.24)",
                     }}
                   >
                     <span
@@ -180,8 +184,8 @@ export default function FolioHero() {
                   key={m.label}
                   className="px-3 py-2 rounded-xl backdrop-blur-md"
                   style={{
-                    background: "rgba(8, 19, 44, 0.60)",
-                    border: `1px solid ${m.accent}35`,
+                    background: "rgba(8, 19, 44, 0.68)",
+                    border: `1px solid ${m.accent}38`,
                   }}
                 >
                   <div className="text-[11px] font-bold uppercase tracking-wider mono" style={{ color: m.accent }}>
@@ -201,21 +205,13 @@ export default function FolioHero() {
           </div>
         </motion.div>
 
-        {/* Right Zone (Desktop): BI Dashboards & Mobile Analytics */}
-        <motion.div
-          initial={{ opacity: 0, x: 16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.55 }}
-          className="hidden lg:flex items-center justify-center"
-        >
-          <div className="w-full max-w-[370px]">
-            <HeroRightCluster />
-          </div>
-        </motion.div>
-
-        {/* Mobile / Tablet Paired Cluster Preview (<lg) */}
-        <div className="grid grid-cols-2 gap-3 mt-3 lg:hidden max-w-lg mx-auto w-full">
+        {/* Mobile / Tablet Connected Cluster Preview (<lg) */}
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mt-4 lg:hidden max-w-lg mx-auto w-full">
           <HeroLeftCluster />
+          <div className="flex flex-col items-center gap-1 px-1">
+            <div className="w-8 h-[2px] rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500" />
+            <ArrowRight size={14} className="text-sky-400" />
+          </div>
           <HeroRightCluster />
         </div>
       </div>
