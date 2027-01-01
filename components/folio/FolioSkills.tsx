@@ -1,27 +1,34 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import {
   Activity,
-  ArrowLeft,
   ArrowLeftRight,
   BarChart3,
+  Bot,
   Boxes,
   Code2,
+  CreditCard,
   Database,
   FileSpreadsheet,
+  FileText,
   Fingerprint,
-  LayoutGrid,
   Lock,
-  Pause,
-  Play,
+  MailCheck,
+  MessageSquare,
   Plug,
-  Radio,
+  Server,
   ServerCog,
   ShieldCheck,
   ShoppingBag,
+  Sparkles,
   Star,
+  Store,
+  Sun,
   Table2,
+  Terminal,
+  Truck,
   Warehouse,
+  Webhook,
   Workflow,
   Zap,
 } from "lucide-react";
@@ -58,28 +65,32 @@ const LANES: TelemetryLane[] = [
     glow: "rgba(6, 182, 212, 0.32)",
     softBg: "rgba(6, 182, 212, 0.12)",
     border: "rgba(6, 182, 212, 0.36)",
-    duration: "30s",
+    duration: "32s",
     icon: Code2,
     items: [
       { name: "Python", logo: "python.svg" },
       { name: "SQL", logo: "database.svg" },
       { name: "FastAPI", logo: "fastapi.svg" },
       { name: "REST APIs", icon: Plug, badgeColor: "#22d3ee" },
+      { name: "pandas", logo: "pandas.svg" },
+      { name: "SQLAlchemy", logo: "sqlalchemy.svg" },
       { name: "ETL Pipelines", icon: Workflow, badgeColor: "#06b6d4" },
       { name: "Selenium", logo: "selenium.svg" },
       { name: "Playwright", logo: "playwright.svg" },
+      { name: "Gmail API / IMAP", logo: "gmail.svg" },
       { name: "HTML / Jinja2", logo: "html5.svg" },
+      { name: "ReportLab PDF", icon: FileText, badgeColor: "#22d3ee" },
       { name: "Bash / Shell", logo: "bash.svg" },
     ],
   },
   {
     id: "data-cloud",
-    title: "Data Engineering & Cloud",
+    title: "Data Engineering, Cloud & Hosting",
     accent: "#3b82f6",
     glow: "rgba(59, 130, 246, 0.34)",
     softBg: "rgba(59, 130, 246, 0.12)",
     border: "rgba(59, 130, 246, 0.38)",
-    duration: "38s",
+    duration: "42s",
     icon: Database,
     items: [
       { name: "Apache Airflow", logo: "airflow.svg" },
@@ -87,34 +98,47 @@ const LANES: TelemetryLane[] = [
       { name: "Amazon Redshift", logo: "redshift.svg" },
       { name: "AWS Lambda", logo: "awslambda.svg" },
       { name: "AWS S3", logo: "amazons3.svg" },
+      { name: "AWS EC2", logo: "awsec2.svg" },
+      { name: "AWS IAM", logo: "awsiam.svg" },
       { name: "ClickHouse", logo: "clickhouse.svg" },
       { name: "PostgreSQL", logo: "postgresql.svg" },
+      { name: "Google Cloud (GCP)", logo: "googlecloud.svg" },
+      { name: "DigitalOcean Hosting", logo: "digitalocean.svg" },
+      { name: "Docker", logo: "docker.svg" },
+      { name: "Git & GitHub Actions (CI/CD)", logo: "githubactions.svg" },
+      { name: "Git Workflow Management", logo: "github.svg" },
+      { name: "Linux / systemd", logo: "linux.svg" },
+      { name: "Apache Parquet", icon: Table2, badgeColor: "#60a5fa" },
+      { name: "SFTP / SSH", icon: Server, badgeColor: "#3b82f6" },
       { name: "Apache Kafka", logo: "kafka.svg" },
-      { name: "AWS EventBridge", logo: "eventbridge.svg" },
       { name: "MongoDB", logo: "mongodb.svg" },
-      { name: "Data Warehousing", icon: Warehouse, badgeColor: "#60a5fa" },
-      { name: "Database Migration", icon: ArrowLeftRight, badgeColor: "#3b82f6" },
+      { name: "Database Migration", icon: ArrowLeftRight, badgeColor: "#60a5fa" },
     ],
   },
   {
     id: "analytics-bi",
-    title: "Analytics & BI",
+    title: "Analytics, BI & Reporting",
     accent: "#8b5cf6",
     glow: "rgba(139, 92, 246, 0.34)",
     softBg: "rgba(139, 92, 246, 0.12)",
     border: "rgba(139, 92, 246, 0.38)",
-    duration: "32s",
+    duration: "34s",
     icon: BarChart3,
     items: [
       { name: "Power BI", logo: "powerbi.svg" },
-      { name: "Tableau", logo: "tableau.svg" },
+      { name: "DAX Semantic Layer", icon: Zap, badgeColor: "#facc15" },
       { name: "Apache Superset", logo: "superset.svg" },
       { name: "Grafana", logo: "grafana.svg" },
       { name: "Metabase", logo: "metabase.svg" },
-      { name: "Redash", logo: "redash.svg" },
+      { name: "Tableau", logo: "tableau.svg" },
       { name: "Google BigQuery", logo: "bigquery.svg" },
       { name: "Google Analytics 4", logo: "ga4.svg" },
-      { name: "MIS in Reporting", icon: FileSpreadsheet, badgeColor: "#a78bfa" },
+      { name: "Google Sheets", logo: "googlesheets.svg" },
+      { name: "Google Drive", logo: "googledrive.svg" },
+      { name: "Slack API Alerts", logo: "slack.svg" },
+      { name: "Automated Email MIS", icon: MailCheck, badgeColor: "#a78bfa" },
+      { name: "scikit-learn", logo: "scikitlearn.svg" },
+      { name: "Window Functions", icon: FileSpreadsheet, badgeColor: "#c084fc" },
     ],
   },
   {
@@ -133,29 +157,79 @@ const LANES: TelemetryLane[] = [
       { name: "Role-Based Access Control (RBAC)", icon: Lock, badgeColor: "#0ea5e9" },
       { name: "Data Governance", icon: ShieldCheck, badgeColor: "#38bdf8" },
       { name: "Schema-Fingerprint Hashing", icon: Fingerprint, badgeColor: "#0ea5e9" },
-      { name: "Data Monitoring & SLA", icon: Activity, badgeColor: "#38bdf8" },
-      { name: "Database Management", icon: ServerCog, badgeColor: "#0ea5e9" },
+      { name: "Data Quality & Anomaly Detection (3σ)", icon: Activity, badgeColor: "#38bdf8" },
+      { name: "Data Monitoring & SLA", icon: ServerCog, badgeColor: "#0ea5e9" },
       { name: "Database Optimization", icon: Zap, badgeColor: "#38bdf8" },
+      { name: "Jira", logo: "jira.svg" },
+    ],
+  },
+  {
+    id: "ai-automation",
+    title: "AI CLIs, Prompt Eng. & Automation",
+    accent: "#10b981",
+    glow: "rgba(16, 185, 129, 0.34)",
+    softBg: "rgba(16, 185, 129, 0.12)",
+    border: "rgba(16, 185, 129, 0.38)",
+    duration: "31s",
+    icon: Bot,
+    items: [
+      { name: "Claude AI CLI", logo: "claude.svg" },
+      { name: "Gemini CLI", logo: "gemini.svg" },
+      { name: "OpenAI CLI", logo: "openai.svg" },
+      { name: "Prompt Engineering", icon: Sparkles, badgeColor: "#34d399" },
+      { name: "AI Daily Work Automation", icon: Terminal, badgeColor: "#10b981" },
+      { name: "AI Workflow Design & Implementation", icon: Workflow, badgeColor: "#34d399" },
+      { name: "AI-Assisted Vibe Coding", icon: Code2, badgeColor: "#10b981" },
+      { name: "Automated Monitoring & Alerting", icon: Activity, badgeColor: "#34d399" },
+      { name: "Mistral OCR", logo: "mistral.svg" },
+      { name: "Pixtral-12B (Vision-LLM)", logo: "mistral.svg" },
+      { name: "Edge Vision-AI (OpenCV)", logo: "opencv.svg" },
+      { name: "Streamlit", logo: "streamlit.svg" },
     ],
   },
   {
     id: "portals",
-    title: "Marketplaces & Ingestion Portals",
+    title: "30+ Portals, WMS & IoT Integrations",
     accent: "#f59e0b",
     glow: "rgba(245, 158, 11, 0.32)",
     softBg: "rgba(245, 158, 11, 0.12)",
     border: "rgba(245, 158, 11, 0.36)",
-    duration: "28s",
+    duration: "52s",
     icon: ShoppingBag,
     items: [
       { name: "Amazon SP-API", logo: "amazon.svg" },
       { name: "Amazon Vendor Central", logo: "amazon.svg" },
       { name: "Amazon Ads API", logo: "amazon.svg" },
-      { name: "Flipkart Seller API", logo: "flipkart.svg" },
-      { name: "Myntra", badgeText: "M", badgeColor: "#ff3f6c" },
+      { name: "Flipkart Seller & FBF", logo: "flipkart.svg" },
+      { name: "Myntra (PPMP / SJIT)", badgeText: "M", badgeColor: "#ff3f6c" },
+      { name: "Ajio / Azorte / Tira", badgeText: "A", badgeColor: "#38bdf8" },
+      { name: "Nykaa", badgeText: "NY", badgeColor: "#fc2779" },
+      { name: "Noon (UAE)", badgeText: "N", badgeColor: "#facc15" },
+      { name: "FirstCry", badgeText: "FC", badgeColor: "#f97316" },
+      { name: "Snapdeal", badgeText: "SD", badgeColor: "#ef4444" },
+      { name: "CRED / MensXP", badgeText: "CR", badgeColor: "#e2e8f0" },
+      { name: "Blinkit", badgeText: "BL", badgeColor: "#f8cb46" },
+      { name: "Swiggy Instamart", logo: "swiggy.svg" },
+      { name: "Zepto", badgeText: "Z", badgeColor: "#a855f7" },
       { name: "Shopify API", logo: "shopify.svg" },
-      { name: "WMS Ingestion", icon: Warehouse, badgeColor: "#fbbf24" },
-      { name: "Ajio", badgeText: "A", badgeColor: "#38bdf8" },
+      { name: "WooCommerce (MySQL)", logo: "woocommerce.svg" },
+      { name: "BetterCommerce (SFTP)", badgeText: "BC", badgeColor: "#818cf8" },
+      { name: "Meta Ads", logo: "meta.svg" },
+      { name: "Google Ads", logo: "googleads.svg" },
+      { name: "AppsFlyer", badgeText: "AF", badgeColor: "#22c55e" },
+      { name: "Paytm / BillDesk", logo: "paytm.svg" },
+      { name: "Increff WMS", icon: Warehouse, badgeColor: "#38bdf8" },
+      { name: "Unicommerce OMS", icon: Boxes, badgeColor: "#60a5fa" },
+      { name: "ClickPost Logistics", icon: Truck, badgeColor: "#fbbf24" },
+      { name: "eShopAid Retail POS", icon: Store, badgeColor: "#34d399" },
+      { name: "ChannelKonnect GT DMS", icon: CreditCard, badgeColor: "#f59e0b" },
+      { name: "Zoho ERP", logo: "zoho.svg" },
+      { name: "SAP ERP", logo: "sap.svg" },
+      { name: "Zendesk / OneDirect / Kapture", logo: "zendesk.svg" },
+      { name: "Limechat / WhatsApp Hooks", icon: Webhook, badgeColor: "#22c55e" },
+      { name: "Canvas LMS API", icon: MessageSquare, badgeColor: "#ef4444" },
+      { name: "ClassPro (Selenium + IMAP)", icon: Terminal, badgeColor: "#a78bfa" },
+      { name: "Solar SFTP / Dataloggers", icon: Sun, badgeColor: "#fbbf24" },
     ],
   },
 ];
@@ -187,7 +261,7 @@ function SkillLogo({ item, laneAccent }: { item: SkillItem; laneAccent: string }
     const color = item.badgeColor || laneAccent;
     return (
       <span
-        className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 font-bold text-[11px] mono"
+        className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 font-bold text-[10.5px] mono"
         style={{
           background: `${color}20`,
           border: `1px solid ${color}55`,
@@ -236,224 +310,115 @@ function SkillPill({ item, lane }: { item: SkillItem; lane: TelemetryLane }) {
 }
 
 export default function FolioSkills() {
-  const [isPaused, setIsPaused] = useState(false);
-  const [groupView, setGroupView] = useState(false);
-
   return (
     <section id="skills" className="py-16 sm:py-20 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Header & Telemetry Control Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div>
-            <div
-              className="inline-flex items-center gap-2 mono text-[11px] font-semibold tracking-[0.12em] uppercase px-3.5 py-1.5 rounded-full mb-3.5"
-              style={{
-                background: "rgba(6, 182, 212, 0.10)",
-                border: "1px solid rgba(56, 189, 248, 0.30)",
-                color: "#38bdf8",
-              }}
-            >
-              <span
-                className={`w-2 h-2 rounded-full ${isPaused ? "" : "animate-pulse"}`}
-                style={{
-                  background: isPaused ? "#f59e0b" : "#38bdf8",
-                  boxShadow: isPaused ? "0 0 8px #f59e0b" : "0 0 10px #38bdf8",
-                }}
-              />
-              TELEMETRY STREAMS · HORIZONTAL CONTINUOUS MOTION
-            </div>
-
-            <h2 className="text-[32px] sm:text-[40px] font-bold leading-tight">
-              Skills &amp; Capabilities
-            </h2>
-            <div className="fo-underline" />
-            <p className="mt-4 text-[15.5px] sm:text-[16px] max-w-2xl fo-body">
-              Core technologies, data architectures, and platforms I use to design, build, and operate production data systems.
-            </p>
-          </div>
-
-          {/* Interactive Controls */}
+        {/* Centered Header */}
+        <div className="text-center">
           <div
-            className="flex flex-wrap items-center gap-2.5 p-2 rounded-2xl self-start lg:self-end"
+            className="inline-flex items-center gap-2 mono text-[11px] font-semibold tracking-[0.12em] uppercase px-3.5 py-1.5 rounded-full mb-3.5"
             style={{
-              background: "rgba(8, 19, 44, 0.72)",
-              border: "1px solid rgba(56, 189, 248, 0.24)",
-              backdropFilter: "blur(12px)",
+              background: "rgba(6, 182, 212, 0.10)",
+              border: "1px solid rgba(56, 189, 248, 0.30)",
+              color: "#38bdf8",
             }}
           >
-            {!groupView && (
-              <button
-                type="button"
-                onClick={() => setIsPaused((prev) => !prev)}
-                className="mono text-[11.5px] font-semibold inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
-                style={{
-                  background: isPaused ? "rgba(56, 189, 248, 0.18)" : "rgba(15, 23, 42, 0.85)",
-                  border: "1px solid rgba(56, 189, 248, 0.35)",
-                  color: "#e2e8f0",
-                }}
-              >
-                {isPaused ? <Play size={12} className="text-sky-400" /> : <Pause size={12} className="text-sky-400" />}
-                {isPaused ? "Resume Stream" : "Pause Stream"}
-              </button>
-            )}
-
             <span
-              className="mono text-[11.5px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl"
+              className="w-2 h-2 rounded-full animate-pulse"
               style={{
-                background: "rgba(2, 6, 23, 0.65)",
-                border: "1px solid rgba(148, 163, 184, 0.16)",
-                color: isPaused || groupView ? "#94a3b8" : "#38bdf8",
+                background: "#38bdf8",
+                boxShadow: "0 0 10px #38bdf8",
               }}
-            >
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${isPaused || groupView ? "" : "animate-pulse"}`}
-                style={{ background: isPaused || groupView ? "#64748b" : "#38bdf8" }}
-              />
-              {groupView ? "Grouped Bento View" : isPaused ? "Stream Paused" : "Auto-Scroll Active"}
-            </span>
-
-            {!groupView && (
-              <span className="hidden sm:inline-flex items-center gap-1 mono text-[11px] fo-muted px-2">
-                Direction: Right-to-Left <ArrowLeft size={12} className="text-sky-400" />
-              </span>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setGroupView((prev) => !prev)}
-              className="mono text-[11.5px] font-semibold inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
-              style={{
-                background: groupView ? "rgba(56, 189, 248, 0.22)" : "rgba(15, 23, 42, 0.85)",
-                border: `1px solid ${groupView ? "rgba(56, 189, 248, 0.55)" : "rgba(148, 163, 184, 0.22)"}`,
-                color: groupView ? "#ffffff" : "#cbd5e1",
-              }}
-            >
-              {groupView ? <Radio size={12} className="text-sky-400" /> : <LayoutGrid size={12} className="text-sky-400" />}
-              {groupView ? "Telemetry View" : "Group by Domain"}
-            </button>
+            />
+            TELEMETRY STREAMS · CONTINUOUS RIGHT-TO-LEFT MOTION
           </div>
+
+          <h2 className="text-[32px] sm:text-[40px] font-bold leading-tight">
+            Skills &amp; Capabilities
+          </h2>
+          <div className="fo-underline fo-underline-center" />
+          <p className="mt-4 text-[15.5px] sm:text-[16px] max-w-2xl mx-auto fo-body">
+            Core technologies, AI CLI workflows, cloud hosting, data architectures, and 30+ automated portals I use to design, build, and operate production systems.
+          </p>
         </div>
 
-        {/* Telemetry Stream Lanes (Default) OR Grouped Domain Grid */}
-        {!groupView ? (
-          <div className="mt-10 space-y-4">
-            {LANES.map((lane) => {
-              const LaneIcon = lane.icon;
-              return (
+        {/* Continuous Right-to-Left Telemetry Conveyor Lanes */}
+        <div className="mt-10 space-y-4">
+          {LANES.map((lane) => {
+            const LaneIcon = lane.icon;
+            return (
+              <div
+                key={lane.id}
+                className="rounded-2xl p-2.5 sm:p-3 flex flex-col md:flex-row md:items-center gap-3 transition-colors"
+                style={{
+                  background: "rgba(3, 8, 22, 0.85)",
+                  border: `1px solid ${lane.border}`,
+                  boxShadow: `0 6px 24px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04)`,
+                }}
+              >
+                {/* Pinned Left Category Anchor — full unwrapped title */}
                 <div
-                  key={lane.id}
-                  className="rounded-2xl p-2.5 sm:p-3 flex flex-col md:flex-row md:items-center gap-3 transition-colors"
+                  className="md:w-[295px] lg:w-[320px] flex-shrink-0 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5"
                   style={{
-                    background: "rgba(3, 8, 22, 0.85)",
+                    background: `linear-gradient(135deg, ${lane.softBg}, rgba(8, 19, 44, 0.88))`,
                     border: `1px solid ${lane.border}`,
-                    boxShadow: `0 6px 24px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04)`,
+                    boxShadow: `0 0 18px ${lane.glow.replace("0.34", "0.14").replace("0.32", "0.14")}`,
                   }}
                 >
-                  {/* Pinned Left Category Anchor */}
-                  <div
-                    className="md:w-[270px] lg:w-[285px] flex-shrink-0 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5"
-                    style={{
-                      background: `linear-gradient(135deg, ${lane.softBg}, rgba(8, 19, 44, 0.88))`,
-                      border: `1px solid ${lane.border}`,
-                      boxShadow: `0 0 18px ${lane.glow.replace("0.34", "0.14").replace("0.32", "0.14")}`,
-                    }}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                        style={{
-                          background: lane.softBg,
-                          border: `1px solid ${lane.border}`,
-                          color: lane.accent,
-                        }}
-                      >
-                        <LaneIcon size={16} />
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className="text-[13.5px] sm:text-[14px] font-bold fo-ink leading-tight truncate">
-                          {lane.title}
-                        </h3>
-                        <span className="mono text-[10.5px] block mt-0.5" style={{ color: lane.accent }}>
-                          {lane.items.length} capabilities
-                        </span>
-                      </div>
-                    </div>
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      aria-hidden="true"
-                      className="mono text-[11px] font-bold tracking-tighter flex-shrink-0 opacity-80"
-                      style={{ color: lane.accent }}
+                      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{
+                        background: lane.softBg,
+                        border: `1px solid ${lane.border}`,
+                        color: lane.accent,
+                      }}
                     >
-                      ← ← ←
+                      <LaneIcon size={16} />
                     </span>
-                  </div>
-
-                  {/* Continuous Right-to-Left Conveyor Track (exact 50% seamless loop) */}
-                  <div className="fo-marquee-viewport flex-1 min-w-0 py-1">
-                    <div
-                      className="fo-marquee-track"
-                      style={
-                        {
-                          "--lane-duration": lane.duration,
-                          animationPlayState: isPaused ? "paused" : undefined,
-                        } as React.CSSProperties
-                      }
-                    >
-                      <div className="flex items-center gap-2.5 sm:gap-3 pr-2.5 sm:pr-3 flex-shrink-0">
-                        {lane.items.map((item) => (
-                          <SkillPill key={`${lane.id}-a-${item.name}`} item={item} lane={lane} />
-                        ))}
-                      </div>
-                      <div
-                        aria-hidden="true"
-                        className="flex items-center gap-2.5 sm:gap-3 pr-2.5 sm:pr-3 flex-shrink-0"
-                      >
-                        {lane.items.map((item) => (
-                          <SkillPill key={`${lane.id}-b-${item.name}`} item={item} lane={lane} />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {LANES.map((lane) => {
-              const LaneIcon = lane.icon;
-              return (
-                <div
-                  key={lane.id}
-                  className="fo-card p-5 rounded-2xl flex flex-col gap-4"
-                  style={{
-                    background: "rgba(3, 8, 22, 0.88)",
-                    border: `1px solid ${lane.border}`,
-                  }}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                        style={{ background: lane.softBg, border: `1px solid ${lane.border}`, color: lane.accent }}
-                      >
-                        <LaneIcon size={16} />
+                    <div>
+                      <h3 className="text-[13.5px] sm:text-[14px] font-bold fo-ink leading-snug">
+                        {lane.title}
+                      </h3>
+                      <span className="mono text-[10.5px] block mt-0.5" style={{ color: lane.accent }}>
+                        {lane.items.length} capabilities
                       </span>
-                      <h3 className="text-[15.5px] font-bold fo-ink leading-tight">{lane.title}</h3>
                     </div>
-                    <span className="mono text-[11px]" style={{ color: lane.accent }}>
-                      {lane.items.length}
-                    </span>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {lane.items.map((item) => (
-                      <SkillPill key={`${lane.id}-grid-${item.name}`} item={item} lane={lane} />
-                    ))}
+                  <span
+                    aria-hidden="true"
+                    className="mono text-[11px] font-bold tracking-tighter flex-shrink-0 opacity-80"
+                    style={{ color: lane.accent }}
+                  >
+                    ← ← ←
+                  </span>
+                </div>
+
+                {/* Continuous Right-to-Left Conveyor Track (exact 50% seamless loop) */}
+                <div className="fo-marquee-viewport flex-1 min-w-0 py-1">
+                  <div
+                    className="fo-marquee-track"
+                    style={{ "--lane-duration": lane.duration } as React.CSSProperties}
+                  >
+                    <div className="flex items-center gap-2.5 sm:gap-3 pr-2.5 sm:pr-3 flex-shrink-0">
+                      {lane.items.map((item) => (
+                        <SkillPill key={`${lane.id}-a-${item.name}`} item={item} lane={lane} />
+                      ))}
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="flex items-center gap-2.5 sm:gap-3 pr-2.5 sm:pr-3 flex-shrink-0"
+                    >
+                      {lane.items.map((item) => (
+                        <SkillPill key={`${lane.id}-b-${item.name}`} item={item} lane={lane} />
+                      ))}
+                    </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

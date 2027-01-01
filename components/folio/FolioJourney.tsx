@@ -118,7 +118,7 @@ const MILESTONES: TimelineMilestone[] = [
           "Led the full production database migration from PostgreSQL to ClickHouse OLAP across high-volume omnichannel sales, inventory, and ad workloads — designing MergeTree/ReplacingMergeTree partitioning, translating SQL views, validating parity, and completing cutover with zero reporting downtime.",
           "Engineered 30 role-based Power BI & Apache Superset dashboards on a single governed semantic layer with chart-level insights and 1-click .XLSX/.CSV raw data exports, cutting ad-hoc analyst requests by 70%.",
           "Built an automated Data Observability & Monitoring framework governing 300+ tables — enforcing freshness SLAs, <0.15% duplicacy gates, 3σ anomaly checks, and 2-track alerting (Account Managers vs. Data Engineers) to prevent silent discrepancies.",
-          "Templatized the entire ingestion, catalog-mapping, MIS, and BI stack as a reusable C-Suite Single Source of Truth (SSOT) deployed across 3 E-Commerce brands to align daily operations and executive decisions.",
+          "Templatized the entire ingestion, catalog-mapping, MIS, and BI stack as a reusable C-Suite Single Source of Truth (SSOT) deployed across 3 E-Commerce brands on Docker, DigitalOcean / AWS cloud servers, and Git-governed SQL/BI repositories to align daily operations and executive decisions.",
         ],
       },
       {
@@ -156,14 +156,15 @@ const MILESTONES: TimelineMilestone[] = [
     featured: true,
     eraLabel: "CURRENT · FREELANCE CONSULTING",
     cardSummary:
-      "Patil's Classes In-House Admissions CRM, Multi-Branch Data Flow & AI + Law Firm Website Delivery (bkgaikwadlegal.in)",
-    badge: "In-House CRM · Automation & Web Delivery (bkgaikwadlegal.in)",
+      "Patil's Classes In-House CRM & AI Workflows + Law Firm Web (bkgaikwadlegal.in) · DigitalOcean, Git CI/CD & Claude/Gemini/OpenAI CLIs",
+    badge: "AI Workflows · Cloud Hosting (DigitalOcean) & Git CI/CD",
     externalLink: { label: "Visit bkgaikwadlegal.in", href: "https://bkgaikwadlegal.in/" },
     highlights: [
       "Working independently as a Data & Analytics Consultant for Patil's Classes and their group of classes & branches across Nagpur.",
       "Designed and built an in-house Admissions CRM system for the marketing team — tracking admission enquiries end-to-end, supporting in-house and out-house targeting, live monitoring, and individual targeting for telecalling and student acquisition.",
-      "Unified multi-location class branches into one centralized data flow and coordination system while building their in-house analytics stack, automated reporting, and AI workflows.",
-      "Designed, built, hosted, and maintain the live website for a legal practice (B.K. Gaikwad Legal — bkgaikwadlegal.in), handling client information gathering, UI/UX layout design, site creation, domain/hosting setup, and ongoing updates.",
+      "Unified multi-location class branches into one centralized data flow and coordination system while building their in-house analytics stack, automated reporting, and monitoring workflows.",
+      "Designed and implemented daily AI work automation using Claude AI CLI, Gemini CLI, OpenAI CLI, and prompt engineering — streamlining pipeline development, automated monitoring/alerting, and reporting workflows.",
+      "Delivered end-to-end web hosting and Git workflow CI/CD management across DigitalOcean droplets and GitHub Actions (including the live law firm site bkgaikwadlegal.in — covering information gathering, UI/UX design, site creation, hosting, DNS/TLS, and maintenance).",
     ],
   },
 ];
